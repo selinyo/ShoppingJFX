@@ -70,7 +70,7 @@
                      <Pane layoutY="32.0" prefHeight="375.0" prefWidth="600.0" style="-fx-background-color: red;" />
                      <ImageView fitHeight="65.0" fitWidth="79.0" layoutX="261.0" layoutY="10.0" pickOnBounds="true" preserveRatio="true">
                         <image>
-                           <Image url="@../../../../../../../Downloads/ae020403a2e7b0bb6e51f8510fdb6fec5469236a_hq.jpg" />
+                           <Image url="../../resources/edu.shop/brownskingworl.jpg" />
                         </image>
                      </ImageView>
                   </children>
