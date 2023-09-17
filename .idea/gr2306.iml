@@ -5,5 +5,21 @@
     <content url="file://$MODULE_DIR$" />
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />
+    <orderEntry type="library" exported="" name="Maven: net.synedra:validatorfx:0.4.0" level="application" />
+    <orderEntry type="library" exported="" name="Maven: org.controlsfx:controlsfx:11.1.2" level="application" />
+    <orderEntry type="library" exported="" scope="TEST" name="Maven: org.junit.jupiter:junit-jupiter-api:5.9.2" level="application" />
+    <orderEntry type="library" exported="" name="Maven: org.junit.jupiter:junit-jupiter-engine:5.9.2" level="application" />
+    <orderEntry type="library" exported="" scope="TEST" name="Maven: org.junit.platform:junit-platform-commons:1.9.2" level="application" />
+    <orderEntry type="library" exported="" name="Maven: org.junit.platform:junit-platform-engine:1.9.2" level="application" />
+    <orderEntry type="library" exported="" name="Maven: org.kordamp.bootstrapfx:bootstrapfx-core:0.4.0" level="application" />
+    <orderEntry type="library" exported="" name="Maven: org.openjfx:javafx-base:17.0.6" level="application" />
+    <orderEntry type="library" exported="" name="Maven: org.openjfx:javafx-base:win:17.0.6" level="application" />
+    <orderEntry type="library" exported="" name="Maven: org.openjfx:javafx-controls:17.0.6" level="application" />
+    <orderEntry type="library" exported="" name="Maven: org.openjfx:javafx-controls:win:17.0.6" level="application" />
+    <orderEntry type="library" exported="" name="Maven: org.openjfx:javafx-fxml:17.0.6" level="application" />
+    <orderEntry type="library" exported="" name="Maven: org.openjfx:javafx-fxml:win:17.0.6" level="application" />
+    <orderEntry type="library" exported="" name="Maven: org.openjfx:javafx-graphics:17.0.6" level="application" />
+    <orderEntry type="library" exported="" name="Maven: org.openjfx:javafx-graphics:win:17.0.6" level="application" />
+    <orderEntry type="library" exported="" scope="TEST" name="Maven: org.opentest4j:opentest4j:1.2.0" level="application" />
   </component>
 </module>
