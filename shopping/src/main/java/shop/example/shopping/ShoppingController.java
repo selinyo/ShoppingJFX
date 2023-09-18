@@ -9,7 +9,7 @@ public class ShoppingController {
     private Button loginButton;
 
     @FXML
-    protected void loginButton() {
+    protected void loginClick() {
         loginButton.setText("WOEUIIII!");
 
     }
