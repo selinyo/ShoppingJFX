@@ -13,7 +13,7 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="1080.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/17.0.6" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane prefHeight="1080.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/20.0.1" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <Pane id="whole" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0" style="-fx-background-color: purple;">
          <children>
@@ -81,7 +81,7 @@
       </Pane>
       <ImageView fx:id="icon_id" fitHeight="150.0" fitWidth="960.0" layoutX="960.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../../../../images/EveCharm.jpg" />
+            <Image url="@../../../../images/shop.example.shopping/EveCharm.jpg" />
          </image>
       </ImageView>
       <Button fx:id="cart_button" mnemonicParsing="false" text="Shopping Cart" AnchorPane.rightAnchor="0.0">
