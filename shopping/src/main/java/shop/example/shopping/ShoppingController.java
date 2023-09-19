@@ -1,11 +1,7 @@
 package shop.example.shopping;
 
-import javafx.beans.Observable;
-import javafx.beans.property.SimpleIntegerProperty;
-import javafx.beans.property.SimpleStringProperty;
-import javafx.beans.value.ObservableValue;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.AnchorPane;
@@ -14,10 +10,8 @@ import javafx.stage.Popup;
 import javafx.stage.Stage;
 import javafx.scene.control.cell.PropertyValueFactory;
 
-import javafx.util.Callback;
-
 import java.util.HashMap;
-import java.util.Map;
+
 
 public class ShoppingController {
     @FXML
@@ -59,14 +53,12 @@ public class ShoppingController {
 
         ShoppingCart cart = new ShoppingCart();
         cart.addItems(item1);
-        cart.addItems(item1);
-        cart.addItems(item1);
         cart.addItems(item2);
         cart.addItems(item3);
 
         TableView<Item> tableView = new TableView<Item>();
-        tableView.setLayoutX(960);
-        tableView.setLayoutY(500);
+        tableView.setLayoutX(ap.getWidth());
+        tableView.setLayoutY(0);
         TableColumn<Item, Integer> itemColumn = new TableColumn<>();
         TableColumn<Item, Integer> amountsColumn = new TableColumn<>();
        ;
@@ -80,6 +72,25 @@ public class ShoppingController {
         tableView.setItems(cart.getItems());
         cartPopup.getContent().add(tableView);
 
+        Button deleteButton = new Button();
+        deleteButton.setText("Delete that shit!");
+        deleteButton.setMaxHeight(100);
+        deleteButton.setMaxWidth(200);
+        deleteButton.setLayoutX(ap.getWidth());
+        deleteButton.setLayoutY(0);
+        cartPopup.getContent().add(deleteButton);
+        deleteButton.setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(ActionEvent actionEvent) {
+                Item selected = tableView.getSelectionModel().getSelectedItem();
+                if(selected !=null){
+                    cart.removeItems(selected);
+                    tableView.refresh();
+                }
+            }
+        });{
+
+        };
 
 
     }
