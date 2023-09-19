@@ -41,8 +41,11 @@ public class ShoppingCart extends item{
 
     public static void main(String[] args) {
         item item1 = new item();
+             item1.setItemId(1);
         item item2 = new item();
+             item1.setItemId(2);
         item item3 = new item();
+             item1.setItemId(3);
         item1.setPrice(123);
         item2.setPrice(500);
         item3.setPrice(400);
