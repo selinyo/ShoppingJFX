@@ -17,7 +17,6 @@ public class ItemReader {
         List<String> allItemFiles = Stream.of(new File(dir).listFiles()).map(File::getName).collect(Collectors.toList());
 
         for (String i : allItemFiles) {
-            itemList.clear();
             String allContent = new String(Files.readAllBytes(new File("shopping/src/main/resources/shop/example/shopping/txt/"+i).toPath()));
             List<String> content = Arrays.asList(allContent.split(","));
 
@@ -30,7 +29,7 @@ public class ItemReader {
     public static void main(String[] args) throws IOException {
         ItemReader reader = new ItemReader();
         List<Item> list = reader.getItems();
-        System.out.println(list.get(0).getName());
+        System.out.println(list.get(2).getName());
         
         
     }
