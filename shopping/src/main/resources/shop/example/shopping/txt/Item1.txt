@@ -1,2 +1,2 @@
 White Blouse\0
-@../images/Item1.jpg
+@../images/Item1.jpeg
