@@ -1,19 +1,19 @@
 package shop.example.shopping;
 
 public class Item {
-    private string name;
-    private string url;
+    private String name;
+    private String url;
 
-    public Item(string name, string url) {
+    public Item(String name, String url) {
         this.name = name;
         this.url = url;
     }
 
-    public string getName() {
+    public String getName() {
         return name;
     }
 
-    public string getUrl() {
+    public String getUrl() {
         return url;
     }
 }
