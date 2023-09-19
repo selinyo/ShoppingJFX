@@ -7,16 +7,13 @@ public class item {
     private int itemId;
     private char itemType;
 
-    HashMap<Integer, Char> items = new HashMap<Integer, Char>();
+    private HashMap<Integer, Character> items = new HashMap<Integer, Character>();
 
     public int getPrice() {
         return price;
     }
 
     public void setPrice(int price) {
-        if (price = null || !(price.isnumeric())) {
-            throw new IllegalArgumentException("item has to be a value from 0-9, and not null");
-        }
         this.price = price;
     }
 
@@ -25,9 +22,6 @@ public class item {
     }
 
     public void setItemId(int itemId) {
-        if (price = null || !(price.isnumeric())) {
-            throw new IllegalArgumentException("itemId has to be a value from 0-9, and not null");
-        }
         this.itemId = itemId;
     }
 
