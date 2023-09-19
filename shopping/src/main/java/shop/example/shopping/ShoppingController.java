@@ -68,11 +68,7 @@ public class ShoppingController {
         TableColumn<Item, Integer> itemColumn = new TableColumn<>();
         cart.getCartItems();
 
-        System.out.println(cart.getPrice());
-        for(int x = 0; x < cart.getCartItems().size(); x++){
 
-
-        }
 
 
     }
