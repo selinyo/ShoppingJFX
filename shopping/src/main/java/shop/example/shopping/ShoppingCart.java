@@ -4,10 +4,10 @@ import org.controlsfx.control.tableview2.filter.filtereditor.SouthFilter;
 
 import java.util.*;
 
-public class ShoppingCart extends item{
-    private HashMap<item, Integer> cartItems = new HashMap<>();
+public class ShoppingCart{
+    private HashMap<Item, Integer> cartItems = new HashMap<>();
 
-    public void addItems(item item){
+    public void addItems(Item item){
         if (cartItems.containsKey(item)){
             int currentAmount = cartItems.get(item);
             cartItems.put(item, currentAmount+1);
@@ -17,7 +17,7 @@ public class ShoppingCart extends item{
         }
     }
 
-    public void removeItems(item item){
+    public void removeItems(Item item){
         if (!cartItems.containsKey(item)){
             throw new IllegalArgumentException("Item does not exist in cart!");
         }else{
@@ -30,25 +30,27 @@ public class ShoppingCart extends item{
         }
     }
     //metoden skal legges til senere
-   public int getPrice(){
+   /*public int getPrice(){
         return cartItems.keySet().stream().mapToInt(x -> x.getPrice()*cartItems.get(x)).sum();
+    }*/
+
+    public String getCartItemsAsString(){
+        String allItems = "";
+        for (Item x : cartItems.keySet()){
+            allItems += x.getName() + " " + cartItems.get(x) + " ";
+        }
+        return allItems;
+
     }
 
-    public HashMap<item, Integer> getCartItems(){
-        return cartItems;
-
+    public HashMap<Item, Integer> getCartItems(){
+        return this.cartItems;
     }
 
     public static void main(String[] args) {
-        item item1 = new item();
-             item1.setItemId(1);
-        item item2 = new item();
-             item1.setItemId(2);
-        item item3 = new item();
-             item1.setItemId(3);
-        item1.setPrice(123);
-        item2.setPrice(500);
-        item3.setPrice(400);
+        Item item1 = new Item("Hatt", ".");
+        Item item2 = new Item("Tskjorte", "-");
+        Item item3 = new Item("Kjole","2");
 
         ShoppingCart cart = new ShoppingCart();
         cart.addItems(item1);
@@ -58,7 +60,7 @@ public class ShoppingCart extends item{
         cart.addItems(item3);
         cart.removeItems(item2);
 
-        System.out.println(cart.getPrice());
+        System.out.println(cart.getCartItems().toString());
 
 
 
