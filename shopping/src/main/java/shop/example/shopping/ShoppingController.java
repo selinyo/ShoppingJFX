@@ -16,6 +16,8 @@ import javafx.stage.Stage;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 
+import java.util.HashMap;
+
 public class ShoppingController {
     @FXML
     private Button loginButton;
@@ -49,15 +51,24 @@ public class ShoppingController {
         cartPopup.show(stage);
         cartPopup.setAutoHide(true);
 
+        Item item1 = new Item("Hatt", ".");
+        Item item2 = new Item("Tskjorte", "-");
+        Item item3 = new Item("Kjole","2");
+
         ShoppingCart cart = new ShoppingCart();
+        cart.addItems(item1);
+        cart.addItems(item1);
+        cart.addItems(item1);
+        cart.addItems(item2);
+        cart.addItems(item3);
+        cart.removeItems(item2);
 
 
         TableView<Item> tableView = new TableView();
         TableColumn<Item, Integer> itemColumn = new TableColumn<>();
-        System.out.println(cart.getPrice());
-        for(int x = 0; x < cart.getCartItems().size(); x++){
+        cart.getCartItems();
 
-        }
+
 
 
     }
