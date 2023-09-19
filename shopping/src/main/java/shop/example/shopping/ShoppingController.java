@@ -25,12 +25,11 @@ public class ShoppingController {
     @FXML
     private Pane allPane;
     @FXML
-
     protected void loginClick() {
         loginButton.setText("WOEUIIII!");
     }
     @FXML private AnchorPane ap;
-   //Stage stage = ap.getScene().getWindow();
+    //Stage stage = ap.getScene().getWindow();
 
     @FXML
     protected void showCart(){
