@@ -1,22 +1,18 @@
 package shop.example.shopping;
 
-import javafx.event.EventType;
+import javafx.event.ActionEvent;
+import javafx.event.Event;
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
-import javafx.scene.Node;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.input.MouseEvent;
+import javafx.scene.control.*;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Pane;
 import javafx.stage.Popup;
 import javafx.stage.Stage;
-
-import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
+import javafx.scene.control.cell.PropertyValueFactory;
 
 import java.util.HashMap;
+
 
 public class ShoppingController {
     @FXML
@@ -51,22 +47,58 @@ public class ShoppingController {
         cartPopup.show(stage);
         cartPopup.setAutoHide(true);
 
-        Item item1 = new Item("Hatt", ".");
-        Item item2 = new Item("Tskjorte", "-");
-        Item item3 = new Item("Kjole","2");
+        Item item1 = new Item("Hatt", ".",100);
+
+        Item item2 = new Item("Tskjorte", "-",200);
+        Item item3 = new Item("Kjole","2",300);
 
         ShoppingCart cart = new ShoppingCart();
         cart.addItems(item1);
-        cart.addItems(item1);
-        cart.addItems(item1);
         cart.addItems(item2);
         cart.addItems(item3);
-        cart.removeItems(item2);
 
-
-        TableView<Item> tableView = new TableView();
+        TableView<Item> tableView = new TableView<Item>();
+        tableView.setLayoutX(ap.getWidth());
+        tableView.setLayoutY(0);
         TableColumn<Item, Integer> itemColumn = new TableColumn<>();
-        cart.getCartItems();
+        TableColumn<Item, Integer> amountsColumn = new TableColumn<>();
+       ;
+        HashMap<Item, Integer> cartHash = cart.getCartItems();
+        // use fully detailed type for Map.Entry<String, String>
+
+        itemColumn.setCellValueFactory(new PropertyValueFactory<Item, Integer>("name"));
+        amountsColumn.setCellValueFactory(new PropertyValueFactory<Item, Integer>("price"));
+
+        tableView.getColumns().setAll(itemColumn, amountsColumn);
+        tableView.setItems(cart.getItems());
+        cartPopup.getContent().add(tableView);
+        Label priceLabel = new Label();
+        priceLabel.setText("Total price:" + cart.getSumPrice());
+        priceLabel.setMaxHeight(100);
+        priceLabel.setMaxWidth(200);
+        priceLabel.setLayoutX(ap.getWidth());
+        priceLabel.setLayoutY(500);
+        cartPopup.getContent().add(priceLabel);
+
+        Button deleteButton = new Button();
+        deleteButton.setText("Delete that shit!");
+        deleteButton.setMaxHeight(100);
+        deleteButton.setMaxWidth(200);
+        deleteButton.setLayoutX(ap.getWidth());
+        deleteButton.setLayoutY(0);
+        cartPopup.getContent().add(deleteButton);
+        deleteButton.setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(ActionEvent actionEvent) {
+                Item selected = tableView.getSelectionModel().getSelectedItem();
+                if(selected !=null){
+                    cart.removeItems(selected);
+                    tableView.refresh();
+                    priceLabel.setText("Total price:" + cart.getSumPrice());
+
+                }
+            }
+        });
 
 
 
