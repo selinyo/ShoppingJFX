@@ -29,7 +29,7 @@ public class ShoppingController {
         loginButton.setText("WOEUIIII!");
     }
     @FXML private AnchorPane ap;
-    //Stage stage = ap.getScene().getWindow();
+   //Stage stage = ap.getScene().getWindow();
 
     @FXML
     protected void showCart(){
@@ -50,9 +50,24 @@ public class ShoppingController {
         cartPopup.setAutoHide(true);
 
         ShoppingCart cart = new ShoppingCart();
+        item item1 = new item();
+            item1.setItemId(1);
+        item item2 = new item();
+            item1.setItemId(2);
+        item item3 = new item();
+            item1.setItemId(3);
+        item1.setPrice(123);
+        item2.setPrice(500);
+        item3.setPrice(400);
 
-        TableView<Item> tableView = new TableView();
-        TableColumn<Item, Integer> itemColumn = new TableColumn<>();
+        cart.addItems(item1);
+        cart.addItems(item1);
+        cart.addItems(item2);
+        cart.addItems(item2);
+        cart.addItems(item3);
+
+        TableView<item> tableView = new TableView();
+        TableColumn<item, int>
         System.out.println(cart.getPrice());
         for(int x = 0; x < cart.getCartItems().size(); x++){
 
