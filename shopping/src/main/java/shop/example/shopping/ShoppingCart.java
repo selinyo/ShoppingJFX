@@ -1,5 +1,6 @@
 package shop.example.shopping;
 
+import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import org.controlsfx.control.tableview2.filter.filtereditor.SouthFilter;
 
@@ -7,12 +8,18 @@ import java.util.*;
 
 public class ShoppingCart{
     private HashMap<Item, Integer> cartItems = new HashMap<>();
+    ObservableList<Item> items = FXCollections.observableArrayList();
 
-   /* public List<Integer> getAmounts(){
+    public ObservableList<Item> getItems() {
+        return items;
+    }
 
-    return
-    }*/
+    /* public List<Integer> getAmounts(){
+
+        return
+        }*/
     public void addItems(Item item){
+        items.add(item);
         if (cartItems.containsKey(item)){
             int currentAmount = cartItems.get(item);
             cartItems.put(item, currentAmount+1);
@@ -23,9 +30,11 @@ public class ShoppingCart{
     }
 
     public void removeItems(Item item){
+
         if (!cartItems.containsKey(item)){
             throw new IllegalArgumentException("Item does not exist in cart!");
         }else{
+            items.remove(item);
             if (cartItems.containsKey(item) && cartItems.get(item) > 1){
                 cartItems.put(item, cartItems.get(item)-1);
             }
@@ -52,7 +61,7 @@ public class ShoppingCart{
     public HashMap<Item, Integer> getCartItems(){
         return this.cartItems;
     }
-
+/*
     public static void main(String[] args) {
         Item item1 = new Item("Hatt", ".");
         Item item2 = new Item("Tskjorte", "-");
@@ -71,5 +80,5 @@ public class ShoppingCart{
 
 
     }
-
+*/
 }

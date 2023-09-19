@@ -52,10 +52,10 @@ public class ShoppingController {
         cartPopup.show(stage);
         cartPopup.setAutoHide(true);
 
-        Item item1 = new Item("Hatt", ".");
+        Item item1 = new Item("Hatt", ".",100);
 
-        Item item2 = new Item("Tskjorte", "-");
-        Item item3 = new Item("Kjole","2");
+        Item item2 = new Item("Tskjorte", "-",200);
+        Item item3 = new Item("Kjole","2",300);
 
         ShoppingCart cart = new ShoppingCart();
         cart.addItems(item1);
@@ -72,18 +72,14 @@ public class ShoppingController {
        ;
         HashMap<Item, Integer> cartHash = cart.getCartItems();
         // use fully detailed type for Map.Entry<String, String>
-        ObservableList<Item> items = FXCollections.observableArrayList(cartHash.keySet());
-       // ObservableList<Integer> litems = FXCollections.observableArrayList(cartHash.values());
 
-        cartHash.keySet().forEach(item -> itemColumn.setCellValueFactory(new PropertyValueFactory<Item,Integer>("name")));
+        itemColumn.setCellValueFactory(new PropertyValueFactory<Item, Integer>("name"));
+        amountsColumn.setCellValueFactory(new PropertyValueFactory<Item, Integer>("price"));
 
-        cartHash.keySet().forEach(key -> amountsColumn.setCellValueFactory(new PropertyValueFactory<Item,Integer>("price")));
-        TableColumn<Item,Integer> amountCol = new TableColumn<Item,Integer>("Amounts");
-        TableColumn<Map.Entry<String, String>, String> column2 = new TableColumn<>("Value");
-
-        tableView.getColumns().add(itemColumn);
-        tableView.getColumns().add(amountsColumn);
+        tableView.getColumns().setAll(itemColumn, amountsColumn);
+        tableView.setItems(cart.getItems());
         cartPopup.getContent().add(tableView);
+
 
 
     }
