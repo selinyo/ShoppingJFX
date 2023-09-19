@@ -1,6 +1,7 @@
 package shop.example.shopping;
 
 import javafx.event.ActionEvent;
+import javafx.event.Event;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
@@ -71,6 +72,13 @@ public class ShoppingController {
         tableView.getColumns().setAll(itemColumn, amountsColumn);
         tableView.setItems(cart.getItems());
         cartPopup.getContent().add(tableView);
+        Label priceLabel = new Label();
+        priceLabel.setText("Total price:" + cart.getSumPrice());
+        priceLabel.setMaxHeight(100);
+        priceLabel.setMaxWidth(200);
+        priceLabel.setLayoutX(ap.getWidth());
+        priceLabel.setLayoutY(500);
+        cartPopup.getContent().add(priceLabel);
 
         Button deleteButton = new Button();
         deleteButton.setText("Delete that shit!");
@@ -86,11 +94,13 @@ public class ShoppingController {
                 if(selected !=null){
                     cart.removeItems(selected);
                     tableView.refresh();
+                    priceLabel.setText("Total price:" + cart.getSumPrice());
+
                 }
             }
-        });{
+        });
 
-        };
+
 
 
     }
