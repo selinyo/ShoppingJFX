@@ -25,6 +25,7 @@ public class ShoppingController {
     @FXML
     private Pane allPane;
     @FXML
+
     protected void loginClick() {
         loginButton.setText("WOEUIIII!");
     }
