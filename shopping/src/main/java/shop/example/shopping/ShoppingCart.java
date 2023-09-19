@@ -36,6 +36,7 @@ public class ShoppingCart extends item{
 
     public HashMap<item, Integer> getCartItems(){
         return cartItems;
+
     }
 
     public static void main(String[] args) {
