@@ -31,7 +31,7 @@ public class ShoppingController {
         cartLabel.setMinWidth(400);
         cartLabel.setMinHeight(540);
 
-        cartPopup.show(stage);
+        cartPopup.show();
         // The event itself, makes a function to apply it.
 
        /*allPane.getOnMouseClicked() = function(event) {
@@ -39,10 +39,5 @@ public class ShoppingController {
                 popup.style.display = "none";
             }
         }*/
-        // when button is pressed
-        button.setOnAction(event);
-
-        // add button
-        tilepane.getChildren().add(button);
     }
 }
