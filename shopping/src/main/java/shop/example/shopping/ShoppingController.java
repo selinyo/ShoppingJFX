@@ -1,22 +1,23 @@
 package shop.example.shopping;
 
-import javafx.event.EventType;
+import javafx.beans.Observable;
+import javafx.beans.property.SimpleIntegerProperty;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.beans.value.ObservableValue;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
-import javafx.scene.Node;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.input.MouseEvent;
+import javafx.scene.control.*;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Pane;
 import javafx.stage.Popup;
 import javafx.stage.Stage;
+import javafx.scene.control.cell.PropertyValueFactory;
 
-import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
+import javafx.util.Callback;
 
 import java.util.HashMap;
+import java.util.Map;
 
 public class ShoppingController {
     @FXML
@@ -52,6 +53,7 @@ public class ShoppingController {
         cartPopup.setAutoHide(true);
 
         Item item1 = new Item("Hatt", ".");
+
         Item item2 = new Item("Tskjorte", "-");
         Item item3 = new Item("Kjole","2");
 
@@ -61,14 +63,27 @@ public class ShoppingController {
         cart.addItems(item1);
         cart.addItems(item2);
         cart.addItems(item3);
-        cart.removeItems(item2);
 
-
-        TableView<Item> tableView = new TableView();
+        TableView<Item> tableView = new TableView<Item>();
+        tableView.setLayoutX(960);
+        tableView.setLayoutY(500);
         TableColumn<Item, Integer> itemColumn = new TableColumn<>();
-        cart.getCartItems();
+        TableColumn<Item, Integer> amountsColumn = new TableColumn<>();
+       ;
+        HashMap<Item, Integer> cartHash = cart.getCartItems();
+        // use fully detailed type for Map.Entry<String, String>
+        ObservableList<Item> items = FXCollections.observableArrayList(cartHash.keySet());
+       // ObservableList<Integer> litems = FXCollections.observableArrayList(cartHash.values());
 
+        cartHash.keySet().forEach(item -> itemColumn.setCellValueFactory(new PropertyValueFactory<Item,Integer>("name")));
 
+        cartHash.keySet().forEach(key -> amountsColumn.setCellValueFactory(new PropertyValueFactory<Item,Integer>("price")));
+        TableColumn<Item,Integer> amountCol = new TableColumn<Item,Integer>("Amounts");
+        TableColumn<Map.Entry<String, String>, String> column2 = new TableColumn<>("Value");
+
+        tableView.getColumns().add(itemColumn);
+        tableView.getColumns().add(amountsColumn);
+        cartPopup.getContent().add(tableView);
 
 
     }

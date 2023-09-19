@@ -1,5 +1,6 @@
 package shop.example.shopping;
 
+import javafx.collections.ObservableList;
 import org.controlsfx.control.tableview2.filter.filtereditor.SouthFilter;
 
 import java.util.*;
@@ -7,6 +8,10 @@ import java.util.*;
 public class ShoppingCart{
     private HashMap<Item, Integer> cartItems = new HashMap<>();
 
+   /* public List<Integer> getAmounts(){
+
+    return
+    }*/
     public void addItems(Item item){
         if (cartItems.containsKey(item)){
             int currentAmount = cartItems.get(item);
@@ -42,6 +47,7 @@ public class ShoppingCart{
         return allItems;
 
     }
+
 
     public HashMap<Item, Integer> getCartItems(){
         return this.cartItems;
