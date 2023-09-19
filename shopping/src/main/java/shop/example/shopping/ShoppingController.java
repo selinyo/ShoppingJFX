@@ -51,7 +51,6 @@ public class ShoppingController {
 
         ShoppingCart cart = new ShoppingCart();
 
-
         TableView<Item> tableView = new TableView();
         TableColumn<Item, Integer> itemColumn = new TableColumn<>();
         System.out.println(cart.getPrice());
