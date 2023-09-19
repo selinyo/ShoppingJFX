@@ -1,0 +1,2 @@
+Black Loafers\0
+../Images/Item3.jpeg
