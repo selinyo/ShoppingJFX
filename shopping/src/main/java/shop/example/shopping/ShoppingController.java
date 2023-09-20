@@ -48,10 +48,10 @@ public class ShoppingController {
         cartPopup.show(stage);
         cartPopup.setAutoHide(true);
 
-        Item item1 = new Item("Hatt", ".",100);
+        Item item1 = new Item("Hatt",100, ".");
 
-        Item item2 = new Item("Tskjorte", "-",200);
-        Item item3 = new Item("Kjole","2",300);
+        Item item2 = new Item("Tskjorte",200, "-");
+        Item item3 = new Item("Kjole",300,"2");
 
         ShoppingCart cart = new ShoppingCart();
         cart.addItems(item1);

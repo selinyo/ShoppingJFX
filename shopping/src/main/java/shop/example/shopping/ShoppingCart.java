@@ -37,8 +37,8 @@ public class ShoppingCart{
 
     }
 
-   public int getSumPrice(){
-        return cartItems.keySet().stream().mapToInt(Item::getPrice).sum();
+   public double getSumPrice(){
+        return cartItems.keySet().stream().mapToDouble(Item::getPrice).sum();
     }
 
     public String getCartItemsAsString(){
@@ -56,9 +56,9 @@ public class ShoppingCart{
     }
 
     public static void main(String[] args) {
-        Item item1 = new Item("Hatt", ".", 123);
-        Item item2 = new Item("Tskjorte", "-", 456);
-        Item item3 = new Item("Kjole","2", 789);
+        Item item1 = new Item("Hatt", 123, "-");
+        Item item2 = new Item("Tskjorte", 456, "-" );
+        Item item3 = new Item("Kjole",789,"2" );
 
         ShoppingCart cart = new ShoppingCart();
 
