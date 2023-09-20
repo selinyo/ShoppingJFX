@@ -1,1 +1,1 @@
-Blue Jeans,../images/Item2.jpeg
+Blue Jeans,../images/Item2.jpeg,0.0
