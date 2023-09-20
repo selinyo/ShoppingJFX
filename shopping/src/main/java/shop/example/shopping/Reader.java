@@ -18,15 +18,15 @@ import java.util.stream.Stream;
 
 public class Reader {
 
-    URL url = getClass().getResource("txt/");
+    public URL textUrl = getClass().getResource("txt/");
     private List<Item> itemList = new ArrayList<Item>();
 
     public List<Item> getItems() throws IOException, URISyntaxException {
         itemList.clear();
-        List<String> allItemFiles = fileList(url);
+        List<String> allItemFiles = fileList(textUrl);
         for (String i : allItemFiles) {
             System.out.println(i);
-            URI uri = url.toURI();
+            URI uri = textUrl.toURI();
             String mainPath = Paths.get(uri).toString();
             InputStream stream = Files.newInputStream(Paths.get(mainPath,i));
             String allContent = new String(stream.readAllBytes(), StandardCharsets.UTF_8);
@@ -37,7 +37,7 @@ public class Reader {
         return itemList;
     }
     public List<String> fileList(URL url) throws IOException {
-        try (Stream<Path> stream = Files.list(Paths.get(url.toURI()))) {
+        try (Stream<Path> stream = Files.list(Paths.get(textUrl.toURI()))) {
             return stream
                     .filter(file -> !Files.isDirectory(file))
                     .map(Path::getFileName)
@@ -56,7 +56,7 @@ public class Reader {
         URL url1 = reader.getClass().getResource("txt/Item2.txt");
         File file1 = new File(url1.getPath());
         System.out.println(file1);
-        System.out.println(reader.fileList(reader.url));
+        System.out.println(reader.fileList(reader.textUrl));
         System.out.println(reader.fileList(reader.getClass().getResource("txt/")));
 
         System.out.println(reader.getItems());
