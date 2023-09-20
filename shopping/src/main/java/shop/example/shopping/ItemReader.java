@@ -23,18 +23,10 @@ public class ItemReader {
             String allContent = new String(Files.readAllBytes(new File("shopping/src/main/resources/shop/example/shopping/txt/"+i).toPath()));
             List<String> content = Arrays.asList(allContent.split(","));
 
-            itemList.add(new Item(content.get(0), content.get(1)));
+            itemList.add(new Item(content.get(0), Double.parseDouble(content.get(1)), content.get(2)));
         }
         
         return itemList;
-    }
-
-    //testing
-    public static void main(String[] args) throws IOException {
-        ItemReader reader = new ItemReader();
-        List<Item> list = reader.getItems();
-        System.out.println(list.get(2).getName());
-        
     }
 
     

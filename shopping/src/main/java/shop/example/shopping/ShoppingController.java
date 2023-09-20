@@ -37,6 +37,7 @@ public class ShoppingController {
         Label cartLabel = new Label("ZA WORDLO");
         Popup cartPopup = new Popup();
 
+
         cartLabel.setStyle(" -fx-background-color: white");
         cartPopup.getContent().add(cartLabel);
         // set size of label so popup will accomodate
@@ -47,10 +48,10 @@ public class ShoppingController {
         cartPopup.show(stage);
         cartPopup.setAutoHide(true);
 
-        Item item1 = new Item("Hatt", ".",100);
+        Item item1 = new Item("Hatt",100, ".");
 
-        Item item2 = new Item("Tskjorte", "-",200);
-        Item item3 = new Item("Kjole","2",300);
+        Item item2 = new Item("Tskjorte",200, "-");
+        Item item3 = new Item("Kjole",300,"2");
 
         ShoppingCart cart = new ShoppingCart();
         cart.addItems(item1);
@@ -58,21 +59,23 @@ public class ShoppingController {
         cart.addItems(item3);
 
         TableView<Item> tableView = new TableView<Item>();
+        tableView.setId("tableView");
         tableView.setLayoutX(ap.getWidth());
         tableView.setLayoutY(0);
-        TableColumn<Item, Integer> itemColumn = new TableColumn<>();
-        TableColumn<Item, Integer> amountsColumn = new TableColumn<>();
+        TableColumn<Item, Double> itemColumn = new TableColumn<>();
+        TableColumn<Item, Double> amountsColumn = new TableColumn<>();
        ;
-        HashMap<Item, Integer> cartHash = cart.getCartItems();
+        HashMap<Item, Double> cartHash = cart.getCartItems();
         // use fully detailed type for Map.Entry<String, String>
 
-        itemColumn.setCellValueFactory(new PropertyValueFactory<Item, Integer>("name"));
-        amountsColumn.setCellValueFactory(new PropertyValueFactory<Item, Integer>("price"));
+        itemColumn.setCellValueFactory(new PropertyValueFactory<Item, Double>("name"));
+        amountsColumn.setCellValueFactory(new PropertyValueFactory<Item, Double>("price"));
 
         tableView.getColumns().setAll(itemColumn, amountsColumn);
         tableView.setItems(cart.getItems());
         cartPopup.getContent().add(tableView);
         Label priceLabel = new Label();
+        priceLabel.setId("priceLabel");
         priceLabel.setText("Total price:" + cart.getSumPrice());
         priceLabel.setMaxHeight(100);
         priceLabel.setMaxWidth(200);
@@ -81,12 +84,14 @@ public class ShoppingController {
         cartPopup.getContent().add(priceLabel);
 
         Button deleteButton = new Button();
+        deleteButton.setId("deleteButton");
         deleteButton.setText("Delete that shit!");
         deleteButton.setMaxHeight(100);
         deleteButton.setMaxWidth(200);
         deleteButton.setLayoutX(ap.getWidth());
         deleteButton.setLayoutY(0);
         cartPopup.getContent().add(deleteButton);
+
         deleteButton.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent actionEvent) {
