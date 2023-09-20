@@ -28,7 +28,12 @@ public class ItemReader {
         
         return itemList;
     }
+    public static void main(String[] args) throws IOException {
+        ItemReader reader = new ItemReader();
 
+        System.out.println(reader.dir);
+
+    }
     
 };
 

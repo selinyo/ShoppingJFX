@@ -4,17 +4,32 @@ import javafx.event.ActionEvent;
 import javafx.event.Event;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
+import javafx.geometry.Insets;
 import javafx.scene.control.*;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Pane;
 import javafx.stage.Popup;
 import javafx.stage.Stage;
 import javafx.scene.control.cell.PropertyValueFactory;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.URI;
+import java.net.URISyntaxException;
+import java.net.URL;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 
 
 public class ShoppingController {
+    @FXML
+    public MenuBar menuBar;
+    @FXML
+    public ImageView iconId;
     @FXML
     private Button loginButton;
     @FXML
@@ -22,12 +37,50 @@ public class ShoppingController {
 
     @FXML
     private Pane allPane;
-    @FXML
-    protected void loginClick() {
-        loginButton.setText("WOEUIIII!");
-    }
+
     @FXML private AnchorPane ap;
-    //Stage stage = ap.getScene().getWindow();
+
+
+
+    @FXML
+    public void displayItems() throws IOException, URISyntaxException {
+        Reader reader = new Reader();
+        List<Item> itemList = reader.getItems();
+        int y = 1;
+        for(Item x : itemList){
+            Pane itemPane = new Pane();
+                Button addButton = new Button("Legg til i Kurv");
+                Label imageLabel = new Label(x.getName());
+                    imageLabel.setText(x.getName());
+
+                Label priceLabel= new Label(x.priceToString());
+
+            String urlString = x.getUrl().substring(10);
+                URL resourceUrl = new URL(getClass().getResource("images/")+urlString);
+                    URI uri = resourceUrl.toURI();
+                        String mainPath = Paths.get(uri).toString();
+
+            ImageView itemImage = new ImageView(mainPath);
+                itemImage.setFitWidth(350);
+                itemImage.setFitHeight(200);
+                itemImage.setLayoutX(y*350);
+                itemImage.setLayoutY(350);
+            y++;
+
+            addButton.setLayoutX(itemImage.getLayoutX());
+                addButton.setLayoutY(itemImage.getLayoutY());
+            imageLabel.setLayoutX(itemImage.getLayoutX() + itemImage.getFitWidth()/2 );
+                imageLabel.setLayoutY(itemImage.getLayoutY()-30);
+            priceLabel.setLayoutX(itemImage.getLayoutX());
+                priceLabel.setLayoutY(itemImage.getLayoutY() + itemImage.getFitHeight());
+
+            itemPane.getChildren().addAll(itemImage,imageLabel,addButton,priceLabel);
+
+            ap.getChildren().add(itemPane);
+
+        }
+    }
+
 
     @FXML
     protected void showCart(){
@@ -48,10 +101,10 @@ public class ShoppingController {
         cartPopup.show(stage);
         cartPopup.setAutoHide(true);
 
-        Item item1 = new Item("Hatt",100, ".");
+        Item item1 = new Item("Hatt", 100.0, ".");
 
-        Item item2 = new Item("Tskjorte",200, "-");
-        Item item3 = new Item("Kjole",300,"2");
+        Item item2 = new Item("Tskjorte",200.0, "-");
+        Item item3 = new Item("Kjole",300.0,"2");
 
         ShoppingCart cart = new ShoppingCart();
         cart.addItems(item1);
@@ -106,6 +159,14 @@ public class ShoppingController {
 
 
 
+
+    }
+
+    public static void main(String[] args) throws IOException {
+
+    }
+
+    public void loginClick(ActionEvent actionEvent) {
 
     }
 }
