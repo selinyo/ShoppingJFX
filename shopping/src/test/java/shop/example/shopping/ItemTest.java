@@ -12,8 +12,8 @@ class ItemTest {
     private ShoppingCart cart;
     @BeforeEach
     public void setUp(){
-         item1 = new Item("GooGoo", "@", 1881);
-         item2 = new Item("GaaGaa", "@", 919);
+         item1 = new Item("GooGoo",1881, "@" );
+         item2 = new Item("GaaGaa",919, "@" );
         cart = new ShoppingCart();
         cart.addItems(item1);
         cart.addItems(item2);
