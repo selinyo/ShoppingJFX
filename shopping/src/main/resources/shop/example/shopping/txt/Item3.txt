@@ -1,1 +1,1 @@
-Black Loafers,../Images/Item3.jpeg
+Black Loafers,1200,../Images/Item3.jpeg
