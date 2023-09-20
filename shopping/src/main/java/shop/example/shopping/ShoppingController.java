@@ -117,7 +117,6 @@ public class ShoppingController {
         tableView.setLayoutY(0);
         TableColumn<Item, Double> itemColumn = new TableColumn<>();
         TableColumn<Item, Double> amountsColumn = new TableColumn<>();
-       ;
         HashMap<Item, Double> cartHash = cart.getCartItems();
         // use fully detailed type for Map.Entry<String, String>
 
