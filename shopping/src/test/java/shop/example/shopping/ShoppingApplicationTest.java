@@ -28,7 +28,6 @@ import static org.testfx.api.FxAssert.verifyThat;
 
 
 class ShoppingApplicationTest extends ApplicationTest {
-
     private ShoppingController controller;
     private Parent root;
     @FXML Button cartButton;
@@ -38,6 +37,7 @@ class ShoppingApplicationTest extends ApplicationTest {
         root = loader.load();
         stage.setScene(new Scene(root));
         stage.show();
+
     }
 
     public Parent getRoot(){
@@ -46,16 +46,14 @@ class ShoppingApplicationTest extends ApplicationTest {
 
     @Test
     void tableViewLaunch() {
+        FxAssert.verifyThat();
        // FxAssert.verifyThat(window("MyWindow"), WindowMatchers.isShowing());
         clickOn(cartButton);
-        verifyThat(#)
-
     }
 
     @Test
     void stop() {
     }
-
 
     @Test
     void main() {

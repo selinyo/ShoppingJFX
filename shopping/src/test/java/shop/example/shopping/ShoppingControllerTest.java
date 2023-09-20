@@ -16,9 +16,9 @@ class ShoppingControllerTest {
         cart = new ShoppingCart();
         cart.addItems(item1);
         cart.addItems(item2);
-        in
     }
     @Test
+
     void loginClick() {
     }
 
