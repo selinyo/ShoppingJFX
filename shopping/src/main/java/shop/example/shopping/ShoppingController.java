@@ -62,14 +62,14 @@ public class ShoppingController {
         tableView.setId("tableView");
         tableView.setLayoutX(ap.getWidth());
         tableView.setLayoutY(0);
-        TableColumn<Item, Integer> itemColumn = new TableColumn<>();
-        TableColumn<Item, Integer> amountsColumn = new TableColumn<>();
+        TableColumn<Item, Double> itemColumn = new TableColumn<>();
+        TableColumn<Item, Double> amountsColumn = new TableColumn<>();
        ;
-        HashMap<Item, Integer> cartHash = cart.getCartItems();
+        HashMap<Item, Double> cartHash = cart.getCartItems();
         // use fully detailed type for Map.Entry<String, String>
 
-        itemColumn.setCellValueFactory(new PropertyValueFactory<Item, Integer>("name"));
-        amountsColumn.setCellValueFactory(new PropertyValueFactory<Item, Integer>("price"));
+        itemColumn.setCellValueFactory(new PropertyValueFactory<Item, Double>("name"));
+        amountsColumn.setCellValueFactory(new PropertyValueFactory<Item, Double>("price"));
 
         tableView.getColumns().setAll(itemColumn, amountsColumn);
         tableView.setItems(cart.getItems());
@@ -91,6 +91,7 @@ public class ShoppingController {
         deleteButton.setLayoutX(ap.getWidth());
         deleteButton.setLayoutY(0);
         cartPopup.getContent().add(deleteButton);
+
         deleteButton.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent actionEvent) {

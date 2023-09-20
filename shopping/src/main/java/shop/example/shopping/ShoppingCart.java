@@ -7,7 +7,7 @@ import org.controlsfx.control.tableview2.filter.filtereditor.SouthFilter;
 import java.util.*;
 
 public class ShoppingCart{
-    private HashMap<Item, Integer> cartItems = new HashMap<>();
+    private HashMap<Item, Double> cartItems = new HashMap<>();
     ObservableList<Item> items = FXCollections.observableArrayList();
 
     public ObservableList<Item> getItems() {
@@ -51,7 +51,7 @@ public class ShoppingCart{
     }
 
 
-    public HashMap<Item, Integer> getCartItems(){
+    public HashMap<Item, Double> getCartItems(){
         return this.cartItems;
     }
 
