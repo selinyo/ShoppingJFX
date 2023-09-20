@@ -37,6 +37,7 @@ public class ShoppingController {
         Label cartLabel = new Label("ZA WORDLO");
         Popup cartPopup = new Popup();
 
+
         cartLabel.setStyle(" -fx-background-color: white");
         cartPopup.getContent().add(cartLabel);
         // set size of label so popup will accomodate
@@ -58,6 +59,7 @@ public class ShoppingController {
         cart.addItems(item3);
 
         TableView<Item> tableView = new TableView<Item>();
+        tableView.setId("tableView");
         tableView.setLayoutX(ap.getWidth());
         tableView.setLayoutY(0);
         TableColumn<Item, Integer> itemColumn = new TableColumn<>();
@@ -73,6 +75,7 @@ public class ShoppingController {
         tableView.setItems(cart.getItems());
         cartPopup.getContent().add(tableView);
         Label priceLabel = new Label();
+        priceLabel.setId("priceLabel");
         priceLabel.setText("Total price:" + cart.getSumPrice());
         priceLabel.setMaxHeight(100);
         priceLabel.setMaxWidth(200);
@@ -81,6 +84,7 @@ public class ShoppingController {
         cartPopup.getContent().add(priceLabel);
 
         Button deleteButton = new Button();
+        deleteButton.setId("deleteButton");
         deleteButton.setText("Delete that shit!");
         deleteButton.setMaxHeight(100);
         deleteButton.setMaxWidth(200);
