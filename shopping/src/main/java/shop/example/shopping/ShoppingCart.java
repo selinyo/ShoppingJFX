@@ -56,9 +56,9 @@ public class ShoppingCart{
     }
 
     public static void main(String[] args) {
-        Item item1 = new Item("Hatt", 123, "-");
-        Item item2 = new Item("Tskjorte", 456, "-" );
-        Item item3 = new Item("Kjole",789,"2" );
+        Item item1 = new Item("Hatt", 123.0, "-");
+        Item item2 = new Item("Tskjorte", 456.0, "-" );
+        Item item3 = new Item("Kjole",789.0,"2" );
 
         ShoppingCart cart = new ShoppingCart();
 

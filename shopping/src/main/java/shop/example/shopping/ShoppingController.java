@@ -5,16 +5,24 @@ import javafx.event.Event;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Pane;
 import javafx.stage.Popup;
 import javafx.stage.Stage;
 import javafx.scene.control.cell.PropertyValueFactory;
 
+import java.io.IOException;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 
 
 public class ShoppingController {
+    @FXML
+    public MenuBar menuBar;
+    @FXML
+    public ImageView iconId;
     @FXML
     private Button loginButton;
     @FXML
@@ -22,12 +30,31 @@ public class ShoppingController {
 
     @FXML
     private Pane allPane;
-    @FXML
-    protected void loginClick() {
-        loginButton.setText("WOEUIIII!");
-    }
+
     @FXML private AnchorPane ap;
-    //Stage stage = ap.getScene().getWindow();
+
+
+
+    @FXML
+    public void displayItems() throws IOException {
+        ItemReader reader = new ItemReader();
+        List<Item> itemList = reader.getItems();
+        for(Item x : itemList){
+            Pane itemPane = new Pane();
+            Button addButton = new Button("Legg til i Kurv");
+            Label imageLabel = new Label(x.getName());
+            Label priceLabel= new Label(x.priceToString());
+            String urlString = x.getUrl();
+            System.out.println(urlString.substring(3));
+            ImageView itemImage = new ImageView(urlString.substring(3));
+            itemPane.getChildren().add(imageLabel);
+            itemPane.getChildren().add(itemImage);
+            itemPane.getChildren().add(priceLabel);
+            itemPane.getChildren().add(addButton);
+            ap.getChildren().add(itemPane);
+        }
+    }
+
 
     @FXML
     protected void showCart(){
@@ -48,10 +75,10 @@ public class ShoppingController {
         cartPopup.show(stage);
         cartPopup.setAutoHide(true);
 
-        Item item1 = new Item("Hatt",100, ".");
+        Item item1 = new Item("Hatt", 100.0, ".");
 
-        Item item2 = new Item("Tskjorte",200, "-");
-        Item item3 = new Item("Kjole",300,"2");
+        Item item2 = new Item("Tskjorte",200.0, "-");
+        Item item3 = new Item("Kjole",300.0,"2");
 
         ShoppingCart cart = new ShoppingCart();
         cart.addItems(item1);
@@ -107,6 +134,14 @@ public class ShoppingController {
 
 
 
+
+    }
+
+    public static void main(String[] args) throws IOException {
+
+    }
+
+    public void loginClick(ActionEvent actionEvent) {
 
     }
 }
