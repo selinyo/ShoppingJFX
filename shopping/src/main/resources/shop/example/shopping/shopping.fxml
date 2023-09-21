@@ -3,63 +3,16 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.Menu?>
 <?import javafx.scene.control.MenuBar?>
-<?import javafx.scene.control.MenuItem?>
-<?import javafx.scene.control.PasswordField?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane fx:id="ap" prefHeight="1080.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/20.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="shop.example.shopping.ShoppingController">
+<AnchorPane fx:id="ap" prefHeight="1080.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="shop.example.shopping.ShoppingController">
    <children>
       <Pane id="whole" fx:id="allPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0" style="-fx-background-color: purple;">
          <children>
             <MenuBar id="menyen" fx:id="menu_bar" prefHeight="25.0" prefWidth="1920.0" style="-fx-background-color: pink; -fx-border-color: black; -fx-border-style: dashed;">
-               <menus>
-                  <Menu id="login" mnemonicParsing="false" text="Login">
-                     <items>
-                        <MenuItem mnemonicParsing="false" text="username_login">
-                           <graphic>
-                              <PasswordField id="username" />
-                           </graphic>
-                        </MenuItem>
-                        <MenuItem mnemonicParsing="false" text="Unspecified Action">
-                           <graphic>
-                              <Button fx:id="loginButton" mnemonicParsing="false" onAction="#loginClick" text="Login">
-                                 <graphic>
-                                    <PasswordField id="password" />
-                                 </graphic>
-                              </Button>
-                           </graphic>
-                        </MenuItem>
-                     </items>
-                  </Menu>
-                  <Menu mnemonicParsing="false" text="Clothing">
-                     <items>
-                        <Menu mnemonicParsing="false" text="Mens">
-                           <items>
-                              <MenuItem mnemonicParsing="false" text="Pants" />
-                              <MenuItem mnemonicParsing="false" text="Shots" />
-                           </items>
-                        </Menu>
-                        <Menu mnemonicParsing="false" text="Womens">
-                           <items>
-                              <MenuItem mnemonicParsing="false" text="Skirts" />
-                              <MenuItem mnemonicParsing="false" text="Shirts" />
-                           </items>
-                        </Menu>
-                     </items>
-                  </Menu>
-                  <Menu mnemonicParsing="false" text="About Us">
-                     <items>
-                        <MenuItem mnemonicParsing="false" text="Contact" />
-                        <MenuItem mnemonicParsing="false" text="History" />
-                     </items>
-                  </Menu>
-               </menus>
                <padding>
                   <Insets top="5.0" />
                </padding>
@@ -71,11 +24,6 @@
             </Label>
          </children>
       </Pane>
-      <ImageView fx:id="icon_id" fitHeight="150.0" fitWidth="960.0" layoutX="960.0" pickOnBounds="true" preserveRatio="true">
-         <image>
-            <Image url="@../../../../images/shop.example.shopping/EveCharm.jpg" />
-         </image>
-      </ImageView>
       <Button fx:id="cartButton" mnemonicParsing="false" onAction="#showCart" text="Shopping Cart" AnchorPane.rightAnchor="0.0">
          <font>
             <Font name="System Bold Italic" size="15.0" />
