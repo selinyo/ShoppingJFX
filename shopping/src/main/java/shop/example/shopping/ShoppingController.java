@@ -23,6 +23,7 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.stream.Stream;
 
 
 public class ShoppingController {
@@ -35,21 +36,26 @@ public class ShoppingController {
     @FXML
     private Button cartButton;
 
+    private ShoppingCart cart = new ShoppingCart();
+
     @FXML
     private Pane allPane;
 
     @FXML private AnchorPane ap;
 
 
-
     @FXML
     public void displayItems() throws IOException, URISyntaxException {
         ItemReader reader = new ItemReader();
         List<Item> itemList = reader.getItems();
+
         int y = 1;
         for(Item x : itemList){
             Pane itemPane = new Pane();
                 Button addButton = new Button("Legg til i Kurv");
+                /*addButton.setId(x.getName());
+                map.put(addButton.getId(), x);*/
+                addButton.setOnAction(e -> addButtonHandler(x));
                 Label imageLabel = new Label(x.getName());
                     imageLabel.setText(x.getName());
 
@@ -81,6 +87,9 @@ public class ShoppingController {
         }
     }
 
+    public void addButtonHandler(Item s){
+        cart.addItems(s);
+    }
 
     @FXML
     protected void showCart(){
@@ -101,15 +110,6 @@ public class ShoppingController {
         cartPopup.show(stage);
         cartPopup.setAutoHide(true);
 
-        Item item1 = new Item("Hatt", 100.0, ".");
-
-        Item item2 = new Item("Tskjorte",200.0, "-");
-        Item item3 = new Item("Kjole",300.0,"2");
-
-        ShoppingCart cart = new ShoppingCart();
-        cart.addItems(item1);
-        cart.addItems(item2);
-        cart.addItems(item3);
 
         TableView<Item> tableView = new TableView<Item>();
         tableView.setId("tableView");

@@ -8,7 +8,7 @@ import java.util.*;
 
 public class ShoppingCart{
     private HashMap<Item, Double> cartItems = new HashMap<>();
-    ObservableList<Item> items = FXCollections.observableArrayList();
+    private ObservableList<Item> items = FXCollections.observableArrayList();
 
     public ObservableList<Item> getItems() {
         return items;
