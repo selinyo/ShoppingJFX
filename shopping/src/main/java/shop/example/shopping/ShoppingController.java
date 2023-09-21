@@ -44,7 +44,7 @@ public class ShoppingController {
 
     @FXML
     public void displayItems() throws IOException, URISyntaxException {
-        Reader reader = new Reader();
+        ItemReader reader = new ItemReader();
         List<Item> itemList = reader.getItems();
         int y = 1;
         for(Item x : itemList){

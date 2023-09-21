@@ -2,7 +2,11 @@ package shop.example.shopping;
 
 import java.io.File;
 import java.io.IOException;
+import java.net.URI;
+import java.net.URISyntaxException;
+import java.net.URL;
 import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -10,17 +14,19 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public class ItemReader {
-    private String dir = "shopping/src/main/resources/shop/example/shopping/txt";
+
     private List<Item> itemList = new ArrayList<Item>();
-
-    public List<Item> getItems() throws IOException {
+    public URL textUrl = getClass().getResource("txt/");
+    public List<Item> getItems() throws IOException, URISyntaxException {
         itemList.clear();
+        URI uri = textUrl.toURI();
+        String mainPath = Paths.get(uri).toString();
 
-        List<String> allItemFiles = Stream.of(new File(dir).listFiles()).map(File::getName).collect(Collectors.toList());
+        List<String> allItemFiles = Stream.of(new File(mainPath).listFiles()).map(File::getName).collect(Collectors.toList());
 
         for (String i : allItemFiles) {
-            
-            String allContent = new String(Files.readAllBytes(new File("shopping/src/main/resources/shop/example/shopping/txt/"+i).toPath()));
+
+            String allContent = new String(Files.readAllBytes(new File(mainPath+"/"+i).toPath()));
             List<String> content = Arrays.asList(allContent.split(","));
 
             itemList.add(new Item(content.get(0), Double.parseDouble(content.get(1)), content.get(2)));
@@ -28,10 +34,11 @@ public class ItemReader {
         
         return itemList;
     }
-    public static void main(String[] args) throws IOException {
+    public static void main(String[] args) throws IOException, URISyntaxException {
         ItemReader reader = new ItemReader();
 
-        System.out.println(reader.dir);
+        System.out.println(reader.textUrl);
+        System.out.println(reader.getItems());
 
     }
     
