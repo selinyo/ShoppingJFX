@@ -5,7 +5,6 @@ import javafx.collections.ObservableList;
 import org.controlsfx.control.tableview2.filter.filtereditor.SouthFilter;
 
 import java.util.*;
-
 public class ShoppingCart{
     private HashMap<Item, Double> cartItems = new HashMap<>();
     private ObservableList<Item> items = FXCollections.observableArrayList();

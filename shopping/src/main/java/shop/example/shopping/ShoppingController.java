@@ -50,6 +50,7 @@ public class ShoppingController {
         List<Item> itemList = reader.getItems();
 
         int y = 1;
+
         for(Item x : itemList){
             Pane itemPane = new Pane();
                 Button addButton = new Button("Legg til i Kurv");
