@@ -35,9 +35,27 @@ public class ShoppingController {
     @FXML
     private Pane allPane;
 
+    @FXML
+    private FlowPane shopContent;
+
     @FXML private AnchorPane ap;
 
-/*
+    ArrayList example = new ArrayList<String>();
+    private String imagePath = "../../resources/shopping/images/";
+    example.append(new Item("1", 1, imagePath + "Item1"));
+    example.append(new Item("2", 1, imagePath + "Item2"));
+    example.append(new Item("3", 1, imagePath + "Item3"));
+
+    public void generateItemButtons{
+        shopContent.getChildren().clear();
+        for (Item i: example) {
+            ImageView newItem = new ImageView(StartPanel.class.getResource(i.getUrl()).toExternalForm());
+            shopContent.getChildren.add(newItem)
+            shopContent.getChildren().add(newItem);
+        }
+    }
+
+    /*
     @FXML
     public void displayItems() throws IOException, URISyntaxException {
         ItemReader reader = new ItemReader();
@@ -158,7 +176,7 @@ public class ShoppingController {
     }
 
     public static void main(String[] args) throws IOException {
-
+        System.out.printf("hei");
     }
 
     public void loginClick(ActionEvent actionEvent) {

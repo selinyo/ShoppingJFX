@@ -42,7 +42,7 @@ public class ReceiptController {
     public void returnButton() throws Exception {
             try {
             returnbutton.setonAction(event -> {
-                FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource(shopping.fxml));
+                FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource(Shopping.fxml));
                 Parent root = (Parent) fxmlLoader.load();
                 Stage stage = new Stage();
                 stage.setScene(new Scene(root));
