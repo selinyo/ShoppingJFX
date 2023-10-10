@@ -5,10 +5,17 @@ public class Item {
     private Double price;
     private String url;
 
-    public Item(String name, Double price, String url) {
+    private int id;
+
+    public Item(int id, String name, Double price, String url) {
+        this.id = id;
         this.name = name;
         this.url = url;
         this.price = price;
+    }
+
+    public Item(){
+        super();
     }
     public String priceToString(){
         return   getPrice().toString();
@@ -25,6 +32,8 @@ public class Item {
     public String getUrl() {
         return url;
     }
+
+    public int getId(){ return id; }
 
     
 }

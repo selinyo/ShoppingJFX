@@ -10,6 +10,9 @@ import javafx.scene.layout.Pane;
 import javafx.stage.Popup;
 import javafx.stage.Stage;
 import javafx.scene.control.cell.PropertyValueFactory;
+import shopping.core.Item;
+import shopping.core.ShoppingCart;
+import shopping.ui.JsonManager;
 
 import java.io.IOException;
 import java.net.URI;
@@ -37,29 +40,30 @@ public class ShoppingController {
 
     @FXML private AnchorPane ap;
 
-/*
+    private JsonManager manager = new JsonManager();
+
+
     @FXML
     public void displayItems() throws IOException, URISyntaxException {
-        ItemReader reader = new ItemReader();
-        List<Item> itemList = reader.getItems();
+        List<Item> itemList = List.of(manager.getDeserializer().getItems());
 
         int y = 1;
 
         for(Item x : itemList){
+            System.out.println(x.getUrl());
             Pane itemPane = new Pane();
                 Button addButton = new Button("Legg til i Kurv");
-                /*addButton.setId(x.getName());
-                map.put(addButton.getId(), x);
                 addButton.setOnAction(e -> addButtonHandler(x));
                 Label imageLabel = new Label(x.getName());
                     imageLabel.setText(x.getName());
 
                 Label priceLabel= new Label(x.priceToString());
 
-            String urlString = x.getUrl().substring(10);
+            String urlString = x.getUrl();
+            System.out.println(getClass().getResource("images/"+urlString));
                 URL resourceUrl = new URL(getClass().getResource("images/")+urlString);
-                    URI uri = resourceUrl.toURI();
-                        String mainPath = Paths.get(uri).toString();
+                    String mainPath = resourceUrl.toURI().toString();
+
 
             ImageView itemImage = new ImageView(mainPath);
                 itemImage.setFitWidth(350);
@@ -80,7 +84,7 @@ public class ShoppingController {
             ap.getChildren().add(itemPane);
 
         }
-    }*/
+    }
 
     public void addButtonHandler(Item s){
         cart.addItems(s);

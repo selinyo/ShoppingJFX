@@ -1,1 +1,0 @@
-White Blouse,300,../images/Item1.jpeg
