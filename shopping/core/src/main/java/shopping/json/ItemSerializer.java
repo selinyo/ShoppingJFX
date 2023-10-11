@@ -1,6 +1,5 @@
 package shopping.json;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.fasterxml.jackson.databind.ser.std.MapSerializer;
@@ -14,11 +13,20 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class ItemSerializer {
+public class ItemSerializer{
     final private ObjectMapper ItemMapper = new ObjectMapper();
-   // private Map<LocalTime, List<Item>> cartMap = new HashMap<>();
 
-    File file = new File("C:\\Users\\syedw\\IdeaProjects\\gr2306\\shopping\\fxutil\\src\\main\\resources\\shopping\\util\\Receipt.json");
+    final private String itemPath = "/fxutil/src/main/resources/shopping/util/Item.json";
+    public String getItemPath() {
+        return itemPath;
+    }
+
+    final private String receiptPath = "/fxutil/src/main/resources/shopping/util/Receipt.json";
+    public String getReceiptPath() {
+        return receiptPath;
+    }
+
+
 
     @JsonSerialize(keyUsing = MapSerializer.class)
     public Map<LocalTime, List<Item>> cartHash = new HashMap<>();
@@ -32,45 +40,10 @@ public class ItemSerializer {
 
 
 
-    public void writeToFile(ShoppingCart shoppingCart) throws IOException {
+    public void writeToFile(ShoppingCart shoppingCart, File file) throws IOException {
             cartHash.put(timeCheckout.now(), shoppingCart.getItems());
             ItemMapper.writeValue(file, cartHash);
     }
-
-    public static void main(String[] args) throws IOException {
-        ItemSerializer serializer = new ItemSerializer();
-        File file = new File("C:\\Users\\syedw\\IdeaProjects\\gr2306\\shopping\\fxutil\\src\\main\\resources\\shopping\\util\\Receipt.json");
-
-
-
-        Item item1 = new Item(1,"Yuki", 50.00, "nno");
-        Item item2 = new Item(9,"Yuki", 99.00, "nno");
-
-        Item item3 = new Item(5,"Yuki", 23.00, "nno");
-
-        Item item4 = new Item(1,"Wahib", 50.00, "nno");
-        Item item5 = new Item(9,"Wahib", 99.00, "nno");
-
-        Item item6 = new Item(5,"Wahib", 23.00, "nno");
-
-        ShoppingCart cart = new ShoppingCart();
-
-        ShoppingCart cart1 = new ShoppingCart();
-
-
-        cart.addItems(item1);
-        cart.addItems(item2);
-        cart.addItems(item3);
-        serializer.writeToFile(cart);
-        //System.out.println(mapper.cartHash);
-
-
-        cart1.addItems(item4);
-        cart1.addItems(item5);
-        cart1.addItems(item6);
-        serializer.writeToFile(cart1);
-    }
-
 
 
 }

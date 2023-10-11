@@ -12,8 +12,10 @@ import javafx.stage.Stage;
 import javafx.scene.control.cell.PropertyValueFactory;
 import shopping.core.Item;
 import shopping.core.ShoppingCart;
+import shopping.json.ItemDeserializer;
 import shopping.ui.JsonManager;
 
+import java.io.File;
 import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;
@@ -41,11 +43,14 @@ public class ShoppingController {
     @FXML private AnchorPane ap;
 
     private JsonManager manager = new JsonManager();
-
-
+    private String currentDirectory = new File(System.getProperty("user.dir")).getParent();
+    private String itemPath = manager.getDeserializer().getItemPath();
     @FXML
     public void displayItems() throws IOException, URISyntaxException {
-        List<Item> itemList = List.of(manager.getDeserializer().getItems());
+        ItemDeserializer deserializer = manager.getDeserializer();
+        System.out.println(currentDirectory);
+        System.out.println(new File(currentDirectory+deserializer.getItemPath()));
+        List<Item> itemList = List.of(deserializer.getItems(new File(currentDirectory+itemPath)));
 
         int y = 1;
 

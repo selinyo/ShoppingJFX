@@ -1,29 +1,37 @@
 package shopping.json;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.DeserializationContext;
 import com.fasterxml.jackson.databind.KeyDeserializer;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.core.*;
-import com.fasterxml.jackson.databind.module.SimpleModule;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-
-import javafx.util.converter.LocalTimeStringConverter;
+import com.fasterxml.jackson.databind.module.SimpleModule;
 import shopping.core.Item;
-import shopping.core.ShoppingCart;
 
 import java.io.File;
 import java.io.IOException;
-import java.io.StringWriter;
-import java.util.*;
 import java.time.LocalTime;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 public class ItemDeserializer extends KeyDeserializer {
 
 
     final private ObjectMapper ItemMapper = new ObjectMapper();
+    final private String itemPath = "/fxutil/target/classes/shopping//util/Item.json";
 
-final public File itemJSONfile = new File("C:\\Users\\syedw\\IdeaProjects\\gr2306\\shopping\\fxutil\\src\\main\\resources\\shopping\\util\\Item.json");
-    final public File receiptFile = new File("C:\\Users\\syedw\\IdeaProjects\\gr2306\\shopping\\fxutil\\src\\main\\resources\\shopping\\util\\Receipt.json");
+    public String getItemPath() {
+        return itemPath;
+    }
+
+    final private String receiptPath = "/fxutil/src/main/resources/shopping/util/Receipt.json";
+
+    public String getReceiptPath() {
+        return receiptPath;
+    }
+
+
     @JsonDeserialize(keyUsing = ItemDeserializer.class)
     public Map<LocalTime, List<Item>> cartMap = new HashMap<>();
 
@@ -41,38 +49,21 @@ final public File itemJSONfile = new File("C:\\Users\\syedw\\IdeaProjects\\gr230
         SimpleModule simpleModule = new SimpleModule();
         simpleModule.addKeyDeserializer(LocalTime.class, new ItemDeserializer());
         ItemMapper.registerModule(simpleModule);
-       Map<LocalTime, List<Item>> map = ItemMapper.readValue(receiptFile, typeRef);
+       Map<LocalTime, List<Item>> map = ItemMapper.readValue(file, typeRef);
 
        return map;
     }
 
     @Override
     public LocalTime deserializeKey(String s,
-                                    DeserializationContext deserializationContext) throws IOException {
-
+        DeserializationContext deserializationContext) throws IOException{
         return LocalTime.parse(s);
     }
 
-    public Item[] getItems() throws IOException {
-
-        Item[] itemList = ItemMapper.readValue(itemJSONfile, Item[].class);
+    public Item[] getItems(File file) throws IOException {
+        Item[] itemList = ItemMapper.readValue(file, Item[].class);
         return itemList;
     }
-    public static void main(String[] args) throws IOException {
-        ItemDeserializer deserializer = new ItemDeserializer();
-        File file = new File("C:\\Users\\syedw\\IdeaProjects\\gr2306\\shopping\\fxutil\\src\\main\\resources\\shopping\\util\\Receipt.json");
-
-        System.out.println(deserializer.getItemList(file));
-
-        System.out.println(deserializer.getItemList(file).get(LocalTime.parse("15:08:31.023760200")).get(0).getPrice());
-        for ( LocalTime key : deserializer.getItemList(file).keySet() ) {
-            System.out.println( key );
-        }
-        System.out.println(List.of(deserializer.getItems()));
-    }
-
-
-
 
 
 }
