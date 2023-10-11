@@ -4,8 +4,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="59c1c169-5ace-4118-a240-73fe5d85b856" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/shopping/fxui/src/main/resources/shopping/Receipt.fxml" afterDir="false" />
+    <list default="true" id="59c1c169-5ace-4118-a240-73fe5d85b856" name="Changes" comment="Expand Receipt.fxml and connect to ReceiptController.java&#10;&#10;Add tableview in Receipt.fxml.&#10;Make function in ReceiptController.java to display Items in ObservableList from json file.&#10;&#10;Co-authored-by:&#10;Synne Vineshaugen Raad &lt;synnevr@stud.ntnu.no&gt;">
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_10_10_2023_21_41__Changes_.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/shopping/core/src/main/java/shopping/json/ItemDeserializer.java" beforeDir="false" afterPath="$PROJECT_DIR$/shopping/core/src/main/java/shopping/json/ItemDeserializer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/shopping/fxui/src/main/java/shopping/ReceiptController.java" beforeDir="false" afterPath="$PROJECT_DIR$/shopping/fxui/src/main/java/shopping/ReceiptController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/shopping/fxui/src/main/java/shopping/ShoppingController.java" beforeDir="false" afterPath="$PROJECT_DIR$/shopping/fxui/src/main/java/shopping/ShoppingController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/shopping/fxui/src/main/resources/shopping/Receipt.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/shopping/fxui/src/main/resources/shopping/Receipt.fxml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -15,7 +20,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="master" />
+        <entry key="$PROJECT_DIR$" value="16-make-changes-in-shoppingcontroller-java-and-shopping-fxml" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -28,28 +33,77 @@
   &quot;associatedIndex&quot;: 0
 }</component>
   <component name="ProjectId" id="2WI1A4CKcgvCS7XD2zxWMfSdSii" />
+  <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "RunOnceActivity.OpenProjectViewOnStart": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "WebServerToolWindowFactoryState": "false",
-    "git-widget-placeholder": "13-make-receipt-fxml",
-    "last_opened_file_path": "C:/Users/linn/IdeaProjects/gr2306",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Modules",
-    "project.structure.proportion": "0.0",
-    "project.structure.side.proportion": "0.0",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;13-make-receipt-fxml&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/linn/IdeaProjects/gr2306&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
+  <component name="RunManager" selected="Application.ReceiptController">
+    <configuration name="ReceiptController" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="shopping.ReceiptController" />
+      <module name="fxui" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="shopping.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="ShoppingApplication" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="shopping.ShoppingApplication" />
+      <module name="fxui" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="shopping.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="ShoppingCart" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="shopping.core.ShoppingCart" />
+      <module name="core" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="shopping.core.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Application.ReceiptController" />
+        <item itemvalue="Application.ShoppingCart" />
+        <item itemvalue="Application.ShoppingApplication" />
+      </list>
+    </recent_temporary>
+  </component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
@@ -85,5 +139,10 @@
         </entry>
       </map>
     </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Merge branch '16-make-changes-in-shoppingcontroller-java-and-shopping-fxml' into 'master'&#10;&#10;Resolve &quot;Make changes in ShoppingController.java and Shopping.fxml&quot;&#10;&#10;Closes #16&#10;&#10;See merge request it1901/groups-2023/gr2306/gr2306!18" />
+    <MESSAGE value="Expand Receipt.fxml and connect to ReceiptController.java&#10;&#10;Add tableview in Receipt.fxml.&#10;Make function in ReceiptController.java to display Items in ObservableList from json file.&#10;&#10;Co-authored-by:&#10;Synne Vineshaugen Raad &lt;synnevr@stud.ntnu.no&gt;" />
+    <option name="LAST_COMMIT_MESSAGE" value="Expand Receipt.fxml and connect to ReceiptController.java&#10;&#10;Add tableview in Receipt.fxml.&#10;Make function in ReceiptController.java to display Items in ObservableList from json file.&#10;&#10;Co-authored-by:&#10;Synne Vineshaugen Raad &lt;synnevr@stud.ntnu.no&gt;" />
   </component>
 </project>
