@@ -6,35 +6,41 @@ import javafx.fxml.FXMLLoader;
 import javafx.fxml.FXML;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 
 import javafx.scene.text.Text;
 import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
-import javafx.scene.text.TextFlow;
 import shopping.core.Item;
+import shopping.core.ShoppingCart;
 import shopping.json.ItemDeserializer;
 import shopping.ui.JsonManager;
 
 import java.io.File;
 import java.io.IOException;
+import java.net.URISyntaxException;
 import java.time.LocalTime;
 import java.util.*;
 
+public class ReceiptController  extends AnchorPane{
 
-public class ReceiptController {
 
     @FXML
     private Button returnButton;
 
-    @FXML
-    public Text datafield;
+    public ShoppingCart getNewCart() {
+        return newCart;
+    }
+    public ShoppingCart setNewCart(ShoppingCart cart) {
+        return newCart = cart;
+    }
+
+    ShoppingCart newCart;
+
 
     @FXML
-    public TextFlow receiptTextArea;
-
-    @FXML
-    public ListView receiptListView;
+    private AnchorPane background;
 
     final private JsonManager jsnmng = new JsonManager();
 
@@ -45,41 +51,44 @@ public class ReceiptController {
     final private String receiptPath = itemdes.getReceiptPath();
 
     private ObservableList<LocalTime> times = FXCollections.observableArrayList();
+    @FXML
+    public ListView receiptListView = new ListView(times);
 
     private List<List<Item>> receiptItems = new ArrayList<List<Item>>();
 
 
     final private File reciptFile = new File(systemDirectory+receiptPath);
     public Map<LocalTime, List<Item>> getMap() throws IOException {
+        System.out.println(reciptFile);
+        System.out.println(itemdes.getItemList(reciptFile));
         return itemdes.getItemList(reciptFile);
     };
 
     public void initialize() throws IOException {
+        System.out.println(getMap().keySet());
         times.addAll(getMap().keySet());
+        System.out.println(times.get(0) +""+times.get(1));
         receiptListView.setItems(times);
-
-        for (LocalTime t : times) {
-            receiptItems.add(getMap().get(t));
-        }
+        System.out.println(receiptListView);
+        System.out.println(receiptListView.getItems());
+        receiptListView.refresh();
     }
 
 
-    public void functionInitialize() throws IOException {
+    public void functionInitialize() throws IOException, URISyntaxException {
 
-            returnButton.setOnAction(event -> {
-                FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("shopping.fxml"));
-                Parent root;
-                try {
-                    root = (Parent) fxmlLoader.load();
-                } catch (IOException e) {
-                    throw new RuntimeException(e);
-                }
-                Stage stage = new Stage();
-                stage.setScene(new Scene(root));
-                stage.show();
-            });
-
-
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/shopping/Shopping.fxml"));
+        Parent root = fxmlLoader.load();
+        ShoppingController controller = fxmlLoader.getController();
+        Scene scene = new Scene(root);
+        Stage stage = (Stage) returnButton.getScene().getWindow();
+        stage.setScene(scene);
+        stage.show();
+        controller.displayItems();
+        System.out.println(newCart.getItems());
+        newCart.addItems(new Item(2,"Goo",10.00,"@"));
+        controller.setCart(newCart);
+        System.out.println(controller.getCart().getItems());
     }
 
     public static void main(String[] args) throws IOException {

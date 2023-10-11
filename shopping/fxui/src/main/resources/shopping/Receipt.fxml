@@ -31,6 +31,6 @@
               </Text>
          </children>
       </Pane>
-      <Button fx:id="returnButton" layoutX="6.0" layoutY="5.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="95.0" text="Back to shop" />
+      <Button fx:id="returnButton" onAction="#functionInitialize"  layoutX="6.0" layoutY="5.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="95.0" text="Back to shop" />
     </children>
 </AnchorPane>
