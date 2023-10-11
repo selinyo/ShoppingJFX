@@ -1,4 +1,4 @@
-module shopping.fxui {
+module Shopping.fxui {
     requires javafx.controls;
     requires javafx.fxml;
     requires shopping.core;

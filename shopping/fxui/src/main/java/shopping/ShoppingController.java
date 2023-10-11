@@ -40,6 +40,9 @@ public class ShoppingController {
     @FXML
     private Pane allPane;
 
+    @FXML
+    private FlowPane shopContent;
+
     @FXML private AnchorPane ap;
 
     private JsonManager manager = new JsonManager();
@@ -167,7 +170,7 @@ public class ShoppingController {
     }
 
     public static void main(String[] args) throws IOException {
-
+        System.out.printf("hei");
     }
 
     public void loginClick(ActionEvent actionEvent) {
