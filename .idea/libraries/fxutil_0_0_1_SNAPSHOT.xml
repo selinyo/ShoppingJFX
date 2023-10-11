@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="fxutil-0.0.1-SNAPSHOT">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/shopping/fxutil/target/fxutil-0.0.1-SNAPSHOT.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

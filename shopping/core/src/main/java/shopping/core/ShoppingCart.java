@@ -1,5 +1,6 @@
 package shopping.core;
 
+import com.fasterxml.jackson.annotation.JsonValue;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
@@ -39,6 +40,16 @@ public class ShoppingCart{
         return cartItems.keySet().stream().mapToDouble(Item::getPrice).sum();
     }
 
+
+    @JsonValue
+    public String cartItemsAsString(){
+        StringBuilder allItems = new StringBuilder();
+        for (Item x : cartItems.keySet()){
+            allItems.append(x.getName()).append(" ").append(cartItems.get(x)).append(" ");
+        }
+        return allItems.toString();
+    }
+
     public String getCartItemsAsString(){
         StringBuilder allItems = new StringBuilder();
         for (Item x : cartItems.keySet()){
@@ -54,9 +65,9 @@ public class ShoppingCart{
     }
 
     public static void main(String[] args) {
-        Item item1 = new Item("Hatt", 123.0, "-");
-        Item item2 = new Item("Tskjorte", 456.0, "-" );
-        Item item3 = new Item("Kjole",789.0,"2" );
+        Item item1 = new Item(1,"Hatt", 123.0, "-");
+        Item item2 = new Item(1,"Tskjorte", 456.0, "-" );
+        Item item3 = new Item(1,"Kjole",789.0,"2" );
 
         ShoppingCart cart = new ShoppingCart();
 

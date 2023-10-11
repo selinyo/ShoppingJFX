@@ -1,4 +1,4 @@
-package shopping;
+package shopping.core;
 
 import java.io.File;
 import java.io.IOException;
@@ -29,7 +29,7 @@ public class ItemReader {
             String allContent = new String(Files.readAllBytes(new File(mainPath+"/"+i).toPath()));
             List<String> content = Arrays.asList(allContent.split(","));
 
-            itemList.add(new Item(content.get(0), Double.parseDouble(content.get(1)), content.get(2)));
+            itemList.add(new Item(1,content.get(0), Double.parseDouble(content.get(1)), content.get(2)));
         }
         
         return itemList;
