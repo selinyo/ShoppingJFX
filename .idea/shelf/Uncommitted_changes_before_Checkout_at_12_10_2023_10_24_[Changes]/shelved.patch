@@ -1,0 +1,469 @@
+Index: shopping/fxui/pom.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><project xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\r\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd\">\r\n    <modelVersion>4.0.0</modelVersion>\r\n    <artifactId>fxui</artifactId>\r\n\r\n    <parent>\r\n        <groupId>gr2306.shopping</groupId>\r\n        <artifactId>parent</artifactId>\r\n        <version>0.0.1-SNAPSHOT</version>\r\n        <relativePath>../pom.xml</relativePath>\r\n    </parent>\r\n\r\n    <dependencies>\r\n\r\n        <!-- javafx -->\r\n        <dependency>\r\n            <groupId>org.openjfx</groupId>\r\n            <artifactId>javafx-controls</artifactId>\r\n            <version>17.0.8</version>\r\n        </dependency>\r\n        <dependency>\r\n            <groupId>org.openjfx</groupId>\r\n            <artifactId>javafx-fxml</artifactId>\r\n            <version>17.0.8</version>\r\n        </dependency>\r\n\r\n        <!-- junit testing with jupiter -->\r\n        <dependency>\r\n            <groupId>org.junit.jupiter</groupId>\r\n            <artifactId>junit-jupiter-api</artifactId>\r\n        </dependency>\r\n        <dependency>\r\n            <groupId>org.junit.jupiter</groupId>\r\n            <artifactId>junit-jupiter-engine</artifactId>\r\n        </dependency>\r\n        <dependency>\r\n            <groupId>org.junit.jupiter</groupId>\r\n            <artifactId>junit-jupiter-params</artifactId>\r\n        </dependency>\r\n\r\n        <!-- test javafx with TextFX -->\r\n        <dependency>\r\n            <groupId>org.testfx</groupId>\r\n            <artifactId>testfx-core</artifactId>\r\n            <version>4.0.16-alpha</version>\r\n            <scope>test</scope>\r\n        </dependency>\r\n        <dependency>\r\n            <groupId>org.testfx</groupId>\r\n            <artifactId>testfx-junit5</artifactId>\r\n            <version>4.0.16-alpha</version>\r\n            <scope>test</scope>\r\n        </dependency>\r\n        <dependency>\r\n            <groupId>org.hamcrest</groupId>\r\n            <artifactId>hamcrest</artifactId>\r\n            <version>2.2</version>\r\n            <scope>test</scope>\r\n        </dependency>\r\n        <dependency>\r\n            <groupId>gr2306.shopping</groupId>\r\n            <artifactId>core</artifactId>\r\n            <version>0.0.1-SNAPSHOT</version>\r\n        </dependency>\r\n        <dependency>\r\n            <groupId>gr2306.shopping</groupId>\r\n            <artifactId>fxutil</artifactId>\r\n            <version>0.0.1-SNAPSHOT</version>\r\n        </dependency>\r\n\r\n    </dependencies>\r\n\r\n    <build>\r\n        <plugins>\r\n            <plugin>\r\n                <groupId>org.apache.maven.plugins</groupId>\r\n                <artifactId>maven-compiler-plugin</artifactId>\r\n            </plugin>\r\n            <plugin>\r\n                <groupId>org.apache.maven.plugins</groupId>\r\n                <artifactId>maven-surefire-plugin</artifactId>\r\n                <configuration>\r\n                    <argLine>\r\n                        --add-opens shopping.fxui/fxui=ALL-UNNAMED --add-exports javafx.graphics/com.sun.javafx.application=ALL-UNNAMED\r\n                    </argLine>\r\n                </configuration>\r\n            </plugin>\r\n\r\n            <plugin>\r\n                <groupId>org.openjfx</groupId>\r\n                <artifactId>javafx-maven-plugin</artifactId>\r\n                <version>0.0.8</version>\r\n                <!-- Default configuration for running -->\r\n                <!-- Usage: mvn javafx:run -->\r\n                <configuration>\r\n                    <!-- syntax: module-name/full-app-class-name -->\r\n                    <mainClass>shopping.fxui/shopping.ShoppingApplication</mainClass>\r\n                </configuration>\r\n            </plugin>\r\n        </plugins>\r\n    </build>\r\n</project>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/shopping/fxui/pom.xml b/shopping/fxui/pom.xml
+--- a/shopping/fxui/pom.xml	(revision 38625c8b8e14328359572b1fbd28f4b0b9fa4918)
++++ b/shopping/fxui/pom.xml	(date 1697053223696)
+@@ -97,6 +97,27 @@
+                     <mainClass>shopping.fxui/shopping.ShoppingApplication</mainClass>
+                 </configuration>
+             </plugin>
++            <plugin>
++                <groupId>org.apache.maven.plugins</groupId>
++                <artifactId>maven-surefire-plugin</artifactId>
++                <version>3.1.2</version>
++                <configuration>
++                    <argLine>
++                        @{jaCoCoArgLine} -Dtestfx.robot=awt
++                        --add-opens shopping.ui/shopping.ui=ALL-UNNAMED --add-exports javafx.graphics/com.sun.javafx.application=ALL-UNNAMED
++                        --add-opens javafx.graphics/com.sun.glass.ui=ALL-UNNAMED --add-exports javafx.graphics/com.sun.glass.ui=ALL-UNNAMED
++                        --add-exports javafx.graphics/com.sun.glass.ui.delegate=ALL-UNNAMED
++                    </argLine>
++                </configuration>
++            </plugin>
++
++            <plugin>
++                <groupId>org.jacoco</groupId>
++                <artifactId>jacoco-maven-plugin</artifactId>
++                <configuration>
++                    <propertyName>jaCoCoArgLine</propertyName>
++                </configuration>
++            </plugin>
+         </plugins>
+     </build>
+ </project>
+\ No newline at end of file
+Index: shopping/core/pom.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><project xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\r\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd\">\r\n    <modelVersion>4.0.0</modelVersion>\r\n    <artifactId>core</artifactId>\r\n\r\n    <parent>\r\n        <groupId>gr2306.shopping</groupId>\r\n        <artifactId>parent</artifactId>\r\n        <version>0.0.1-SNAPSHOT</version>\r\n        <relativePath>../pom.xml</relativePath>\r\n    </parent>\r\n\r\n    <dependencies>\r\n\r\n        <!-- javafx -->\r\n        <dependency>\r\n            <groupId>org.openjfx</groupId>\r\n            <artifactId>javafx-controls</artifactId>\r\n            <version>17.0.8</version>\r\n        </dependency>\r\n        <dependency>\r\n            <groupId>org.openjfx</groupId>\r\n            <artifactId>javafx-fxml</artifactId>\r\n            <version>17.0.8</version>\r\n        </dependency>\r\n\r\n        <!-- junit testing with jupiter -->\r\n        <dependency>\r\n            <groupId>org.junit.jupiter</groupId>\r\n            <artifactId>junit-jupiter-api</artifactId>\r\n        </dependency>\r\n        <dependency>\r\n            <groupId>org.junit.jupiter</groupId>\r\n            <artifactId>junit-jupiter-engine</artifactId>\r\n        </dependency>\r\n        <dependency>\r\n            <groupId>org.junit.jupiter</groupId>\r\n            <artifactId>junit-jupiter-params</artifactId>\r\n        </dependency>\r\n\r\n        <!-- test javafx with TextFX -->\r\n        <dependency>\r\n            <groupId>org.testfx</groupId>\r\n            <artifactId>testfx-core</artifactId>\r\n            <version>4.0.16-alpha</version>\r\n            <scope>test</scope>\r\n        </dependency>\r\n        <dependency>\r\n            <groupId>org.testfx</groupId>\r\n            <artifactId>testfx-junit5</artifactId>\r\n            <version>4.0.16-alpha</version>\r\n            <scope>test</scope>\r\n        </dependency>\r\n        <dependency>\r\n            <groupId>org.hamcrest</groupId>\r\n            <artifactId>hamcrest</artifactId>\r\n            <version>2.2</version>\r\n            <scope>test</scope>\r\n        </dependency>\r\n\r\n    </dependencies>\r\n\r\n    <build>\r\n        <plugins>\r\n            <plugin>\r\n                <groupId>org.apache.maven.plugins</groupId>\r\n                <artifactId>maven-compiler-plugin</artifactId>\r\n            </plugin>\r\n            <plugin>\r\n                <groupId>org.apache.maven.plugins</groupId>\r\n                <artifactId>maven-surefire-plugin</artifactId>\r\n                <version>3.0.0-M7</version>\r\n            </plugin>\r\n        </plugins>\r\n    </build>\r\n</project>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/shopping/core/pom.xml b/shopping/core/pom.xml
+--- a/shopping/core/pom.xml	(revision 38625c8b8e14328359572b1fbd28f4b0b9fa4918)
++++ b/shopping/core/pom.xml	(date 1697054327415)
+@@ -57,7 +57,15 @@
+             <version>2.2</version>
+             <scope>test</scope>
+         </dependency>
+-
++        <dependency>
++            <groupId>com.fasterxml.jackson.core</groupId>
++            <artifactId>jackson-core</artifactId>
++        </dependency>
++        <!-- https://mvnrepository.com/artifact/com.fasterxml.jackson.core/jackson-databind -->
++        <dependency>
++            <groupId>com.fasterxml.jackson.data</groupId>
++            <artifactId>jackson-databind</artifactId>
++        </dependency>
+     </dependencies>
+ 
+     <build>
+@@ -70,6 +78,10 @@
+                 <groupId>org.apache.maven.plugins</groupId>
+                 <artifactId>maven-surefire-plugin</artifactId>
+                 <version>3.0.0-M7</version>
++            </plugin>
++            <plugin>
++                <groupId>org.jacoco</groupId>
++                <artifactId>jacoco-maven-plugin</artifactId>
+             </plugin>
+         </plugins>
+     </build>
+Index: shopping/pom.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<project xmlns=\"http://maven.apache.org/POM/4.0.0\"\r\n         xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\r\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\">\r\n  <modelVersion>4.0.0</modelVersion>\r\n\r\n  <groupId>gr2306.shopping</groupId>\r\n  <artifactId>parent</artifactId>\r\n  <version>0.0.1-SNAPSHOT</version>\r\n  <packaging>pom</packaging>\r\n  <name>parent</name>\r\n\r\n  <properties>\r\n    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\r\n    <junit.version>5.9.2</junit.version>\r\n  </properties>\r\n  <dependencyManagement>\r\n    <dependencies>\r\n      <dependency>\r\n        <groupId>org.openjfx</groupId>\r\n        <artifactId>javafx-controls</artifactId>\r\n        <version>17.0.6</version>\r\n      </dependency>\r\n      <dependency>\r\n        <groupId>org.openjfx</groupId>\r\n        <artifactId>javafx-fxml</artifactId>\r\n        <version>17.0.6</version>\r\n      </dependency>\r\n\r\n      <dependency>\r\n        <groupId>org.junit.jupiter</groupId>\r\n        <artifactId>junit-jupiter-api</artifactId>\r\n        <version>5.7.2</version>\r\n        <scope>test</scope>\r\n      </dependency>\r\n      <dependency>\r\n        <groupId>org.junit.jupiter</groupId>\r\n        <artifactId>junit-jupiter-engine</artifactId>\r\n        <version>5.7.2</version>\r\n        <scope>test</scope>\r\n      </dependency>\r\n      <dependency>\r\n        <groupId>org.junit.jupiter</groupId>\r\n        <artifactId>junit-jupiter-params</artifactId>\r\n        <version>5.7.2</version>\r\n      </dependency>\r\n      <dependency>\r\n        <groupId>com.fasterxml.jackson.core</groupId>\r\n        <artifactId>jackson-core</artifactId>\r\n        <version>2.11.2</version>\r\n      </dependency>\r\n      <!-- https://mvnrepository.com/artifact/com.fasterxml.jackson.core/jackson-databind -->\r\n      <dependency>\r\n        <groupId>com.fasterxml.jackson.data</groupId>\r\n        <artifactId>jackson-databind</artifactId>\r\n        <version>2.11.2</version>\r\n      </dependency>\r\n    </dependencies>\r\n  </dependencyManagement>\r\n  <build>\r\n    <pluginManagement>\r\n      <plugins>\r\n        <plugin>\r\n          <groupId>org.apache.maven.plugins</groupId>\r\n          <artifactId>maven-compiler-plugin</artifactId>\r\n          <version>3.11.0</version>\r\n          <configuration>\r\n            <source>17</source>\r\n            <target>17</target>\r\n          </configuration>\r\n        </plugin>\r\n\r\n        <plugin>\r\n          <artifactId>maven-surefire-plugin</artifactId>\r\n          <version>3.0.0-M7</version>\r\n        </plugin>\r\n\r\n        <plugin>\r\n          <groupId>org.jacoco</groupId>\r\n          <artifactId>jacoco-maven-plugin</artifactId>\r\n          <version>0.8.8</version>\r\n          <executions>\r\n            <execution>\r\n              <id>jacoco-prepare-agent</id>\r\n              <phase>process-test-classes</phase>\r\n              <goals>\r\n                <goal>prepare-agent</goal>\r\n              </goals>\r\n            </execution>\r\n            <execution>\r\n              <id>jacoco-report</id>\r\n              <phase>verify</phase>\r\n              <goals>\r\n                <goal>report</goal>\r\n              </goals>\r\n            </execution>\r\n          </executions>\r\n        </plugin>\r\n      </plugins>\r\n    </pluginManagement>\r\n  </build>\r\n  <modules>\r\n    <module>core</module>\r\n    <module>fxui</module>\r\n    <module>fxutil</module>\r\n  </modules>\r\n\r\n</project>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/shopping/pom.xml b/shopping/pom.xml
+--- a/shopping/pom.xml	(revision 38625c8b8e14328359572b1fbd28f4b0b9fa4918)
++++ b/shopping/pom.xml	(date 1697054327421)
+@@ -53,7 +53,7 @@
+       <dependency>
+         <groupId>com.fasterxml.jackson.data</groupId>
+         <artifactId>jackson-databind</artifactId>
+-        <version>2.11.2</version>
++        <version>2.15.2</version>
+       </dependency>
+     </dependencies>
+   </dependencyManagement>
+@@ -96,6 +96,13 @@
+             </execution>
+           </executions>
+         </plugin>
++
++        <plugin>
++        <groupId>org.apache.maven.plugins</groupId>
++        <artifactId>maven-project-info-reports-plugin</artifactId>
++          <version>3.4.5</version>
++      </plugin>
++
+       </plugins>
+     </pluginManagement>
+   </build>
+Index: shopping/fxutil/pom.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><project xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\r\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd\">\r\n    <modelVersion>4.0.0</modelVersion>\r\n    <artifactId>fxutil</artifactId>\r\n\r\n    <parent>\r\n        <groupId>gr2306.shopping</groupId>\r\n        <artifactId>parent</artifactId>\r\n        <version>0.0.1-SNAPSHOT</version>\r\n        <relativePath>../pom.xml</relativePath>\r\n    </parent>\r\n\r\n    <dependencies>\r\n\r\n        <!-- javafx -->\r\n        <dependency>\r\n            <groupId>org.openjfx</groupId>\r\n            <artifactId>javafx-controls</artifactId>\r\n            <version>17.0.8</version>\r\n        </dependency>\r\n        <dependency>\r\n            <groupId>org.openjfx</groupId>\r\n            <artifactId>javafx-fxml</artifactId>\r\n            <version>17.0.8</version>\r\n        </dependency>\r\n\r\n        <!-- junit testing with jupiter -->\r\n        <dependency>\r\n            <groupId>org.junit.jupiter</groupId>\r\n            <artifactId>junit-jupiter-api</artifactId>\r\n        </dependency>\r\n        <dependency>\r\n            <groupId>org.junit.jupiter</groupId>\r\n            <artifactId>junit-jupiter-engine</artifactId>\r\n        </dependency>\r\n        <dependency>\r\n            <groupId>org.junit.jupiter</groupId>\r\n            <artifactId>junit-jupiter-params</artifactId>\r\n        </dependency>\r\n\r\n        <!-- test javafx with TextFX -->\r\n        <dependency>\r\n            <groupId>org.testfx</groupId>\r\n            <artifactId>testfx-core</artifactId>\r\n            <version>4.0.16-alpha</version>\r\n            <scope>test</scope>\r\n        </dependency>\r\n        <dependency>\r\n            <groupId>org.testfx</groupId>\r\n            <artifactId>testfx-junit5</artifactId>\r\n            <version>4.0.16-alpha</version>\r\n            <scope>test</scope>\r\n        </dependency>\r\n        <dependency>\r\n            <groupId>org.hamcrest</groupId>\r\n            <artifactId>hamcrest</artifactId>\r\n            <version>2.2</version>\r\n            <scope>test</scope>\r\n        </dependency>\r\n        <dependency>\r\n            <groupId>com.fasterxml.jackson.core</groupId>\r\n            <artifactId>jackson-core</artifactId>\r\n            <version>2.11.2</version>\r\n\r\n        </dependency>\r\n        <!-- https://mvnrepository.com/artifact/com.fasterxml.jackson.core/jackson-databind -->\r\n        <dependency>\r\n            <groupId>com.fasterxml.jackson.core</groupId>\r\n            <artifactId>jackson-databind</artifactId>\r\n            <version>2.11.2</version>\r\n        </dependency>\r\n        <dependency>\r\n            <groupId>gr2306.shopping</groupId>\r\n            <artifactId>core</artifactId>\r\n            <version>0.0.1-SNAPSHOT</version>\r\n        </dependency>\r\n\r\n    </dependencies>\r\n\r\n    <build>\r\n        <plugins>\r\n            <plugin>\r\n                <groupId>org.apache.maven.plugins</groupId>\r\n                <artifactId>maven-compiler-plugin</artifactId>\r\n            </plugin>\r\n            <plugin>\r\n                <groupId>org.apache.maven.plugins</groupId>\r\n                <artifactId>maven-surefire-plugin</artifactId>\r\n                <version>3.0.0-M7</version>\r\n            </plugin>\r\n        </plugins>\r\n    </build>\r\n</project>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/shopping/fxutil/pom.xml b/shopping/fxutil/pom.xml
+--- a/shopping/fxutil/pom.xml	(revision 38625c8b8e14328359572b1fbd28f4b0b9fa4918)
++++ b/shopping/fxutil/pom.xml	(date 1697053775161)
+@@ -82,11 +82,20 @@
+             <plugin>
+                 <groupId>org.apache.maven.plugins</groupId>
+                 <artifactId>maven-compiler-plugin</artifactId>
++                <version>3.11.0</version>
+             </plugin>
+             <plugin>
+                 <groupId>org.apache.maven.plugins</groupId>
+                 <artifactId>maven-surefire-plugin</artifactId>
+-                <version>3.0.0-M7</version>
++                <version>3.1.2</version>
++            </plugin>
++            <plugin>
++                <groupId>org.apache.maven.plugins</groupId>
++                <artifactId>maven-project-info-reports-plugin</artifactId>
++            </plugin>
++            <plugin>
++                <groupId>org.jacoco</groupId>
++                <artifactId>jacoco-maven-plugin</artifactId>
+             </plugin>
+         </plugins>
+     </build>
+Index: .idea/shelf/Uncommitted_changes_before_Checkout_at_10_10_2023_21_41__Changes_.xml
+===================================================================
+diff --git a/.idea/shelf/Uncommitted_changes_before_Checkout_at_10_10_2023_21_41__Changes_.xml b/.idea/shelf/Uncommitted_changes_before_Checkout_at_10_10_2023_21_41__Changes_.xml
+deleted file mode 100644
+--- a/.idea/shelf/Uncommitted_changes_before_Checkout_at_10_10_2023_21_41__Changes_.xml	(revision 38625c8b8e14328359572b1fbd28f4b0b9fa4918)
++++ /dev/null	(revision 38625c8b8e14328359572b1fbd28f4b0b9fa4918)
+@@ -1,4 +0,0 @@
+-<changelist name="Uncommitted_changes_before_Checkout_at_10_10_2023_21_41_[Changes]" date="1696966878407" recycled="true" deleted="true">
+-  <option name="PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_10_10_2023_21_41_[Changes]/shelved.patch" />
+-  <option name="DESCRIPTION" value="Uncommitted changes before Checkout at 10/10/2023 21:41 [Changes]" />
+-</changelist>
+\ No newline at end of file
+Index: .idea/misc.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<project version=\"4\">\r\n  <component name=\"ExternalStorageConfigurationManager\" enabled=\"true\" />\r\n  <component name=\"MavenProjectsManager\">\r\n    <option name=\"originalFiles\">\r\n      <list>\r\n        <option value=\"$PROJECT_DIR$/shopping/pom.xml\" />\r\n      </list>\r\n    </option>\r\n  </component>\r\n  <component name=\"ProjectRootManager\" version=\"2\" languageLevel=\"JDK_17\" default=\"true\" project-jdk-name=\"17\" project-jdk-type=\"JavaSDK\">\r\n    <output url=\"file://$PROJECT_DIR$/out\" />\r\n  </component>\r\n</project>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/misc.xml b/.idea/misc.xml
+--- a/.idea/misc.xml	(revision 38625c8b8e14328359572b1fbd28f4b0b9fa4918)
++++ b/.idea/misc.xml	(date 1697098739770)
+@@ -1,4 +1,3 @@
+-<?xml version="1.0" encoding="UTF-8"?>
+ <project version="4">
+   <component name="ExternalStorageConfigurationManager" enabled="true" />
+   <component name="MavenProjectsManager">
+Index: .idea/workspace.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<project version=\"4\">\r\n  <component name=\"AutoImportSettings\">\r\n    <option name=\"autoReloadType\" value=\"SELECTIVE\" />\r\n  </component>\r\n  <component name=\"ChangeListManager\">\r\n    <list default=\"true\" id=\"59c1c169-5ace-4118-a240-73fe5d85b856\" name=\"Changes\" comment=\"\">\r\n      <change beforePath=\"$PROJECT_DIR$/shopping/Konseptet.jpg\" beforeDir=\"false\" />\r\n      <change beforePath=\"$PROJECT_DIR$/shopping/core/pom.xml\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/shopping/core/pom.xml\" afterDir=\"false\" />\r\n    </list>\r\n    <option name=\"SHOW_DIALOG\" value=\"false\" />\r\n    <option name=\"HIGHLIGHT_CONFLICTS\" value=\"true\" />\r\n    <option name=\"HIGHLIGHT_NON_ACTIVE_CHANGELIST\" value=\"false\" />\r\n    <option name=\"LAST_RESOLUTION\" value=\"IGNORE\" />\r\n  </component>\r\n  <component name=\"Git.Settings\">\r\n    <option name=\"RECENT_BRANCH_BY_REPOSITORY\">\r\n      <map>\r\n        <entry key=\"$PROJECT_DIR$\" value=\"9-implement-spotbugs-and-checkstyle\" />\r\n      </map>\r\n    </option>\r\n    <option name=\"RECENT_GIT_ROOT_PATH\" value=\"$PROJECT_DIR$\" />\r\n  </component>\r\n  <component name=\"GitLabMergeRequestFiltersHistory\"><![CDATA[{\r\n  \"lastFilter\": {\r\n    \"state\": \"OPENED\",\r\n    \"assignee\": {\r\n      \"type\": \"org.jetbrains.plugins.gitlab.mergerequest.ui.filters.GitLabMergeRequestsFiltersValue.MergeRequestsMemberFilterValue.MergeRequestsAssigneeFilterValue\",\r\n      \"username\": \"syedh\",\r\n      \"fullname\": \"Syed Wahib Hussain\"\r\n    }\r\n  }\r\n}]]></component>\r\n  <component name=\"GitLabMergeRequestsSettings\"><![CDATA[{\r\n  \"selectedUrlAndAccountId\": {\r\n    \"first\": \"https://gitlab.stud.idi.ntnu.no/it1901/groups-2023/gr2306/gr2306.git\",\r\n    \"second\": \"4d98c23e-deca-4763-a7d8-03b06f26f398\"\r\n  }\r\n}]]></component>\r\n  <component name=\"MarkdownSettingsMigration\">\r\n    <option name=\"stateVersion\" value=\"1\" />\r\n  </component>\r\n  <component name=\"ProjectColorInfo\">{\r\n  &quot;customColor&quot;: &quot;&quot;,\r\n  &quot;associatedIndex&quot;: 0\r\n}</component>\r\n  <component name=\"ProjectId\" id=\"2WI1A4CKcgvCS7XD2zxWMfSdSii\" />\r\n  <component name=\"ProjectLevelVcsManager\" settingsEditedManually=\"true\" />\r\n  <component name=\"ProjectViewState\">\r\n    <option name=\"hideEmptyMiddlePackages\" value=\"true\" />\r\n    <option name=\"showLibraryContents\" value=\"true\" />\r\n  </component>\r\n  <component name=\"PropertiesComponent\"><![CDATA[{\r\n  \"keyToString\": {\r\n    \"RunOnceActivity.OpenProjectViewOnStart\": \"true\",\r\n    \"RunOnceActivity.ShowReadmeOnStart\": \"true\",\r\n    \"WebServerToolWindowFactoryState\": \"false\",\r\n    \"git-widget-placeholder\": \"17-write-release2-md-documentation\",\r\n    \"last_opened_file_path\": \"C:/Users/linn/IdeaProjects/gr2306\",\r\n    \"node.js.detected.package.eslint\": \"true\",\r\n    \"node.js.detected.package.tslint\": \"true\",\r\n    \"node.js.selected.package.eslint\": \"(autodetect)\",\r\n    \"node.js.selected.package.tslint\": \"(autodetect)\",\r\n    \"nodejs_package_manager_path\": \"npm\",\r\n    \"project.structure.last.edited\": \"Modules\",\r\n    \"project.structure.proportion\": \"0.0\",\r\n    \"project.structure.side.proportion\": \"0.0\",\r\n    \"vue.rearranger.settings.migration\": \"true\"\r\n  }\r\n}]]></component>\r\n  <component name=\"SpellCheckerSettings\" RuntimeDictionaries=\"0\" Folders=\"0\" CustomDictionaries=\"0\" DefaultDictionary=\"application-level\" UseSingleDictionary=\"true\" transferred=\"true\" />\r\n  <component name=\"TaskManager\">\r\n    <task active=\"true\" id=\"Default\" summary=\"Default task\">\r\n      <changelist id=\"59c1c169-5ace-4118-a240-73fe5d85b856\" name=\"Changes\" comment=\"\" />\r\n      <created>1696405135257</created>\r\n      <option name=\"number\" value=\"Default\" />\r\n      <option name=\"presentableId\" value=\"Default\" />\r\n      <updated>1696405135257</updated>\r\n      <workItem from=\"1696405138727\" duration=\"1181000\" />\r\n      <workItem from=\"1696416753010\" duration=\"605000\" />\r\n      <workItem from=\"1696423011481\" duration=\"606000\" />\r\n      <workItem from=\"1696492746766\" duration=\"51000\" />\r\n      <workItem from=\"1696492815444\" duration=\"86000\" />\r\n      <workItem from=\"1696492921863\" duration=\"4375000\" />\r\n      <workItem from=\"1696602955405\" duration=\"2573000\" />\r\n      <workItem from=\"1696757903021\" duration=\"438000\" />\r\n      <workItem from=\"1696758362180\" duration=\"23000\" />\r\n      <workItem from=\"1696758423114\" duration=\"1586000\" />\r\n      <workItem from=\"1696760695708\" duration=\"13000\" />\r\n    </task>\r\n    <servers />\r\n  </component>\r\n  <component name=\"TypeScriptGeneratedFilesManager\">\r\n    <option name=\"version\" value=\"3\" />\r\n  </component>\r\n  <component name=\"Vcs.Log.Tabs.Properties\">\r\n    <option name=\"TAB_STATES\">\r\n      <map>\r\n        <entry key=\"MAIN\">\r\n          <value>\r\n            <State />\r\n          </value>\r\n        </entry>\r\n      </map>\r\n    </option>\r\n  </component>\r\n  <component name=\"VcsManagerConfiguration\">\r\n    <option name=\"LAST_COMMIT_MESSAGE\" value=\"\" />\r\n  </component>\r\n</project>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/workspace.xml b/.idea/workspace.xml
+--- a/.idea/workspace.xml	(revision 38625c8b8e14328359572b1fbd28f4b0b9fa4918)
++++ b/.idea/workspace.xml	(date 1697063454950)
+@@ -4,9 +4,19 @@
+     <option name="autoReloadType" value="SELECTIVE" />
+   </component>
+   <component name="ChangeListManager">
+-    <list default="true" id="59c1c169-5ace-4118-a240-73fe5d85b856" name="Changes" comment="">
+-      <change beforePath="$PROJECT_DIR$/shopping/Konseptet.jpg" beforeDir="false" />
++    <list default="true" id="59c1c169-5ace-4118-a240-73fe5d85b856" name="Changes" comment="Add architecthure.plantuml and shopping.yaml.&#10;&#10;Add shopping.yaml, architecthure.plantuml and change structure of fxutil and fxui to contain shopping.fxutil and shopping.ui instead.">
++      <change afterPath="$PROJECT_DIR$/shopping/core/src/test/java/shopping/json/ItemDeserializeTest.java" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/shopping/core/src/test/java/shopping/json/ItemSerializerTest.java" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/shopping/fxutil/src/main/resources/shopping/util/ItemDeserializeTest.json" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/shopping/fxutil/src/main/resources/shopping/util/ItemSerializeTest.json" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_10_10_2023_21_41__Changes_.xml" beforeDir="false" />
++      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+       <change beforePath="$PROJECT_DIR$/shopping/core/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/shopping/core/pom.xml" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/shopping/core/src/main/java/shopping/json/ItemSerializer.java" beforeDir="false" afterPath="$PROJECT_DIR$/shopping/core/src/main/java/shopping/json/ItemSerializer.java" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/shopping/fxui/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/shopping/fxui/pom.xml" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/shopping/fxutil/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/shopping/fxutil/pom.xml" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/shopping/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/shopping/pom.xml" afterDir="false" />
+     </list>
+     <option name="SHOW_DIALOG" value="false" />
+     <option name="HIGHLIGHT_CONFLICTS" value="true" />
+@@ -16,27 +26,27 @@
+   <component name="Git.Settings">
+     <option name="RECENT_BRANCH_BY_REPOSITORY">
+       <map>
+-        <entry key="$PROJECT_DIR$" value="9-implement-spotbugs-and-checkstyle" />
++        <entry key="$PROJECT_DIR$" value="12-make-tests-for-json-files" />
+       </map>
+     </option>
+     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+   </component>
+-  <component name="GitLabMergeRequestFiltersHistory"><![CDATA[{
+-  "lastFilter": {
+-    "state": "OPENED",
+-    "assignee": {
+-      "type": "org.jetbrains.plugins.gitlab.mergerequest.ui.filters.GitLabMergeRequestsFiltersValue.MergeRequestsMemberFilterValue.MergeRequestsAssigneeFilterValue",
+-      "username": "syedh",
+-      "fullname": "Syed Wahib Hussain"
++  <component name="GitLabMergeRequestFiltersHistory">{
++  &quot;lastFilter&quot;: {
++    &quot;state&quot;: &quot;OPENED&quot;,
++    &quot;assignee&quot;: {
++      &quot;type&quot;: &quot;org.jetbrains.plugins.gitlab.mergerequest.ui.filters.GitLabMergeRequestsFiltersValue.MergeRequestsMemberFilterValue.MergeRequestsAssigneeFilterValue&quot;,
++      &quot;username&quot;: &quot;syedh&quot;,
++      &quot;fullname&quot;: &quot;Syed Wahib Hussain&quot;
+     }
+   }
+-}]]></component>
+-  <component name="GitLabMergeRequestsSettings"><![CDATA[{
+-  "selectedUrlAndAccountId": {
+-    "first": "https://gitlab.stud.idi.ntnu.no/it1901/groups-2023/gr2306/gr2306.git",
+-    "second": "4d98c23e-deca-4763-a7d8-03b06f26f398"
++}</component>
++  <component name="GitLabMergeRequestsSettings">{
++  &quot;selectedUrlAndAccountId&quot;: {
++    &quot;first&quot;: &quot;https://gitlab.stud.idi.ntnu.no/it1901/groups-2023/gr2306/gr2306.git&quot;,
++    &quot;second&quot;: &quot;4d98c23e-deca-4763-a7d8-03b06f26f398&quot;
+   }
+-}]]></component>
++}</component>
+   <component name="MarkdownSettingsMigration">
+     <option name="stateVersion" value="1" />
+   </component>
+@@ -50,24 +60,24 @@
+     <option name="hideEmptyMiddlePackages" value="true" />
+     <option name="showLibraryContents" value="true" />
+   </component>
+-  <component name="PropertiesComponent"><![CDATA[{
+-  "keyToString": {
+-    "RunOnceActivity.OpenProjectViewOnStart": "true",
+-    "RunOnceActivity.ShowReadmeOnStart": "true",
+-    "WebServerToolWindowFactoryState": "false",
+-    "git-widget-placeholder": "17-write-release2-md-documentation",
+-    "last_opened_file_path": "C:/Users/linn/IdeaProjects/gr2306",
+-    "node.js.detected.package.eslint": "true",
+-    "node.js.detected.package.tslint": "true",
+-    "node.js.selected.package.eslint": "(autodetect)",
+-    "node.js.selected.package.tslint": "(autodetect)",
+-    "nodejs_package_manager_path": "npm",
+-    "project.structure.last.edited": "Modules",
+-    "project.structure.proportion": "0.0",
+-    "project.structure.side.proportion": "0.0",
+-    "vue.rearranger.settings.migration": "true"
++  <component name="PropertiesComponent">{
++  &quot;keyToString&quot;: {
++    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
++    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
++    &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;,
++    &quot;git-widget-placeholder&quot;: &quot;17-write-release2-md-documentation&quot;,
++    &quot;last_opened_file_path&quot;: &quot;C:/Users/linn/IdeaProjects/gr2306&quot;,
++    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
++    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
++    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
++    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
++    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
++    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
++    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
++    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
++    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+   }
+-}]]></component>
++}</component>
+   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+   <component name="TaskManager">
+     <task active="true" id="Default" summary="Default task">
+@@ -87,6 +97,7 @@
+       <workItem from="1696758362180" duration="23000" />
+       <workItem from="1696758423114" duration="1586000" />
+       <workItem from="1696760695708" duration="13000" />
++      <workItem from="1697054153840" duration="928000" />
+     </task>
+     <servers />
+   </component>
+Index: shopping/core/src/test/java/shopping/json/ItemSerializerTest.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/shopping/core/src/test/java/shopping/json/ItemSerializerTest.java b/shopping/core/src/test/java/shopping/json/ItemSerializerTest.java
+new file mode 100644
+--- /dev/null	(date 1697052207826)
++++ b/shopping/core/src/test/java/shopping/json/ItemSerializerTest.java	(date 1697052207826)
+@@ -0,0 +1,74 @@
++package shopping.json;
++
++import org.junit.jupiter.api.BeforeEach;
++import org.junit.jupiter.api.Test;
++import shopping.core.Item;
++import shopping.core.ShoppingCart;
++
++import static org.junit.jupiter.api.Assertions.assertEquals;
++import static org.junit.jupiter.api.Assertions.assertFalse;
++import static org.junit.jupiter.api.Assertions.assertTrue;
++import static org.junit.jupiter.api.Assertions.fail;
++
++import java.io.File;
++import java.io.IOException;
++import java.nio.file.Files;
++import java.time.LocalTime;
++import java.util.Collection;
++import java.util.List;
++import java.util.Locale;
++import java.util.Map;
++import java.util.stream.Collectors;
++
++class ItemSerializerTest {
++
++    private Item item1;
++    private Item item2;
++    private ShoppingCart cart;
++    private ItemSerializer itemSerializer;
++    private ItemDeserializer itemDeserializer;
++    private String currentDirectory = new File(System.getProperty("user.dir")).getParent().toString();
++    private String serializePath = "/fxutil/src/main/resources/shopping/util/ItemSerializeTest.json";
++    private File serializedFile = new File(currentDirectory+serializePath);
++    //private Map<LocalTime, List<Item>> mapOfSerializedItems;
++    private List<Item> serializedItems;
++    @BeforeEach
++    public void setUp() throws IOException {
++        System.out.println(currentDirectory);
++        item1 = new Item(1,"White Test",10.00, "@" );
++        item2 = new Item(2,"Black Test",91.00, "@" );
++        cart = new ShoppingCart();
++        cart.addItems(item1);
++        cart.addItems(item2);
++        itemSerializer = new ItemSerializer();
++        itemDeserializer = new ItemDeserializer();
++        itemSerializer.writeToFile(cart,serializedFile);
++        System.out.println();
++    }
++
++    @Test
++    void writeToFile() throws IOException {
++             assertTrue(Files.exists(serializedFile.toPath()));
++    }
++
++    @Test
++    void readFileAndTestForItems() throws IOException {
++        Collection<List<Item>> CollectionItems = itemSerializer.getCartHash().values();
++        List<Item> listedItem = CollectionItems.iterator().next();
++
++        Collection<List<Item>> SerializedCollection = itemSerializer.getCartHash().values();
++        List<Item> serializedItems = SerializedCollection.iterator().next();
++
++        List<String> nameList = listedItem.stream().map(x -> x.getName()).collect(Collectors.toList());
++        List<String> serializedNames = serializedItems.stream().map(x -> x.getName()).collect(Collectors.toList());
++        assertEquals(nameList,serializedNames);
++
++
++    }
++
++}
++
++
++
++
++
+Index: shopping/core/src/main/java/shopping/json/ItemSerializer.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package shopping.json;\r\n\r\nimport com.fasterxml.jackson.databind.ObjectMapper;\r\nimport com.fasterxml.jackson.databind.annotation.JsonSerialize;\r\nimport com.fasterxml.jackson.databind.ser.std.MapSerializer;\r\nimport shopping.core.Item;\r\nimport shopping.core.ShoppingCart;\r\n\r\nimport java.io.File;\r\nimport java.io.IOException;\r\nimport java.time.LocalTime;\r\nimport java.util.HashMap;\r\nimport java.util.List;\r\nimport java.util.Map;\r\n\r\npublic class ItemSerializer{\r\n    final private ObjectMapper ItemMapper = new ObjectMapper();\r\n\r\n    final private String itemPath = \"/fxutil/src/main/resources/shopping/util/Item.json\";\r\n    public String getItemPath() {\r\n        return itemPath;\r\n    }\r\n\r\n    final private String receiptPath = \"/fxutil/src/main/resources/shopping/util/Receipt.json\";\r\n    public String getReceiptPath() {\r\n        return receiptPath;\r\n    }\r\n\r\n\r\n\r\n    @JsonSerialize(keyUsing = MapSerializer.class)\r\n    public Map<LocalTime, List<Item>> cartHash = new HashMap<>();\r\n\r\n    @JsonSerialize(keyUsing = MapSerializer.class)\r\n    List<Item> itemList;\r\n\r\n    @JsonSerialize(keyUsing = MapSerializer.class)\r\n    LocalTime timeCheckout;\r\n\r\n\r\n\r\n\r\n    public void writeToFile(ShoppingCart shoppingCart, File file) throws IOException {\r\n            cartHash.put(timeCheckout.now(), shoppingCart.getItems());\r\n            ItemMapper.writeValue(file, cartHash);\r\n    }\r\n\r\n\r\n}\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/shopping/core/src/main/java/shopping/json/ItemSerializer.java b/shopping/core/src/main/java/shopping/json/ItemSerializer.java
+--- a/shopping/core/src/main/java/shopping/json/ItemSerializer.java	(revision 38625c8b8e14328359572b1fbd28f4b0b9fa4918)
++++ b/shopping/core/src/main/java/shopping/json/ItemSerializer.java	(date 1697052198724)
+@@ -27,6 +27,9 @@
+     }
+ 
+ 
++    public Map<LocalTime, List<Item>> getCartHash() {
++        return cartHash;
++    }
+ 
+     @JsonSerialize(keyUsing = MapSerializer.class)
+     public Map<LocalTime, List<Item>> cartHash = new HashMap<>();
+Index: shopping/core/src/test/java/shopping/json/ItemDeserializeTest.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/shopping/core/src/test/java/shopping/json/ItemDeserializeTest.java b/shopping/core/src/test/java/shopping/json/ItemDeserializeTest.java
+new file mode 100644
+--- /dev/null	(date 1697052198734)
++++ b/shopping/core/src/test/java/shopping/json/ItemDeserializeTest.java	(date 1697052198734)
+@@ -0,0 +1,6 @@
++package shopping.json;
++
++public class ItemDeserializeTest {
++
++
++}
+Index: shopping/fxutil/src/main/resources/shopping/util/ItemSerializeTest.json
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/shopping/fxutil/src/main/resources/shopping/util/ItemSerializeTest.json b/shopping/fxutil/src/main/resources/shopping/util/ItemSerializeTest.json
+new file mode 100644
+--- /dev/null	(date 1697052198742)
++++ b/shopping/fxutil/src/main/resources/shopping/util/ItemSerializeTest.json	(date 1697052198742)
+@@ -0,0 +1,1 @@
++{"19:55:04.666512900":[{"name":"White Test","price":10.0,"url":"@","id":1},{"name":"Black Test","price":91.0,"url":"@","id":2}]}
+\ No newline at end of file
+Index: shopping/fxutil/src/main/resources/shopping/util/ItemDeserializeTest.json
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/shopping/fxutil/src/main/resources/shopping/util/ItemDeserializeTest.json b/shopping/fxutil/src/main/resources/shopping/util/ItemDeserializeTest.json
+new file mode 100644
+--- /dev/null	(date 1697052207821)
++++ b/shopping/fxutil/src/main/resources/shopping/util/ItemDeserializeTest.json	(date 1697052207821)
+@@ -0,0 +1,8 @@
++{"19:55:04.666512900":[
++  {"name":"White Test","price":10.0,"url":"@","id":1},
++  {"name":"Black Test","price":91.0,"url":"@","id":2}
++],"22:55:04.666512900":[
++  {"name":"Orange Test","price":100.0,"url":"@","id":3},
++  {"name":"Pink Test","price":991.0,"url":"@","id":4}
++]
++}
+\ No newline at end of file
+Index: .idea/compiler.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<project version=\"4\">\r\n  <component name=\"CompilerConfiguration\">\r\n    <annotationProcessing>\r\n      <profile name=\"Maven default annotation processors profile\" enabled=\"true\">\r\n        <sourceOutputDir name=\"target/generated-sources/annotations\" />\r\n        <sourceTestOutputDir name=\"target/generated-test-sources/test-annotations\" />\r\n        <outputRelativeToContentRoot value=\"true\" />\r\n        <module name=\"core\" />\r\n      </profile>\r\n      <profile name=\"Annotation profile for parent\" enabled=\"true\">\r\n        <sourceOutputDir name=\"../target/generated-sources/annotations\" />\r\n        <sourceTestOutputDir name=\"../target/generated-test-sources/test-annotations\" />\r\n        <outputRelativeToContentRoot value=\"true\" />\r\n        <module name=\"fxutil\" />\r\n        <module name=\"fxui\" />\r\n      </profile>\r\n    </annotationProcessing>\r\n    <bytecodeTargetLevel>\r\n      <module name=\"shopping\" target=\"17\" />\r\n    </bytecodeTargetLevel>\r\n  </component>\r\n  <component name=\"JavacSettings\">\r\n    <option name=\"ADDITIONAL_OPTIONS_OVERRIDE\">\r\n      <module name=\"core\" options=\"\" />\r\n    </option>\r\n  </component>\r\n</project>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/compiler.xml b/.idea/compiler.xml
+--- a/.idea/compiler.xml	(revision 38625c8b8e14328359572b1fbd28f4b0b9fa4918)
++++ b/.idea/compiler.xml	(date 1697052233946)
+@@ -6,13 +6,8 @@
+         <sourceOutputDir name="target/generated-sources/annotations" />
+         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+         <outputRelativeToContentRoot value="true" />
+-        <module name="core" />
+-      </profile>
+-      <profile name="Annotation profile for parent" enabled="true">
+-        <sourceOutputDir name="../target/generated-sources/annotations" />
+-        <sourceTestOutputDir name="../target/generated-test-sources/test-annotations" />
+-        <outputRelativeToContentRoot value="true" />
+         <module name="fxutil" />
++        <module name="core" />
+         <module name="fxui" />
+       </profile>
+     </annotationProcessing>
