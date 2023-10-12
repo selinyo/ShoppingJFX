@@ -47,7 +47,7 @@ public class ShoppingController {
     @FXML private AnchorPane ap;
 
     private JsonManager manager = new JsonManager();
-    private String currentDirectory = new File(System.getProperty("user.dir")).getParent();
+    private String currentDirectory = System.getProperty("user.dir");
     private String itemPath = manager.getDeserializer().getItemPath();
     @FXML
     public void displayItems() throws IOException, URISyntaxException {
@@ -125,7 +125,7 @@ public class ShoppingController {
         tableView.setLayoutY(0);
         TableColumn<Item, Double> itemColumn = new TableColumn<>();
         TableColumn<Item, Double> amountsColumn = new TableColumn<>();
-        HashMap<Item, Double> cartHash = cart.getCartItems();
+        List<Item> cartHash = cart.getItems();
         // use fully detailed type for Map.Entry<String, String>
 
         itemColumn.setCellValueFactory(new PropertyValueFactory<Item, Double>("name"));
