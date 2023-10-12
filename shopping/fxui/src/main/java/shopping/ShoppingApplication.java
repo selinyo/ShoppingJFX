@@ -4,6 +4,7 @@ import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import shopping.core.ShoppingCart;
 
 import java.io.IOException;
 import java.net.URISyntaxException;
@@ -18,7 +19,9 @@ public class ShoppingApplication extends Application {
         stage.setScene(scene);
         stage.show();
         ShoppingController controller = (ShoppingController) fxmlLoader.getController();
+        controller.getCurrentDirectory();
         controller.displayItems();
+
 
     }
 

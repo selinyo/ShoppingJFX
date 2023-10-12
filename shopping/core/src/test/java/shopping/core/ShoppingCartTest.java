@@ -24,22 +24,22 @@ class ShoppingCartTest {
 
     @Test
     void getItems() {
-        HashMap<Item, Double> ting = new HashMap<>();
-        ting.put(item1, item1.getPrice());
-        ting.put(item2, item2.getPrice());
-        assertEquals(cart.getCartItems(), ting);
+        List<Item> ting = new ArrayList<>();
+        ting.add(item1);
+        ting.add(item2);
+        assertEquals(cart.getItems(), ting);
     }
 
     @Test
     void addItemsTest() {
         cart.addItems(new Item(1,"Skjørt", 10999.9, "-"));
-        assertEquals(cart.getCartItems().size(), 3);
+        assertEquals(cart.getItems().size(), 3);
     }
 
     @Test
     void removeItemsTest() {
         cart.removeItems(item1);
-        assertEquals(cart.getCartItems().size(), 1);
+        assertEquals(cart.getItems().size(), 1);
     }
 
     @Test

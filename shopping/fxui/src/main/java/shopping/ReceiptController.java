@@ -1,11 +1,17 @@
 package shopping;
 
+import javafx.beans.property.Property;
+import javafx.beans.property.SimpleObjectProperty;
+import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.FXML;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 
@@ -13,6 +19,7 @@ import javafx.scene.text.Text;
 import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
 import shopping.core.Item;
+import shopping.core.Receipt;
 import shopping.core.ShoppingCart;
 import shopping.json.ItemDeserializer;
 import shopping.ui.JsonManager;
@@ -25,7 +32,22 @@ import java.util.*;
 
 public class ReceiptController  extends AnchorPane{
 
-
+    @FXML
+    public TableView receiptTable;
+    @FXML
+    public TableColumn receiptTableDate;
+    @FXML
+    public TableColumn receiptTableSum;
+    @FXML
+    public TableView selectedReceiptTable;
+    @FXML
+    public TableColumn selectedReceiptPrice;
+    @FXML
+    public TableColumn selectedReceiptName;
+    @FXML
+    public Text sumField;
+    @FXML
+    public Text dateField;
     @FXML
     private Button returnButton;
 
@@ -42,22 +64,21 @@ public class ReceiptController  extends AnchorPane{
     @FXML
     private AnchorPane background;
 
-    final private JsonManager jsnmng = new JsonManager();
+    final private JsonManager manager = new JsonManager();
 
-    final private ItemDeserializer itemdes = jsnmng.getDeserializer();
+    final private ItemDeserializer itemdes = manager.getDeserializer();
 
-    final private String systemDirectory = System.getProperty("user.dir");
+    public TableView getReceiptTable() {
+        return receiptTable;
+    }
+    private String currentDirectory = new File(System.getProperty("user.dir")).getParent();
+    final private String itemPath = "/fxutil/target/classes/shopping//util/Item.json";
+    private String receiptPath = "/fxutil/src/main/resources/shopping/util/Receipt.json";
 
-    final private String receiptPath = itemdes.getReceiptPath();
-
-    private ObservableList<LocalTime> times = FXCollections.observableArrayList();
-    @FXML
-    public ListView receiptListView = new ListView(times);
-
-    private List<List<Item>> receiptItems = new ArrayList<List<Item>>();
+    private ObservableList<LocalTime> timeList = FXCollections.observableArrayList();
 
 
-    final private File reciptFile = new File(systemDirectory+receiptPath);
+    final private File reciptFile = new File(currentDirectory+receiptPath);
     public Map<LocalTime, List<Item>> getMap() throws IOException {
         System.out.println(reciptFile);
         System.out.println(itemdes.getItemList(reciptFile));
@@ -65,13 +86,54 @@ public class ReceiptController  extends AnchorPane{
     };
 
     public void initialize() throws IOException {
-        System.out.println(getMap().keySet());
-        times.addAll(getMap().keySet());
-        System.out.println(times.get(0) +""+times.get(1));
-        receiptListView.setItems(times);
-        System.out.println(receiptListView);
-        System.out.println(receiptListView.getItems());
-        receiptListView.refresh();
+
+        timeList.clear();
+        timeList.addAll(getMap().keySet());
+
+        ObservableList<Receipt> receipts = FXCollections.observableArrayList();
+        for(LocalTime x: timeList){
+            receipts.add(new Receipt(x,getMap().get(x).stream().mapToDouble(Item::getPrice).sum()));
+
+        }
+        receiptTableDate.setCellValueFactory(new PropertyValueFactory<LocalTime, Double>("time"));
+        receiptTableSum.setCellValueFactory(new PropertyValueFactory<LocalTime,Double>("sum"));
+        receiptTable.setItems(receipts);
+
+        receiptTable.refresh();
+
+
+        Receipt selectedReceipt = (Receipt) receiptTable.getItems().get(0);
+        ObservableList<Item> itemList = FXCollections.observableArrayList();
+        itemList.addAll(getMap().get(selectedReceipt.getTime()));
+
+        selectedReceiptName.setCellValueFactory(new PropertyValueFactory<>("name"));
+        selectedReceiptPrice.setCellValueFactory(new PropertyValueFactory<>("price"));
+
+        selectedReceiptTable.setItems(itemList);
+
+        receiptTable.setOnMouseClicked(event -> {
+            try {
+                selectedReceiptDisplay((Receipt) receiptTable.getSelectionModel().getSelectedItem());
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        });
+        dateField.setText(String.valueOf("Date: "+selectedReceipt.getTime()));
+        sumField.setText(String.valueOf(selectedReceipt.getSum()));
+        selectedReceiptTable.refresh();
+
+
+
+    }
+
+    public void selectedReceiptDisplay(Receipt r) throws IOException {
+       // Receipt selectedReceipt = (Receipt) receiptTable.getItems().get(0);
+        ObservableList<Item> itemList = FXCollections.observableArrayList();
+        itemList.addAll(getMap().get(r.getTime()));
+        selectedReceiptTable.setItems(itemList);
+        dateField.setText(String.valueOf("Date: "+r.getTime()));
+        sumField.setText(String.valueOf(r.getSum()));
+        selectedReceiptTable.refresh();
     }
 
 
@@ -84,15 +146,19 @@ public class ReceiptController  extends AnchorPane{
         Stage stage = (Stage) returnButton.getScene().getWindow();
         stage.setScene(scene);
         stage.show();
+        controller.setCart
+                (this.getNewCart());
         controller.displayItems();
-        System.out.println(newCart.getItems());
-        newCart.addItems(new Item(2,"Goo",10.00,"@"));
-        controller.setCart(newCart);
-        System.out.println(controller.getCart().getItems());
+
+        TableView tableView = controller.getCartTable();
+        TableColumn itemCartColumn = controller.getItemCartColumn();
+        itemCartColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
+        TableColumn priceCartColumn = controller.getPriceCartColumn();
+        priceCartColumn.setCellValueFactory(new PropertyValueFactory<>("price"));
+        tableView.setItems((ObservableList<Item>) controller.getCart().getItems());
+        controller.getSumLabel().setText(String.valueOf(controller.getCart().getSumPrice()));
+        tableView.refresh();
+
     }
 
-    public static void main(String[] args) throws IOException {
-        ReceiptController rp = new ReceiptController();
-        System.out.println(rp.getMap());
-    }
 }
