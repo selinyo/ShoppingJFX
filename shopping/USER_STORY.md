@@ -11,5 +11,5 @@ The user needs to be able to put clothes in cart, buy the items in the cart and 
 ### Important tasks
 - To add and remove items from the cart
 - Checkout, which will take the user to the user history window
-- Being able to sort items by price, and receipts by date
+- Being able to sort receipts by date
 - Displaying the contents of the receipts when clicked on
