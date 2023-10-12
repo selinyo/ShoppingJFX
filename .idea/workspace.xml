@@ -5,12 +5,12 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="59c1c169-5ace-4118-a240-73fe5d85b856" name="Changes" comment="Expand Receipt.fxml and connect to ReceiptController.java&#10;&#10;Add tableview in Receipt.fxml.&#10;Make function in ReceiptController.java to display Items in ObservableList from json file.&#10;&#10;Co-authored-by:&#10;Synne Vineshaugen Raad &lt;synnevr@stud.ntnu.no&gt;">
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_10_10_2023_21_41__Changes_.xml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shopping/core/src/main/java/shopping/json/ItemDeserializer.java" beforeDir="false" afterPath="$PROJECT_DIR$/shopping/core/src/main/java/shopping/json/ItemDeserializer.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/shopping/fxui/src/main/java/shopping/ReceiptController.java" beforeDir="false" afterPath="$PROJECT_DIR$/shopping/fxui/src/main/java/shopping/ReceiptController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/shopping/fxui/src/main/java/shopping/ShoppingApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/shopping/fxui/src/main/java/shopping/ShoppingApplication.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/shopping/fxui/src/main/java/shopping/ShoppingController.java" beforeDir="false" afterPath="$PROJECT_DIR$/shopping/fxui/src/main/java/shopping/ShoppingController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/shopping/fxui/src/main/resources/shopping/Receipt.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/shopping/fxui/src/main/resources/shopping/Receipt.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/shopping/fxui/src/main/resources/shopping/Shopping.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/shopping/fxui/src/main/resources/shopping/Shopping.fxml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -43,7 +43,7 @@
     &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;13-make-receipt-fxml&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;16-make-changes-in-shoppingcontroller-java-and-shopping-fxml&quot;,
     &quot;last_opened_file_path&quot;: &quot;C:/Users/linn/IdeaProjects/gr2306&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
@@ -56,7 +56,7 @@
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
 }</component>
-  <component name="RunManager" selected="Application.ReceiptController">
+  <component name="RunManager" selected="Application.ShoppingApplication">
     <configuration name="ReceiptController" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="shopping.ReceiptController" />
       <module name="fxui" />
@@ -98,9 +98,9 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Application.ShoppingApplication" />
         <item itemvalue="Application.ReceiptController" />
         <item itemvalue="Application.ShoppingCart" />
-        <item itemvalue="Application.ShoppingApplication" />
       </list>
     </recent_temporary>
   </component>
@@ -123,7 +123,17 @@
       <workItem from="1696758362180" duration="23000" />
       <workItem from="1696758423114" duration="1586000" />
       <workItem from="1696760695708" duration="13000" />
+      <workItem from="1697044204997" duration="8088000" />
     </task>
+    <task id="LOCAL-00001" summary="Expand Receipt.fxml and connect to ReceiptController.java&#10;&#10;Add tableview in Receipt.fxml.&#10;Make function in ReceiptController.java to display Items in ObservableList from json file.&#10;&#10;Co-authored-by:&#10;Synne Vineshaugen Raad &lt;synnevr@stud.ntnu.no&gt;">
+      <option name="closed" value="true" />
+      <created>1697041202159</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1697041202159</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">

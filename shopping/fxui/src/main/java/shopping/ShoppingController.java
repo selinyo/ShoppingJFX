@@ -1,14 +1,18 @@
 package shopping;
 
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.Pane;
-import javafx.stage.Popup;
+import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import javafx.scene.control.cell.PropertyValueFactory;
 import shopping.core.Item;
@@ -16,44 +20,75 @@ import shopping.core.ShoppingCart;
 import shopping.json.ItemDeserializer;
 import shopping.ui.JsonManager;
 
+
 import java.io.File;
 import java.io.IOException;
-import java.net.URI;
 import java.net.URISyntaxException;
 import java.net.URL;
-import java.nio.file.Paths;
-import java.util.HashMap;
 import java.util.List;
 
+public class ShoppingController extends AnchorPane {
 
-public class ShoppingController {
+    public Text getSumLabel() {
+        return sumLabel;
+    }
+
+    public void setSumLabel(Text sumLabel) {
+        this.sumLabel = sumLabel;
+    }
+
+    public Text sumLabel;
+    ReceiptController receiptController;
+
     @FXML
-    public MenuBar menuBar;
+    public TableView<Item> cartTable;
+    private Stage stage;
     @FXML
-    public ImageView iconId;
-    @FXML
-    private Button loginButton;
+    public Button deleteButton;
+
     @FXML
     private Button cartButton;
+
+    public ShoppingCart getCart() {
+        return cart;
+    }
+
+    public void setCart(ShoppingCart cart) {
+        this.cart = cart;
+    }
 
     private ShoppingCart cart = new ShoppingCart();
 
     @FXML
-    private Pane allPane;
+    private TableColumn<Item,String> itemCartColumn;
+    @FXML
+    private TableColumn<Item, Double> priceCartColumn;
 
     @FXML
     private FlowPane shopContent;
 
-    @FXML private AnchorPane ap;
+    @FXML
+    private Button historyButton;
+
+    @FXML
+    private AnchorPane ap;
 
     private JsonManager manager = new JsonManager();
-    private String currentDirectory = System.getProperty("user.dir");
-    private String itemPath = manager.getDeserializer().getItemPath();
+
+    public String getCurrentDirectory() {
+        return currentDirectory;
+    }
+
+    private String currentDirectory = new File(System.getProperty("user.dir")).getParent();
+    final private String itemPath = "/fxutil/target/classes/shopping//util/Item.json";
+    private String receiptPath = "/fxutil/src/main/resources/shopping/util/Receipt.json";
+
     @FXML
     public void displayItems() throws IOException, URISyntaxException {
-        ItemDeserializer deserializer = manager.getDeserializer();
         System.out.println(currentDirectory);
-        System.out.println(new File(currentDirectory+deserializer.getItemPath()));
+        manager.getSerializer().setCartHash(manager.getDeserializer().getItemList(new File(currentDirectory+ receiptPath)));
+        ItemDeserializer deserializer = manager.getDeserializer();
+
         List<Item> itemList = List.of(deserializer.getItems(new File(currentDirectory+itemPath)));
 
         int y = 1;
@@ -75,106 +110,106 @@ public class ShoppingController {
 
 
             ImageView itemImage = new ImageView(mainPath);
-                itemImage.setFitWidth(350);
-                itemImage.setFitHeight(200);
-                itemImage.setLayoutX(y*350);
-                itemImage.setLayoutY(350);
+                itemImage.setFitWidth(175);
+                itemImage.setFitHeight(175);
             y++;
 
             addButton.setLayoutX(itemImage.getLayoutX());
                 addButton.setLayoutY(itemImage.getLayoutY());
             imageLabel.setLayoutX(itemImage.getLayoutX() + itemImage.getFitWidth()/2 );
-                imageLabel.setLayoutY(itemImage.getLayoutY()-30);
+                imageLabel.setLayoutY(itemImage.getLayoutY()+ itemImage.getFitHeight());
             priceLabel.setLayoutX(itemImage.getLayoutX());
                 priceLabel.setLayoutY(itemImage.getLayoutY() + itemImage.getFitHeight());
 
             itemPane.getChildren().addAll(itemImage,imageLabel,addButton,priceLabel);
 
-            ap.getChildren().add(itemPane);
+            shopContent.getChildren().add(itemPane);
+
+            deleteButton.setOnAction(new EventHandler<ActionEvent>() {
+                @Override
+                public void handle(ActionEvent actionEvent) {
+                    Item selected = cartTable.getSelectionModel().getSelectedItem();
+                    if(selected !=null){
+                        getCart().removeItems(selected);
+                        cartTable.refresh();
+                        sumLabel.setText(String.valueOf(getCart().getSumPrice()));
+                    }
+                }
+            });
 
         }
     }
 
+    public TableView<Item> getCartTable() {
+        return cartTable;
+    }
+
+    public void setCartTable(TableView<Item> cartTable) {
+        this.cartTable = cartTable;
+    }
+
+    public TableColumn<Item, String> getItemCartColumn() {
+        return itemCartColumn;
+    }
+
+    public void setItemCartColumn(TableColumn<Item, String> itemCartColumn) {
+        this.itemCartColumn = itemCartColumn;
+    }
+
+    public TableColumn<Item, Double> getPriceCartColumn() {
+        return priceCartColumn;
+    }
+
+    public void setPriceCartColumn(TableColumn<Item, Double> priceCartColumn) {
+        this.priceCartColumn = priceCartColumn;
+    }
+
     public void addButtonHandler(Item s){
-        cart.addItems(s);
+        getCart().addItems(s);
+        itemCartColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
+        priceCartColumn.setCellValueFactory(new PropertyValueFactory<>("price"));
+        cartTable.setItems((ObservableList<Item>) getCart().getItems());
+        cartTable.refresh();
+        sumLabel.setText(String.valueOf(getCart().getSumPrice()));
     }
 
     @FXML
-    protected void showCart(){
-        Stage stage = (Stage) cartButton.getScene().getWindow();
-        //Makes label for popups, and sets its text and style.
-        //as well as drawing out content and adding it to popup
-        Label cartLabel = new Label("ZA WORDLO");
-        Popup cartPopup = new Popup();
-
-
-        cartLabel.setStyle(" -fx-background-color: white");
-        cartPopup.getContent().add(cartLabel);
-        // set size of label so popup will accomodate
-        cartLabel.setMinWidth(400);
-        cartLabel.setMinHeight(540);
-        cartLabel.setLayoutX(ap.getWidth());
-        cartLabel.setLayoutY(0);
-        cartPopup.show(stage);
-        cartPopup.setAutoHide(true);
-
-
-        TableView<Item> tableView = new TableView<Item>();
-        tableView.setId("tableView");
-        tableView.setLayoutX(ap.getWidth());
-        tableView.setLayoutY(0);
-        TableColumn<Item, Double> itemColumn = new TableColumn<>();
-        TableColumn<Item, Double> amountsColumn = new TableColumn<>();
-        List<Item> cartHash = cart.getItems();
-        // use fully detailed type for Map.Entry<String, String>
-
-        itemColumn.setCellValueFactory(new PropertyValueFactory<Item, Double>("name"));
-        amountsColumn.setCellValueFactory(new PropertyValueFactory<Item, Double>("price"));
-
-        tableView.getColumns().setAll(itemColumn, amountsColumn);
-        tableView.setItems(cart.getItems());
-        cartPopup.getContent().add(tableView);
-        Label priceLabel = new Label();
-        priceLabel.setId("priceLabel");
-        priceLabel.setText("Total price:" + cart.getSumPrice());
-        priceLabel.setMaxHeight(100);
-        priceLabel.setMaxWidth(200);
-        priceLabel.setLayoutX(ap.getWidth());
-        priceLabel.setLayoutY(500);
-        cartPopup.getContent().add(priceLabel);
-
-        Button deleteButton = new Button();
-        deleteButton.setId("deleteButton");
-        deleteButton.setText("Delete that shit!");
-        deleteButton.setMaxHeight(100);
-        deleteButton.setMaxWidth(200);
-        deleteButton.setLayoutX(ap.getWidth());
-        deleteButton.setLayoutY(0);
-        cartPopup.getContent().add(deleteButton);
-
-        deleteButton.setOnAction(new EventHandler<ActionEvent>() {
-            @Override
-            public void handle(ActionEvent actionEvent) {
-                Item selected = tableView.getSelectionModel().getSelectedItem();
-                if(selected !=null){
-                    cart.removeItems(selected);
-                    tableView.refresh();
-                    priceLabel.setText("Total price:" + cart.getSumPrice());
-
-                }
-            }
-        });
-
-
-
+    protected void addItems(){
+        for (int i = 0; i < getCart().cartItemsAsString().length(); i++){
+            List<Item> list = getCartTable().getItems();
+            list.get(i);
+        }
 
     }
 
-    public static void main(String[] args) throws IOException {
-        System.out.printf("hei");
+
+    public void changeWindow(ActionEvent actionEvent) throws IOException, URISyntaxException {
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/shopping/Receipt.fxml"));
+        Parent root = fxmlLoader.load();
+        ReceiptController controller = fxmlLoader.getController();
+        Scene scene = new Scene(root);
+        Stage stage = (Stage) historyButton.getScene().getWindow();
+        stage.setScene(scene);
+        stage.show();
+        controller.setNewCart(this.getCart());
+
     }
 
-    public void loginClick(ActionEvent actionEvent) {
+    public void checkout(ActionEvent actionEvent) throws IOException {
+        try {
+            ShoppingCart payCart = new ShoppingCart();
+            manager.getSerializer().writeToFile(cart, new File(currentDirectory+receiptPath));
+            cart = payCart;
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        cartTable.setItems(cart.getItems());
+        cartTable.refresh();
+
+        Alert a = new Alert(Alert.AlertType.NONE);
+        a.setTitle("Payment finished");
+        a.setContentText("Thank you for the purchase! Click Shopping History to see previous receipt");
+
 
     }
 }

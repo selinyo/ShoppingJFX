@@ -24,11 +24,12 @@ public class ShoppingCart{
                 items.remove(item);
 
 
+    public void clearCart(){
+        items.clear();
     }
 
    public double getSumPrice(){
-        return
-                items.stream().mapToDouble(Item::getPrice).sum();
+        return items.stream().mapToDouble(Item::getPrice).sum();
     }
 
 
