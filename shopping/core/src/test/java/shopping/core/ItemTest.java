@@ -29,5 +29,20 @@ class ItemTest {
         assertEquals("GooGoo",item1.getName());
         assertEquals("GaaGaa",item2.getName());
     }
+    @Test
+    void getUrl() {
+        assertEquals("@",item1.getUrl());
+        assertEquals("@",item2.getUrl());
+    }
+    @Test
+    void getId() {
+        assertEquals(1,item1.getId());
+        assertEquals(1,item2.getId());
+    }
+    @Test
+    void priceToString(){
+        assertEquals("1881.0",item1.priceToString());
+        assertEquals("919.0",item2.priceToString());
+    }
     
 }

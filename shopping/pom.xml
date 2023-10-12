@@ -53,7 +53,7 @@
       <dependency>
         <groupId>com.fasterxml.jackson.data</groupId>
         <artifactId>jackson-databind</artifactId>
-        <version>2.11.2</version>
+        <version>2.15.2</version>
       </dependency>
     </dependencies>
   </dependencyManagement>
@@ -96,6 +96,13 @@
             </execution>
           </executions>
         </plugin>
+
+        <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-project-info-reports-plugin</artifactId>
+          <version>3.4.5</version>
+      </plugin>
+
       </plugins>
     </pluginManagement>
   </build>
