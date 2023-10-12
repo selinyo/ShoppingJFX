@@ -1,4 +1,4 @@
-package shopping;
+package shopping.ui;
 
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -18,7 +18,8 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import shopping.core.Item;
 import shopping.core.ShoppingCart;
 import shopping.json.ItemDeserializer;
-import shopping.ui.JsonManager;
+import shopping.ui.ReceiptController;
+import shopping.util.JsonManager;
 
 
 import java.io.File;
@@ -38,11 +39,11 @@ public class ShoppingController extends AnchorPane {
     }
 
     public Text sumLabel;
-    ReceiptController receiptController;
+   // ReceiptController receiptController;
 
     @FXML
     public TableView<Item> cartTable;
-    private Stage stage;
+    //private Stage stage;
     @FXML
     public Button deleteButton;
 
@@ -75,12 +76,9 @@ public class ShoppingController extends AnchorPane {
 
     private JsonManager manager = new JsonManager();
 
-    public String getCurrentDirectory() {
-        return currentDirectory;
-    }
 
     private String currentDirectory = new File(System.getProperty("user.dir")).getParent();
-    final private String itemPath = "/fxutil/target/classes/shopping//util/Item.json";
+    final private static String itemPath = "/fxutil/target/classes/shopping//util/Item.json";
     private String receiptPath = "/fxutil/src/main/resources/shopping/util/Receipt.json";
 
     @FXML
@@ -173,14 +171,7 @@ public class ShoppingController extends AnchorPane {
         sumLabel.setText(String.valueOf(getCart().getSumPrice()));
     }
 
-    @FXML
-    protected void addItems(){
-        for (int i = 0; i < getCart().cartItemsAsString().length(); i++){
-            List<Item> list = getCartTable().getItems();
-            list.get(i);
-        }
 
-    }
 
 
     public void changeWindow(ActionEvent actionEvent) throws IOException, URISyntaxException {

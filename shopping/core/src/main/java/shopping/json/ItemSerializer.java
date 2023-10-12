@@ -16,12 +16,12 @@ import java.util.Map;
 public class ItemSerializer{
     final private ObjectMapper ItemMapper = new ObjectMapper();
 
-    final private String itemPath = "/fxutil/src/main/resources/shopping/util/Item.json";
+    final private static String itemPath = "/fxutil/src/main/resources/shopping/util/Item.json";
     public String getItemPath() {
         return itemPath;
     }
 
-    final private String receiptPath = "/fxutil/src/main/resources/shopping/util/Receipt.json";
+    final private static String receiptPath = "/fxutil/src/main/resources/shopping/util/Receipt.json";
     public String getReceiptPath() {
         return receiptPath;
     }

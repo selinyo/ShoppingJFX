@@ -1,4 +1,4 @@
-package shopping;
+package shopping.ui;
 
 import javafx.beans.property.Property;
 import javafx.beans.property.SimpleObjectProperty;
@@ -18,11 +18,12 @@ import javafx.stage.Stage;
 import javafx.scene.text.Text;
 import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
+import shopping.ui.ShoppingController;
 import shopping.core.Item;
 import shopping.core.Receipt;
 import shopping.core.ShoppingCart;
 import shopping.json.ItemDeserializer;
-import shopping.ui.JsonManager;
+import shopping.util.JsonManager;
 
 import java.io.File;
 import java.io.IOException;
@@ -72,7 +73,7 @@ public class ReceiptController  extends AnchorPane{
         return receiptTable;
     }
     private String currentDirectory = new File(System.getProperty("user.dir")).getParent();
-    final private String itemPath = "/fxutil/target/classes/shopping//util/Item.json";
+
     private String receiptPath = "/fxutil/src/main/resources/shopping/util/Receipt.json";
 
     private ObservableList<LocalTime> timeList = FXCollections.observableArrayList();
@@ -80,8 +81,6 @@ public class ReceiptController  extends AnchorPane{
 
     final private File reciptFile = new File(currentDirectory+receiptPath);
     public Map<LocalTime, List<Item>> getMap() throws IOException {
-        System.out.println(reciptFile);
-        System.out.println(itemdes.getItemList(reciptFile));
         return itemdes.getItemList(reciptFile);
     };
 

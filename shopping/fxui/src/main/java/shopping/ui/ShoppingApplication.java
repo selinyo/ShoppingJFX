@@ -1,4 +1,4 @@
-package shopping;
+package shopping.ui;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -19,7 +19,6 @@ public class ShoppingApplication extends Application {
         stage.setScene(scene);
         stage.show();
         ShoppingController controller = (ShoppingController) fxmlLoader.getController();
-        controller.getCurrentDirectory();
         controller.displayItems();
 
 

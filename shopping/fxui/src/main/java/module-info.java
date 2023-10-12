@@ -5,6 +5,6 @@ module shopping.fxui {
     requires shopping.core;
     requires shopping.fxutil;
 
-    opens shopping to javafx.fxml, javafx.graphics,javafx.base;
+    opens shopping.ui to javafx.fxml, javafx.graphics,javafx.base;
 
 }

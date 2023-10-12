@@ -19,13 +19,13 @@ public class ItemDeserializer extends KeyDeserializer {
 
 
     final private ObjectMapper ItemMapper = new ObjectMapper();
-    final private String itemPath = "/fxutil/target/classes/shopping//util/Item.json";
+    final static private String itemPath = "/fxutil/target/classes/shopping//util/Item.json";
 
     public String getItemPath() {
         return itemPath;
     }
 
-    final private String receiptPath = "/fxutil/src/main/resources/shopping/util/Receipt.json";
+    final  static String receiptPath = "/fxutil/src/main/resources/shopping/util/Receipt.json";
 
     public String getReceiptPath() {
         return receiptPath;
