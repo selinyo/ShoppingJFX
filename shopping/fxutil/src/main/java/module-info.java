@@ -7,7 +7,7 @@ module shopping.fxutil {
 
     requires transitive com.fasterxml.jackson.databind;
 
-    opens shopping.ui to javafx.fxml,javafx.controls;
-    exports shopping.ui;
+    opens shopping.util to javafx.fxml,javafx.controls;
+    exports shopping.util;
 
 }

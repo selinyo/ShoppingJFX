@@ -1,11 +1,25 @@
-Mappestrukturen for prosjektet vårt ble generert automatisk av IntelliJ, som er IDE-en vi har valgt å jobbe i.
-Selve prosjektet ligger inni "shopping"-mappen.
-Javakoden til prosjektet finnes man ved å bevege seg som følger; shopping > src > main > java > shop.example.shopping.
-I denne mappen ligger det hittil 5 java-klasser.
-Det ligger også en tom mappe navngitt "css" i "main" som vi ikke skal ta i bruk inntil videre.
+## Group gr2306 Shopping-project
+This project is an online clothing store application made with Maven in JavaFX, for subject IT1901.
+The functions available to the user are as follows:
+- Add item to shopping cart.
+- Checkout and save the receipt.
+- Get an overview of previously stored receipts.
 
-Resources > shop.example.shopping > images er bildemappen som inneholder diverse bilder vi skal bruke i prosjektet.
-I shop.example.shopping > txt har vi tekstfiler som skal brukes til lesing fra fil. Filene inneholder korresponderende URL-er til bildene i Images-mappen.
-FXML-filen for prosjektet ligger i shop.example.shopping.
+## Running the application
+To run the application, user needs to change directory to **shopping** as follows: `cd gr2306/shopping`. Then, execute the command `mvn clean install`. After the project has been built successfully, user can change directory to **fxui**, and run the command `mvn javafx:run`.
+To run the tests, user can change directory back to shopping: `cd..` and execute the command `mvn test`.
 
-I starten satte vi opp en database med MySQL, som ligger i main > sql > shop.example.shopping. Vi ser bort fra denne inntil videre da vi fikk beskjed om at det i denne iterasjonen ikke vil være nødvendig med en database.
+## Contents
+- ./shopping - root directory
+    - ./core - core logic of the project
+    - ./fxui - all files for the user interface
+    - ./fxutil - JSON file handler class and JSON files
+
+The documentation for each release is in the root directory, as well as user stories and this README.md.
+./core contains all java classes, as well as classes for serializing and deserializing JSON files.
+./fxui contains fxml files and the controller classes. ./fxutil contains the JSON files, and a single class that collects the serializer and deserializer classes located in ./core. **Item.json** contains information about the images that the ShoppingController reads and displays on **shopping.fxml**, while **Receipts.json** is used to serialize and deserialize receipts. 
+
+## Link to project info
+- [README](shopping/README.md) - info on the project and screenshots
+
+

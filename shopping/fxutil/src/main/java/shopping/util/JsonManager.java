@@ -1,4 +1,4 @@
-package shopping.ui;
+package shopping.util;
 
 import shopping.json.ItemDeserializer;
 import shopping.json.ItemSerializer;
