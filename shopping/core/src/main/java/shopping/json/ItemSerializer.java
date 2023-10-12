@@ -27,6 +27,9 @@ public class ItemSerializer{
     }
 
 
+    public Map<LocalTime, List<Item>> getCartHash() {
+        return cartHash;
+    }
 
     @JsonSerialize(keyUsing = MapSerializer.class)
     public Map<LocalTime, List<Item>> cartHash = new HashMap<>();
