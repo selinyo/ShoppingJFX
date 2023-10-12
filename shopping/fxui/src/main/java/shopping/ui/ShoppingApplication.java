@@ -13,7 +13,6 @@ public class ShoppingApplication extends Application {
     @Override
     public void start(Stage stage) throws IOException, URISyntaxException {
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("Shopping.fxml"));
-
         Scene scene = new Scene(fxmlLoader.load(), 795.0, 531.0);
         stage.setTitle("Hello!");
         stage.setScene(scene);

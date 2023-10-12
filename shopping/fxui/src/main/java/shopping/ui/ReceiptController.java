@@ -31,7 +31,7 @@ import java.net.URISyntaxException;
 import java.time.LocalTime;
 import java.util.*;
 
-public class ReceiptController  extends AnchorPane{
+public class ReceiptController extends AnchorPane{
 
     @FXML
     public TableView receiptTable;
@@ -138,7 +138,7 @@ public class ReceiptController  extends AnchorPane{
 
     public void functionInitialize() throws IOException, URISyntaxException {
 
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/shopping/Shopping.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("Shopping.fxml"));
         Parent root = fxmlLoader.load();
         ShoppingController controller = fxmlLoader.getController();
         Scene scene = new Scene(root);

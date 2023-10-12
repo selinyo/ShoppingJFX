@@ -78,13 +78,14 @@ public class ShoppingController extends AnchorPane {
 
 
     private String currentDirectory = new File(System.getProperty("user.dir")).getParent();
-    final private static String itemPath = "/fxutil/target/classes/shopping//util/Item.json";
+    final private static String itemPath = "/fxutil/src/main/resources/shopping/util/Item.json";
     private String receiptPath = "/fxutil/src/main/resources/shopping/util/Receipt.json";
 
     @FXML
     public void displayItems() throws IOException, URISyntaxException {
         System.out.println(currentDirectory);
-        manager.getSerializer().setCartHash(manager.getDeserializer().getItemList(new File(currentDirectory+ receiptPath)));
+        System.out.println(new File(currentDirectory + receiptPath));
+        manager.getSerializer().setCartHash(manager.getDeserializer().getItemList(new File(currentDirectory+receiptPath)));
         ItemDeserializer deserializer = manager.getDeserializer();
 
         List<Item> itemList = List.of(deserializer.getItems(new File(currentDirectory+itemPath)));
@@ -102,8 +103,8 @@ public class ShoppingController extends AnchorPane {
                 Label priceLabel= new Label(x.priceToString());
 
             String urlString = x.getUrl();
-            System.out.println(getClass().getResource("images/"+urlString));
-                URL resourceUrl = new URL(getClass().getResource("images/")+urlString);
+            System.out.println(getClass().getResource("/shopping/images/"+urlString));
+                URL resourceUrl = new URL(getClass().getResource("/shopping/images/")+urlString);
                     String mainPath = resourceUrl.toURI().toString();
 
 
@@ -175,7 +176,7 @@ public class ShoppingController extends AnchorPane {
 
 
     public void changeWindow(ActionEvent actionEvent) throws IOException, URISyntaxException {
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/shopping/Receipt.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("Receipt.fxml"));
         Parent root = fxmlLoader.load();
         ReceiptController controller = fxmlLoader.getController();
         Scene scene = new Scene(root);
