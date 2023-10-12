@@ -31,8 +31,14 @@ public class ItemSerializer{
         this.cartHash = cartHash;
     }
 
+    public Map<LocalTime, List<Item>> getCartHash() {
+        return this.cartHash;
+    }
+
     @JsonSerialize(keyUsing = MapSerializer.class)
     public Map<LocalTime, List<Item>> cartHash = new HashMap<>();
+
+
 
     @JsonSerialize(keyUsing = MapSerializer.class)
     List<Item> itemList;
@@ -47,6 +53,7 @@ public class ItemSerializer{
             cartHash.put(timeCheckout.now(), shoppingCart.getItems());
             ItemMapper.writeValue(file, cartHash);
     }
+
 
 
 }

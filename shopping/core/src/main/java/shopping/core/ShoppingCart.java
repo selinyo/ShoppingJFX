@@ -19,10 +19,10 @@ public class ShoppingCart{
         }
 
 
-    public void removeItems(Item item){
+    public void removeItems(Item item) {
 
-                items.remove(item);
-
+        items.remove(item);
+    }
 
     public void clearCart(){
         items.clear();
