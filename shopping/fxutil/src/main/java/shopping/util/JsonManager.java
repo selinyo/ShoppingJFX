@@ -8,7 +8,7 @@ import java.io.File;
 public class JsonManager {
 
     private String currentDirectory = System.getProperty("user.dir");
-    private String resourcePath = "/shopping/fxutil/src/main/resources/shopping/util/Item.json";
+    private String resourcePath = "/src/main/resources/shopping/util/Item.json";
     private ItemSerializer serializer = new ItemSerializer();
     private ItemDeserializer deserializer = new ItemDeserializer();
 
@@ -20,14 +20,11 @@ public class JsonManager {
         return deserializer;
     }
 
-
-    public static void main(String[] args) {
-        JsonManager jsonManager = new JsonManager();
-        System.out.println(jsonManager.currentDirectory);
-        System.out.println(jsonManager.resourcePath);
-        System.out.println(new File(jsonManager.currentDirectory+jsonManager.resourcePath));
-
+    public File getJsonFile(){
+        return new File(currentDirectory+resourcePath);
     }
+
+
 
 
 

@@ -1,0 +1,327 @@
+Index: shopping/core/src/main/java/shopping/json/ItemSerializer.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package shopping.json;\r\n\r\nimport com.fasterxml.jackson.databind.ObjectMapper;\r\nimport com.fasterxml.jackson.databind.annotation.JsonSerialize;\r\nimport com.fasterxml.jackson.databind.ser.std.MapSerializer;\r\nimport shopping.core.Item;\r\nimport shopping.core.ShoppingCart;\r\n\r\nimport java.io.File;\r\nimport java.io.IOException;\r\nimport java.time.LocalTime;\r\nimport java.util.HashMap;\r\nimport java.util.List;\r\nimport java.util.Map;\r\n\r\npublic class ItemSerializer{\r\n    final private ObjectMapper ItemMapper = new ObjectMapper();\r\n\r\n    final private String itemPath = \"/fxutil/src/main/resources/shopping/util/Item.json\";\r\n    public String getItemPath() {\r\n        return itemPath;\r\n    }\r\n\r\n    final private String receiptPath = \"/fxutil/src/main/resources/shopping/util/Receipt.json\";\r\n    public String getReceiptPath() {\r\n        return receiptPath;\r\n    }\r\n\r\n\r\n\r\n    @JsonSerialize(keyUsing = MapSerializer.class)\r\n    public Map<LocalTime, List<Item>> cartHash = new HashMap<>();\r\n\r\n    @JsonSerialize(keyUsing = MapSerializer.class)\r\n    List<Item> itemList;\r\n\r\n    @JsonSerialize(keyUsing = MapSerializer.class)\r\n    LocalTime timeCheckout;\r\n\r\n\r\n\r\n\r\n    public void writeToFile(ShoppingCart shoppingCart, File file) throws IOException {\r\n            cartHash.put(timeCheckout.now(), shoppingCart.getItems());\r\n            ItemMapper.writeValue(file, cartHash);\r\n    }\r\n\r\n\r\n}\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/shopping/core/src/main/java/shopping/json/ItemSerializer.java b/shopping/core/src/main/java/shopping/json/ItemSerializer.java
+--- a/shopping/core/src/main/java/shopping/json/ItemSerializer.java	(revision ded638c7feb4bc6f5e9d05a854ef4d6ceb911fc9)
++++ b/shopping/core/src/main/java/shopping/json/ItemSerializer.java	(date 1697045586833)
+@@ -27,6 +27,9 @@
+     }
+ 
+ 
++    public Map<LocalTime, List<Item>> getCartHash() {
++        return cartHash;
++    }
+ 
+     @JsonSerialize(keyUsing = MapSerializer.class)
+     public Map<LocalTime, List<Item>> cartHash = new HashMap<>();
+Index: shopping/core/src/test/java/shopping/json/ItemDeserializeTest.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/shopping/core/src/test/java/shopping/json/ItemDeserializeTest.java b/shopping/core/src/test/java/shopping/json/ItemDeserializeTest.java
+new file mode 100644
+--- /dev/null	(date 1697044228359)
++++ b/shopping/core/src/test/java/shopping/json/ItemDeserializeTest.java	(date 1697044228359)
+@@ -0,0 +1,6 @@
++package shopping.json;
++
++public class ItemDeserializeTest {
++
++
++}
+Index: shopping/fxutil/src/main/resources/shopping/util/ItemSerializeTest.json
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/shopping/fxutil/src/main/resources/shopping/util/ItemSerializeTest.json b/shopping/fxutil/src/main/resources/shopping/util/ItemSerializeTest.json
+new file mode 100644
+--- /dev/null	(date 1697046904673)
++++ b/shopping/fxutil/src/main/resources/shopping/util/ItemSerializeTest.json	(date 1697046904673)
+@@ -0,0 +1,1 @@
++{"19:55:04.666512900":[{"name":"White Test","price":10.0,"url":"@","id":1},{"name":"Black Test","price":91.0,"url":"@","id":2}]}
+\ No newline at end of file
+Index: .idea/workspace.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<project version=\"4\">\r\n  <component name=\"AutoImportSettings\">\r\n    <option name=\"autoReloadType\" value=\"SELECTIVE\" />\r\n  </component>\r\n  <component name=\"ChangeListManager\">\r\n    <list default=\"true\" id=\"59c1c169-5ace-4118-a240-73fe5d85b856\" name=\"Changes\" comment=\"Expand Receipt.fxml and connect to ReceiptController.java&#10;&#10;Add tableview in Receipt.fxml.&#10;Make function in ReceiptController.java to display Items in ObservableList from json file.&#10;&#10;Co-authored-by:&#10;Synne Vineshaugen Raad &lt;synnevr@stud.ntnu.no&gt;\">\r\n      <change beforePath=\"$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_10_10_2023_21_41__Changes_.xml\" beforeDir=\"false\" />\r\n      <change beforePath=\"$PROJECT_DIR$/.idea/workspace.xml\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/.idea/workspace.xml\" afterDir=\"false\" />\r\n      <change beforePath=\"$PROJECT_DIR$/shopping/core/src/main/java/shopping/json/ItemDeserializer.java\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/shopping/core/src/main/java/shopping/json/ItemDeserializer.java\" afterDir=\"false\" />\r\n      <change beforePath=\"$PROJECT_DIR$/shopping/fxui/src/main/java/shopping/ReceiptController.java\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/shopping/fxui/src/main/java/shopping/ReceiptController.java\" afterDir=\"false\" />\r\n      <change beforePath=\"$PROJECT_DIR$/shopping/fxui/src/main/java/shopping/ShoppingController.java\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/shopping/fxui/src/main/java/shopping/ShoppingController.java\" afterDir=\"false\" />\r\n      <change beforePath=\"$PROJECT_DIR$/shopping/fxui/src/main/resources/shopping/Receipt.fxml\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/shopping/fxui/src/main/resources/shopping/Receipt.fxml\" afterDir=\"false\" />\r\n    </list>\r\n    <option name=\"SHOW_DIALOG\" value=\"false\" />\r\n    <option name=\"HIGHLIGHT_CONFLICTS\" value=\"true\" />\r\n    <option name=\"HIGHLIGHT_NON_ACTIVE_CHANGELIST\" value=\"false\" />\r\n    <option name=\"LAST_RESOLUTION\" value=\"IGNORE\" />\r\n  </component>\r\n  <component name=\"Git.Settings\">\r\n    <option name=\"RECENT_BRANCH_BY_REPOSITORY\">\r\n      <map>\r\n        <entry key=\"$PROJECT_DIR$\" value=\"16-make-changes-in-shoppingcontroller-java-and-shopping-fxml\" />\r\n      </map>\r\n    </option>\r\n    <option name=\"RECENT_GIT_ROOT_PATH\" value=\"$PROJECT_DIR$\" />\r\n  </component>\r\n  <component name=\"MarkdownSettingsMigration\">\r\n    <option name=\"stateVersion\" value=\"1\" />\r\n  </component>\r\n  <component name=\"ProjectColorInfo\">{\r\n  &quot;customColor&quot;: &quot;&quot;,\r\n  &quot;associatedIndex&quot;: 0\r\n}</component>\r\n  <component name=\"ProjectId\" id=\"2WI1A4CKcgvCS7XD2zxWMfSdSii\" />\r\n  <component name=\"ProjectLevelVcsManager\" settingsEditedManually=\"true\" />\r\n  <component name=\"ProjectViewState\">\r\n    <option name=\"hideEmptyMiddlePackages\" value=\"true\" />\r\n    <option name=\"showLibraryContents\" value=\"true\" />\r\n  </component>\r\n  <component name=\"PropertiesComponent\">{\r\n  &quot;keyToString&quot;: {\r\n    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,\r\n    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,\r\n    &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;,\r\n    &quot;git-widget-placeholder&quot;: &quot;13-make-receipt-fxml&quot;,\r\n    &quot;last_opened_file_path&quot;: &quot;C:/Users/linn/IdeaProjects/gr2306&quot;,\r\n    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,\r\n    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,\r\n    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,\r\n    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,\r\n    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,\r\n    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,\r\n    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,\r\n    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,\r\n    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;\r\n  }\r\n}</component>\r\n  <component name=\"RunManager\" selected=\"Application.ReceiptController\">\r\n    <configuration name=\"ReceiptController\" type=\"Application\" factoryName=\"Application\" temporary=\"true\" nameIsGenerated=\"true\">\r\n      <option name=\"MAIN_CLASS_NAME\" value=\"shopping.ReceiptController\" />\r\n      <module name=\"fxui\" />\r\n      <extension name=\"coverage\">\r\n        <pattern>\r\n          <option name=\"PATTERN\" value=\"shopping.*\" />\r\n          <option name=\"ENABLED\" value=\"true\" />\r\n        </pattern>\r\n      </extension>\r\n      <method v=\"2\">\r\n        <option name=\"Make\" enabled=\"true\" />\r\n      </method>\r\n    </configuration>\r\n    <configuration name=\"ShoppingApplication\" type=\"Application\" factoryName=\"Application\" temporary=\"true\" nameIsGenerated=\"true\">\r\n      <option name=\"MAIN_CLASS_NAME\" value=\"shopping.ShoppingApplication\" />\r\n      <module name=\"fxui\" />\r\n      <extension name=\"coverage\">\r\n        <pattern>\r\n          <option name=\"PATTERN\" value=\"shopping.*\" />\r\n          <option name=\"ENABLED\" value=\"true\" />\r\n        </pattern>\r\n      </extension>\r\n      <method v=\"2\">\r\n        <option name=\"Make\" enabled=\"true\" />\r\n      </method>\r\n    </configuration>\r\n    <configuration name=\"ShoppingCart\" type=\"Application\" factoryName=\"Application\" temporary=\"true\" nameIsGenerated=\"true\">\r\n      <option name=\"MAIN_CLASS_NAME\" value=\"shopping.core.ShoppingCart\" />\r\n      <module name=\"core\" />\r\n      <extension name=\"coverage\">\r\n        <pattern>\r\n          <option name=\"PATTERN\" value=\"shopping.core.*\" />\r\n          <option name=\"ENABLED\" value=\"true\" />\r\n        </pattern>\r\n      </extension>\r\n      <method v=\"2\">\r\n        <option name=\"Make\" enabled=\"true\" />\r\n      </method>\r\n    </configuration>\r\n    <recent_temporary>\r\n      <list>\r\n        <item itemvalue=\"Application.ReceiptController\" />\r\n        <item itemvalue=\"Application.ShoppingCart\" />\r\n        <item itemvalue=\"Application.ShoppingApplication\" />\r\n      </list>\r\n    </recent_temporary>\r\n  </component>\r\n  <component name=\"SpellCheckerSettings\" RuntimeDictionaries=\"0\" Folders=\"0\" CustomDictionaries=\"0\" DefaultDictionary=\"application-level\" UseSingleDictionary=\"true\" transferred=\"true\" />\r\n  <component name=\"TaskManager\">\r\n    <task active=\"true\" id=\"Default\" summary=\"Default task\">\r\n      <changelist id=\"59c1c169-5ace-4118-a240-73fe5d85b856\" name=\"Changes\" comment=\"\" />\r\n      <created>1696405135257</created>\r\n      <option name=\"number\" value=\"Default\" />\r\n      <option name=\"presentableId\" value=\"Default\" />\r\n      <updated>1696405135257</updated>\r\n      <workItem from=\"1696405138727\" duration=\"1181000\" />\r\n      <workItem from=\"1696416753010\" duration=\"605000\" />\r\n      <workItem from=\"1696423011481\" duration=\"606000\" />\r\n      <workItem from=\"1696492746766\" duration=\"51000\" />\r\n      <workItem from=\"1696492815444\" duration=\"86000\" />\r\n      <workItem from=\"1696492921863\" duration=\"4375000\" />\r\n      <workItem from=\"1696602955405\" duration=\"2573000\" />\r\n      <workItem from=\"1696757903021\" duration=\"438000\" />\r\n      <workItem from=\"1696758362180\" duration=\"23000\" />\r\n      <workItem from=\"1696758423114\" duration=\"1586000\" />\r\n      <workItem from=\"1696760695708\" duration=\"13000\" />\r\n    </task>\r\n    <servers />\r\n  </component>\r\n  <component name=\"TypeScriptGeneratedFilesManager\">\r\n    <option name=\"version\" value=\"3\" />\r\n  </component>\r\n  <component name=\"Vcs.Log.Tabs.Properties\">\r\n    <option name=\"TAB_STATES\">\r\n      <map>\r\n        <entry key=\"MAIN\">\r\n          <value>\r\n            <State />\r\n          </value>\r\n        </entry>\r\n      </map>\r\n    </option>\r\n  </component>\r\n  <component name=\"VcsManagerConfiguration\">\r\n    <MESSAGE value=\"Merge branch '16-make-changes-in-shoppingcontroller-java-and-shopping-fxml' into 'master'&#10;&#10;Resolve &quot;Make changes in ShoppingController.java and Shopping.fxml&quot;&#10;&#10;Closes #16&#10;&#10;See merge request it1901/groups-2023/gr2306/gr2306!18\" />\r\n    <MESSAGE value=\"Expand Receipt.fxml and connect to ReceiptController.java&#10;&#10;Add tableview in Receipt.fxml.&#10;Make function in ReceiptController.java to display Items in ObservableList from json file.&#10;&#10;Co-authored-by:&#10;Synne Vineshaugen Raad &lt;synnevr@stud.ntnu.no&gt;\" />\r\n    <option name=\"LAST_COMMIT_MESSAGE\" value=\"Expand Receipt.fxml and connect to ReceiptController.java&#10;&#10;Add tableview in Receipt.fxml.&#10;Make function in ReceiptController.java to display Items in ObservableList from json file.&#10;&#10;Co-authored-by:&#10;Synne Vineshaugen Raad &lt;synnevr@stud.ntnu.no&gt;\" />\r\n  </component>\r\n</project>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/workspace.xml b/.idea/workspace.xml
+--- a/.idea/workspace.xml	(revision ded638c7feb4bc6f5e9d05a854ef4d6ceb911fc9)
++++ b/.idea/workspace.xml	(date 1697046902493)
+@@ -5,22 +5,29 @@
+   </component>
+   <component name="ChangeListManager">
+     <list default="true" id="59c1c169-5ace-4118-a240-73fe5d85b856" name="Changes" comment="Expand Receipt.fxml and connect to ReceiptController.java&#10;&#10;Add tableview in Receipt.fxml.&#10;Make function in ReceiptController.java to display Items in ObservableList from json file.&#10;&#10;Co-authored-by:&#10;Synne Vineshaugen Raad &lt;synnevr@stud.ntnu.no&gt;">
+-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_10_10_2023_21_41__Changes_.xml" beforeDir="false" />
++      <change afterPath="$PROJECT_DIR$/shopping/core/src/test/java/shopping/json/ItemDeserializeTest.java" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/shopping/core/src/test/java/shopping/json/ItemSerializerTest.java" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/shopping/fxutil/src/main/resources/shopping/util/ItemDeserializeTest.json" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/shopping/fxutil/src/main/resources/shopping/util/ItemSerializeTest.json" afterDir="false" />
+       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+-      <change beforePath="$PROJECT_DIR$/shopping/core/src/main/java/shopping/json/ItemDeserializer.java" beforeDir="false" afterPath="$PROJECT_DIR$/shopping/core/src/main/java/shopping/json/ItemDeserializer.java" afterDir="false" />
+-      <change beforePath="$PROJECT_DIR$/shopping/fxui/src/main/java/shopping/ReceiptController.java" beforeDir="false" afterPath="$PROJECT_DIR$/shopping/fxui/src/main/java/shopping/ReceiptController.java" afterDir="false" />
+-      <change beforePath="$PROJECT_DIR$/shopping/fxui/src/main/java/shopping/ShoppingController.java" beforeDir="false" afterPath="$PROJECT_DIR$/shopping/fxui/src/main/java/shopping/ShoppingController.java" afterDir="false" />
+-      <change beforePath="$PROJECT_DIR$/shopping/fxui/src/main/resources/shopping/Receipt.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/shopping/fxui/src/main/resources/shopping/Receipt.fxml" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/shopping/core/src/main/java/shopping/json/ItemSerializer.java" beforeDir="false" afterPath="$PROJECT_DIR$/shopping/core/src/main/java/shopping/json/ItemSerializer.java" afterDir="false" />
+     </list>
+     <option name="SHOW_DIALOG" value="false" />
+     <option name="HIGHLIGHT_CONFLICTS" value="true" />
+     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+     <option name="LAST_RESOLUTION" value="IGNORE" />
++  </component>
++  <component name="FileTemplateManagerImpl">
++    <option name="RECENT_TEMPLATES">
++      <list>
++        <option value="Class" />
++      </list>
++    </option>
+   </component>
+   <component name="Git.Settings">
+     <option name="RECENT_BRANCH_BY_REPOSITORY">
+       <map>
+-        <entry key="$PROJECT_DIR$" value="16-make-changes-in-shoppingcontroller-java-and-shopping-fxml" />
++        <entry key="$PROJECT_DIR$" value="master" />
+       </map>
+     </option>
+     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+@@ -38,25 +45,25 @@
+     <option name="hideEmptyMiddlePackages" value="true" />
+     <option name="showLibraryContents" value="true" />
+   </component>
+-  <component name="PropertiesComponent">{
+-  &quot;keyToString&quot;: {
+-    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+-    &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;,
+-    &quot;git-widget-placeholder&quot;: &quot;13-make-receipt-fxml&quot;,
+-    &quot;last_opened_file_path&quot;: &quot;C:/Users/linn/IdeaProjects/gr2306&quot;,
+-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+-    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
+-    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+-    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
+-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
++  <component name="PropertiesComponent"><![CDATA[{
++  "keyToString": {
++    "RunOnceActivity.OpenProjectViewOnStart": "true",
++    "RunOnceActivity.ShowReadmeOnStart": "true",
++    "WebServerToolWindowFactoryState": "false",
++    "git-widget-placeholder": "12-make-tests-for-json-files",
++    "last_opened_file_path": "C:/Users/linn/IdeaProjects/gr2306",
++    "node.js.detected.package.eslint": "true",
++    "node.js.detected.package.tslint": "true",
++    "node.js.selected.package.eslint": "(autodetect)",
++    "node.js.selected.package.tslint": "(autodetect)",
++    "nodejs_package_manager_path": "npm",
++    "project.structure.last.edited": "Modules",
++    "project.structure.proportion": "0.0",
++    "project.structure.side.proportion": "0.0",
++    "vue.rearranger.settings.migration": "true"
+   }
+-}</component>
+-  <component name="RunManager" selected="Application.ReceiptController">
++}]]></component>
++  <component name="RunManager" selected="JUnit.ItemSerializerTest">
+     <configuration name="ReceiptController" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+       <option name="MAIN_CLASS_NAME" value="shopping.ReceiptController" />
+       <module name="fxui" />
+@@ -70,37 +77,76 @@
+         <option name="Make" enabled="true" />
+       </method>
+     </configuration>
+-    <configuration name="ShoppingApplication" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+-      <option name="MAIN_CLASS_NAME" value="shopping.ShoppingApplication" />
+-      <module name="fxui" />
++    <configuration name="ItemSerializerTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
++      <module name="core" />
+       <extension name="coverage">
+         <pattern>
+-          <option name="PATTERN" value="shopping.*" />
++          <option name="PATTERN" value="shopping.json.*" />
++          <option name="ENABLED" value="true" />
++        </pattern>
++      </extension>
++      <option name="PACKAGE_NAME" value="shopping.json" />
++      <option name="MAIN_CLASS_NAME" value="shopping.json.ItemSerializerTest" />
++      <option name="TEST_OBJECT" value="class" />
++      <method v="2">
++        <option name="Make" enabled="true" />
++      </method>
++    </configuration>
++    <configuration name="ItemSerializerTest.readFileAndTestForItems" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
++      <module name="core" />
++      <extension name="coverage">
++        <pattern>
++          <option name="PATTERN" value="shopping.json.*" />
++          <option name="ENABLED" value="true" />
++        </pattern>
++      </extension>
++      <option name="PACKAGE_NAME" value="shopping.json" />
++      <option name="MAIN_CLASS_NAME" value="shopping.json.ItemSerializerTest" />
++      <option name="METHOD_NAME" value="readFileAndTestForItems" />
++      <option name="TEST_OBJECT" value="method" />
++      <method v="2">
++        <option name="Make" enabled="true" />
++      </method>
++    </configuration>
++    <configuration name="ItemSerializerTest.readFileAndTestForMap" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
++      <module name="core" />
++      <extension name="coverage">
++        <pattern>
++          <option name="PATTERN" value="shopping.json.*" />
+           <option name="ENABLED" value="true" />
+         </pattern>
+       </extension>
++      <option name="PACKAGE_NAME" value="shopping.json" />
++      <option name="MAIN_CLASS_NAME" value="shopping.json.ItemSerializerTest" />
++      <option name="METHOD_NAME" value="readFileAndTestForMap" />
++      <option name="TEST_OBJECT" value="method" />
+       <method v="2">
+         <option name="Make" enabled="true" />
+       </method>
+     </configuration>
+-    <configuration name="ShoppingCart" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+-      <option name="MAIN_CLASS_NAME" value="shopping.core.ShoppingCart" />
++    <configuration name="ItemSerializerTest.writeToFile" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+       <module name="core" />
+       <extension name="coverage">
+         <pattern>
+-          <option name="PATTERN" value="shopping.core.*" />
++          <option name="PATTERN" value="shopping.json.*" />
+           <option name="ENABLED" value="true" />
+         </pattern>
+       </extension>
++      <option name="PACKAGE_NAME" value="shopping.json" />
++      <option name="MAIN_CLASS_NAME" value="shopping.json.ItemSerializerTest" />
++      <option name="METHOD_NAME" value="writeToFile" />
++      <option name="TEST_OBJECT" value="method" />
+       <method v="2">
+         <option name="Make" enabled="true" />
+       </method>
+     </configuration>
+     <recent_temporary>
+       <list>
++        <item itemvalue="JUnit.ItemSerializerTest" />
++        <item itemvalue="JUnit.ItemSerializerTest.readFileAndTestForItems" />
++        <item itemvalue="JUnit.ItemSerializerTest.writeToFile" />
++        <item itemvalue="JUnit.ItemSerializerTest.readFileAndTestForMap" />
+         <item itemvalue="Application.ReceiptController" />
+-        <item itemvalue="Application.ShoppingCart" />
+-        <item itemvalue="Application.ShoppingApplication" />
+       </list>
+     </recent_temporary>
+   </component>
+Index: shopping/fxutil/src/main/resources/shopping/util/ItemDeserializeTest.json
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/shopping/fxutil/src/main/resources/shopping/util/ItemDeserializeTest.json b/shopping/fxutil/src/main/resources/shopping/util/ItemDeserializeTest.json
+new file mode 100644
+--- /dev/null	(date 1697047824247)
++++ b/shopping/fxutil/src/main/resources/shopping/util/ItemDeserializeTest.json	(date 1697047824247)
+@@ -0,0 +1,8 @@
++{"19:55:04.666512900":[
++  {"name":"White Test","price":10.0,"url":"@","id":1},
++  {"name":"Black Test","price":91.0,"url":"@","id":2}
++],"22:55:04.666512900":[
++  {"name":"Orange Test","price":100.0,"url":"@","id":3},
++  {"name":"Pink Test","price":991.0,"url":"@","id":4}
++]
++}
+\ No newline at end of file
+Index: shopping/core/src/test/java/shopping/json/ItemSerializerTest.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/shopping/core/src/test/java/shopping/json/ItemSerializerTest.java b/shopping/core/src/test/java/shopping/json/ItemSerializerTest.java
+new file mode 100644
+--- /dev/null	(date 1697047824240)
++++ b/shopping/core/src/test/java/shopping/json/ItemSerializerTest.java	(date 1697047824240)
+@@ -0,0 +1,74 @@
++package shopping.json;
++
++import org.junit.jupiter.api.BeforeEach;
++import org.junit.jupiter.api.Test;
++import shopping.core.Item;
++import shopping.core.ShoppingCart;
++
++import static org.junit.jupiter.api.Assertions.assertEquals;
++import static org.junit.jupiter.api.Assertions.assertFalse;
++import static org.junit.jupiter.api.Assertions.assertTrue;
++import static org.junit.jupiter.api.Assertions.fail;
++
++import java.io.File;
++import java.io.IOException;
++import java.nio.file.Files;
++import java.time.LocalTime;
++import java.util.Collection;
++import java.util.List;
++import java.util.Locale;
++import java.util.Map;
++import java.util.stream.Collectors;
++
++class ItemSerializerTest {
++
++    private Item item1;
++    private Item item2;
++    private ShoppingCart cart;
++    private ItemSerializer itemSerializer;
++    private ItemDeserializer itemDeserializer;
++    private String currentDirectory = new File(System.getProperty("user.dir")).getParent().toString();
++    private String serializePath = "/fxutil/src/main/resources/shopping/util/ItemSerializeTest.json";
++    private File serializedFile = new File(currentDirectory+serializePath);
++    //private Map<LocalTime, List<Item>> mapOfSerializedItems;
++    private List<Item> serializedItems;
++    @BeforeEach
++    public void setUp() throws IOException {
++        System.out.println(currentDirectory);
++        item1 = new Item(1,"White Test",10.00, "@" );
++        item2 = new Item(2,"Black Test",91.00, "@" );
++        cart = new ShoppingCart();
++        cart.addItems(item1);
++        cart.addItems(item2);
++        itemSerializer = new ItemSerializer();
++        itemDeserializer = new ItemDeserializer();
++        itemSerializer.writeToFile(cart,serializedFile);
++        System.out.println();
++    }
++
++    @Test
++    void writeToFile() throws IOException {
++             assertTrue(Files.exists(serializedFile.toPath()));
++    }
++
++    @Test
++    void readFileAndTestForItems() throws IOException {
++        Collection<List<Item>> CollectionItems = itemSerializer.getCartHash().values();
++        List<Item> listedItem = CollectionItems.iterator().next();
++
++        Collection<List<Item>> SerializedCollection = itemSerializer.getCartHash().values();
++        List<Item> serializedItems = SerializedCollection.iterator().next();
++
++        List<String> nameList = listedItem.stream().map(x -> x.getName()).collect(Collectors.toList());
++        List<String> serializedNames = serializedItems.stream().map(x -> x.getName()).collect(Collectors.toList());
++        assertEquals(nameList,serializedNames);
++
++
++    }
++
++}
++
++
++
++
++
