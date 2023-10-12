@@ -8,3 +8,6 @@ The CSS of **shopping.fxml** and sizing of item images has also been changed. Th
 
 ![](screenshots/Screenshot_2023-10-12_165836.png)
 
+Test classes for Core and FXutil have been made. Test classes in **core** covers **ShoppingCart.java**, **Item.java**, **ItemDeserializeTest.java** and **ItemSerializeTest.java**. The methods in each class have been tested, with the help of sample JSON files in **fxutil**.
+The test class in **fxutil** covers **JsonManager.java**, where the file handling is tested.
+
