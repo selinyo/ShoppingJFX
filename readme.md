@@ -20,6 +20,6 @@ The documentation for each release is in the root directory, as well as user sto
 ./fxui contains fxml files and the controller classes. ./fxutil contains the JSON files, and a single class that collects the serializer and deserializer classes located in ./core. **Item.json** contains information about the images that the ShoppingController reads and displays on **shopping.fxml**, while **Receipts.json** is used to serialize and deserialize receipts. 
 
 ## Link to project info
-- [README](shopping/README.md) - info on the project and screenshots
-
+- [README](shopping/README.md) - info on the project
+- [Eclipse Che](https://che.stud.ntnu.no/#https://gitlab.stud.idi.ntnu.no/it1901/groups-2023/gr2306/gr2306) Link to open the project in Eclipse Che
 
