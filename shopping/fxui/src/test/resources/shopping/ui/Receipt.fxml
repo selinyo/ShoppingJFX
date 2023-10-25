@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane fx:id="background" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="shopping.ui.ReceiptController">
+    <children>
+        <Pane prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: pink;">
+            <children>
+            <Text fx:id="dateField" layoutX="221.0" layoutY="64.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Date" wrappingWidth="368.0" />
+            <Pane layoutX="221.0" layoutY="85.0" prefHeight="302.0" prefWidth="368.0" style="-fx-background-color: ffffff;">
+               <children>
+                  <Text layoutX="8.0" layoutY="292.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Sum:" wrappingWidth="80.3999633789063" />
+                  <Text fx:id="sumField" layoutX="48.0" layoutY="292.0" strokeType="OUTSIDE" strokeWidth="0.0" text="sum receipt" textAlignment="RIGHT" wrappingWidth="306.4000244140625" />
+                  <TableView fx:id="selectedReceiptTable" layoutX="-1.0" layoutY="-2.0" prefHeight="278.0" prefWidth="368.0">
+                    <columns>
+                      <TableColumn fx:id="selectedReceiptName" prefWidth="273.6000213623047" text="Name" />
+                      <TableColumn fx:id="selectedReceiptPrice" minWidth="0.0" prefWidth="92.79998779296875" text="Price" />
+                    </columns>
+                  </TableView>
+               </children>
+            </Pane>
+            <TableView fx:id="receiptTable" layoutX="-3.0" layoutY="37.0" prefHeight="364.0" prefWidth="214.0">
+              <columns>
+                <TableColumn fx:id="receiptTableDate" prefWidth="154.40002751350403" text="Date" />
+                <TableColumn fx:id="receiptTableSum" prefWidth="59.199951171875" text="Sum" />
+              </columns>
+            </TableView>
+            </children></Pane>
+      <Pane layoutX="-4.0" layoutY="-5.0" prefHeight="42.0" prefWidth="606.0" style="-fx-background-color: rosybrown;">
+         <children>
+              <Text layoutX="3.0" layoutY="27.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Shopping history:" textAlignment="CENTER" wrappingWidth="600.0">
+                  <font>
+                      <Font size="16.0" />
+                  </font>
+              </Text>
+         </children>
+      </Pane>
+      <Button fx:id="returnButton" layoutX="6.0" layoutY="5.0" mnemonicParsing="false" onAction="#functionInitialize" prefHeight="26.0" prefWidth="95.0" text="Back to shop" />
+    </children>
+</AnchorPane>

@@ -74,8 +74,15 @@ public class ShoppingController extends AnchorPane {
     @FXML
     private AnchorPane ap;
 
-    private JsonManager manager = new JsonManager();
+    public JsonManager getManager() {
+        return manager;
+    }
 
+    public void setManager(JsonManager manager) {
+        this.manager = manager;
+    }
+
+    private JsonManager manager = new JsonManager();
 
     private String currentDirectory = new File(System.getProperty("user.dir")).getParent();
     final private static String itemPath = "/fxutil/src/main/resources/shopping/util/Item.json";
@@ -95,7 +102,10 @@ public class ShoppingController extends AnchorPane {
         for(Item x : itemList){
             System.out.println(x.getUrl());
             Pane itemPane = new Pane();
+            itemPane.setId(x.getName().replaceAll("\\s", ""));
                 Button addButton = new Button("Legg til i Kurv");
+                addButton.setId(String.valueOf(x.getId()));
+
                 addButton.setOnAction(e -> addButtonHandler(x));
                 Label imageLabel = new Label(x.getName());
                     imageLabel.setText(x.getName());
@@ -109,6 +119,7 @@ public class ShoppingController extends AnchorPane {
 
 
             ImageView itemImage = new ImageView(mainPath);
+            itemImage.setId(x.getUrl().replace(".",""));
                 itemImage.setFitWidth(175);
                 itemImage.setFitHeight(175);
             y++;
@@ -201,7 +212,5 @@ public class ShoppingController extends AnchorPane {
         Alert a = new Alert(Alert.AlertType.NONE);
         a.setTitle("Payment finished");
         a.setContentText("Thank you for the purchase! Click Shopping History to see previous receipt");
-
-
     }
 }
