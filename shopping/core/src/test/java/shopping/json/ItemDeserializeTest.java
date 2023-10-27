@@ -33,12 +33,12 @@ public class ItemDeserializeTest {
     public void setUp() throws IOException {
 
         firstTime = LocalTime.parse("19:55:04.666512900");
-        item1 = new Item(1,"White Test",10.00, "@" );
-        item2 = new Item(2,"Black Test",91.00, "@" );
+        item1 = new Item(1,"White Test",10.00, "@" ,"moren din");
+        item2 = new Item(2,"Black Test",91.00, "@" ,"hei");
 
         secondTime = LocalTime.parse("22:55:04.666512900");
-        item3 = new Item(3, "Orange Test",100.00, "@");
-        item4 = new Item(4, "Pink Test", 991.00,"@");
+        item3 = new Item(3, "Orange Test",100.00, "@", "hallo");
+        item4 = new Item(4, "Pink Test", 991.00,"@", "meow");
         firstCart = new ShoppingCart();
         firstCart.addItems(item1);
         firstCart.addItems(item2);
@@ -77,9 +77,9 @@ public class ItemDeserializeTest {
     void readItemsFilesForDisplay() throws IOException {
         List<Item> itemList = List.of(itemDeserializer.getItems(new File(currentDirectory +   "/fxutil/src/main/resources/shopping/util/Item.json")));
         List<Item> sampleList = new ArrayList<>();
-        sampleList.add(new Item(1,"Black Boots", 50.00, "Item1.jpeg"));
-    sampleList.add(new Item(2,"White Shirt", 200.00, "Item2.jpeg"));
-    sampleList.add(new Item(3,"Yui'ki", 100.00, "Item3.jpeg"));
+        sampleList.add(new Item(1,"Black Boots", 50.00, "Item1.jpeg", "grah"));
+    sampleList.add(new Item(2,"White Shirt", 200.00, "Item2.jpeg", "fffj"));
+    sampleList.add(new Item(3,"Yui'ki", 100.00, "Item3.jpeg", "fjf"));
 
 }
 
