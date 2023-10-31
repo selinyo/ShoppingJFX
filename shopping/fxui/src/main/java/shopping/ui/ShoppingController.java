@@ -87,7 +87,6 @@ public class ShoppingController extends AnchorPane {
     }
 
     private JsonManager manager = new JsonManager();
-
     private String currentDirectory = new File(System.getProperty("user.dir")).getParent();
     final private static String itemPath = "/fxutil/src/main/resources/shopping/util/Item.json";
     private String receiptPath = "/fxutil/src/main/resources/shopping/util/Receipt.json";
