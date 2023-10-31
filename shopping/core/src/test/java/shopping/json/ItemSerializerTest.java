@@ -35,8 +35,8 @@ class ItemSerializerTest {
     @BeforeEach
     public void setUp() throws IOException {
         System.out.println(currentDirectory);
-        item1 = new Item(1,"White Test",10.00, "@" );
-        item2 = new Item(2,"Black Test",91.00, "@" );
+        item1 = new Item(1,"White Test",10.00, "@" , "adjnkadj");
+        item2 = new Item(2,"Black Test",91.00, "@", "kjhfkjfh" );
         cart = new ShoppingCart();
         cart.addItems(item1);
         cart.addItems(item2);

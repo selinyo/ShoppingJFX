@@ -15,8 +15,8 @@ class ShoppingCartTest {
     private ShoppingCart cart;
     @BeforeEach
     public void setUp(){
-        item1 = new Item(1,"GooGoo", 180.50, "@");
-        item2 = new Item(1,"GaaGaa", 900.90,"@" );
+        item1 = new Item(1,"GooGoo", 180.50, "@", "gooogo");
+        item2 = new Item(1,"GaaGaa", 900.90,"@" ,"gaagaa");
         cart = new ShoppingCart();
         cart.addItems(item1);
         cart.addItems(item2);
@@ -32,7 +32,7 @@ class ShoppingCartTest {
 
     @Test
     void addItemsTest() {
-        cart.addItems(new Item(1,"Skjørt", 10999.9, "-"));
+        cart.addItems(new Item(1,"Skjørt", 10999.9, "-", "--"));
         assertEquals(cart.getItems().size(), 3);
     }
 
@@ -45,8 +45,8 @@ class ShoppingCartTest {
     @Test
     void getSumPriceTest() {
         ShoppingCart newCart = new ShoppingCart();
-        Item item3 = new Item(1,"Tabi boots", 20.0, "@");
-        Item item4 = new Item(1,"Vivienne necklace", 300.0,"@" );
+        Item item3 = new Item(1,"Tabi boots", 20.0, "@", "--");
+        Item item4 = new Item(1,"Vivienne necklace", 300.0,"@","---" );
         newCart.addItems(item3);
         newCart.addItems(item4);
         assertEquals(320.0, newCart.getSumPrice());

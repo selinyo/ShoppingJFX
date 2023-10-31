@@ -1,5 +1,5 @@
 [
-  {"id":1,"name":"Black Boots","price":50.0,"url":"Item1.jpeg"}
-,{"id":2,"name":"White Shirt","price":200.0,"url":"Item2.jpeg"},
-  {"id":3,"name":"Yui'ki","price":100.0,"url":"Item3.jpeg"}
+  {"id":1,"name":"Black Boots","price":50.0,"url":"Item1.jpeg","description":"bamam"}
+,{"id":2,"name":"White Shirt","price":200.0,"url":"Item2.jpeg","description":"eple"},
+  {"id":3,"name":"Yui'ki","price":100.0,"url":"Item3.jpeg","description":"pære"}
 ]

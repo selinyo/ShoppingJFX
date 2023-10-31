@@ -5,14 +5,18 @@ import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Cursor;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.text.Text;
+import javafx.scene.text.TextFlow;
+import javafx.stage.Popup;
 import javafx.stage.Stage;
 import javafx.scene.control.cell.PropertyValueFactory;
 import shopping.core.Item;
@@ -83,7 +87,6 @@ public class ShoppingController extends AnchorPane {
     }
 
     private JsonManager manager = new JsonManager();
-
     private String currentDirectory = new File(System.getProperty("user.dir")).getParent();
     final private static String itemPath = "/fxutil/src/main/resources/shopping/util/Item.json";
     private String receiptPath = "/fxutil/src/main/resources/shopping/util/Receipt.json";
@@ -102,6 +105,10 @@ public class ShoppingController extends AnchorPane {
         for(Item x : itemList){
             System.out.println(x.getUrl());
             Pane itemPane = new Pane();
+            Popup popup = new Popup();
+            popup.setAutoHide(true);
+
+
             itemPane.setId(x.getName().replaceAll("\\s", ""));
                 Button addButton = new Button("Legg til i Kurv");
                 addButton.setId(String.valueOf(x.getId()));
@@ -122,6 +129,39 @@ public class ShoppingController extends AnchorPane {
             itemImage.setId(x.getUrl().replace(".",""));
                 itemImage.setFitWidth(175);
                 itemImage.setFitHeight(175);
+// egen CSS stylesheet for å legge til alle disse attributtene
+
+             popup.setX(500);
+             popup.setY(300);
+             TextArea desc = new TextArea();
+             ImageView popImg = new ImageView(itemImage.getImage());
+             popImg.setFitHeight(80);
+             popImg.setFitWidth(80);
+            popImg.setX(200);
+            popImg.setY(30);
+
+             desc.setPrefHeight(200);
+             desc.setPrefWidth(300);
+             desc.setText(x.getName() + "\n" + x.getPrice() +"kr" + "\n" + x.getDescription());
+             desc.setEditable(false);
+             //desc.getChildren().addAll(text, itemImage);
+
+             popup.getContent().addAll(desc, popImg);
+                itemImage.setOnMouseEntered(new EventHandler<MouseEvent>() {
+                    @Override
+                    public void handle(MouseEvent mouseEvent) {
+                        itemImage.setCursor(Cursor.HAND);
+                    }
+                });
+                itemImage.setOnMouseClicked(new EventHandler<MouseEvent>() {
+                    @Override
+                    public void handle(MouseEvent mouseEvent) {
+                        if (!popup.isShowing()){
+                            popup.show(itemImage.getScene().getWindow());
+                        }
+                    }
+                });
+
             y++;
 
             addButton.setLayoutX(itemImage.getLayoutX());
