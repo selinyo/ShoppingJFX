@@ -3,17 +3,17 @@ package shopping.core;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
-import java.time.LocalTime;
+import java.time.LocalDateTime;
 
 public class Receipt {
-    private LocalTime time;
+    private LocalDateTime time;
     private double sum;
 
-    public LocalTime getTime() {
+    public LocalDateTime getTime() {
         return time;
     }
 
-    public void setTime(LocalTime time) {
+    public void setTime(LocalDateTime time) {
         this.time = time;
     }
 
@@ -25,7 +25,7 @@ public class Receipt {
         this.sum = sum;
     }
 
-    public Receipt(LocalTime time, double sum){
+    public Receipt(LocalDateTime time, double sum){
         this.time = time;
         this.sum = sum;
     }

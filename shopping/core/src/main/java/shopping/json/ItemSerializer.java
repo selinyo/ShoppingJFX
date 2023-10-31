@@ -8,7 +8,7 @@ import shopping.core.ShoppingCart;
 
 import java.io.File;
 import java.io.IOException;
-import java.time.LocalTime;
+import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -27,16 +27,16 @@ public class ItemSerializer{
     }
 
 
-    public void setCartHash(Map<LocalTime, List<Item>> cartHash) {
+    public void setCartHash(Map<LocalDateTime, List<Item>> cartHash) {
         this.cartHash = cartHash;
     }
 
-    public Map<LocalTime, List<Item>> getCartHash() {
+    public Map<LocalDateTime, List<Item>> getCartHash() {
         return this.cartHash;
     }
 
     @JsonSerialize(keyUsing = MapSerializer.class)
-    public Map<LocalTime, List<Item>> cartHash = new HashMap<>();
+    public Map<LocalDateTime, List<Item>> cartHash = new HashMap<>();
 
 
 
@@ -44,13 +44,14 @@ public class ItemSerializer{
     List<Item> itemList;
 
     @JsonSerialize(keyUsing = MapSerializer.class)
-    LocalTime timeCheckout;
+    LocalDateTime timeCheckout;
 
 
 
 
     public void writeToFile(ShoppingCart shoppingCart, File file) throws IOException {
-            cartHash.put(timeCheckout.now(), shoppingCart.getItems());
+            shoppingCart.setDate();
+            cartHash.put(shoppingCart.getDate(), shoppingCart.getItems());
             ItemMapper.writeValue(file, cartHash);
     }
 

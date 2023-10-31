@@ -8,7 +8,7 @@ import shopping.core.ShoppingCart;
 
 import java.io.File;
 import java.io.IOException;
-import java.time.LocalTime;
+import java.time.LocalDateTime;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -21,9 +21,9 @@ public class ItemDeserializeTest {
     private Item item4;
     private ShoppingCart firstCart;
     private ShoppingCart secondCart;
-    Map<LocalTime, List<Item>> sampleMap;
-    LocalTime firstTime;
-    LocalTime secondTime;
+    private Map<LocalDateTime, List<Item>> sampleMap;
+    private LocalDateTime firstTime;
+    private LocalDateTime secondTime;
     private ItemDeserializer itemDeserializer;
     private String currentDirectory = new File(System.getProperty("user.dir")).getParent().toString();
     private String deserializePath = "/fxutil/src/main/resources/shopping/util/ItemDeserializeTest.json";
@@ -32,11 +32,11 @@ public class ItemDeserializeTest {
     @BeforeEach
     public void setUp() throws IOException {
 
-        firstTime = LocalTime.parse("19:55:04.666512900");
-        item1 = new Item(1,"White Test",10.00, "@" ,"moren din");
+        firstTime = LocalDateTime.parse("2023-10-31T10:47:27.790694600");
+        item1 = new Item(1,"White Test",10.00, "@" ,"mooo");
         item2 = new Item(2,"Black Test",91.00, "@" ,"hei");
 
-        secondTime = LocalTime.parse("22:55:04.666512900");
+        secondTime = LocalDateTime.parse("2023-10-31T10:47:27.790694604");
         item3 = new Item(3, "Orange Test",100.00, "@", "hallo");
         item4 = new Item(4, "Pink Test", 991.00,"@", "meow");
         firstCart = new ShoppingCart();
@@ -55,16 +55,16 @@ public class ItemDeserializeTest {
     }
     @Test
     void checkIfReadFileIsMap() throws IOException {
-        Map<LocalTime, List<Item>> readMap = itemDeserializer.getItemList(deserializedFile);
+        Map<LocalDateTime, List<Item>> readMap = itemDeserializer.getItemList(deserializedFile);
 
         assertEquals(sampleMap.getClass(), readMap.getClass());
 
     }
 @Test
     void readFileAndTestForItems() throws IOException {
-    Map<LocalTime, List<Item>> readMap = itemDeserializer.getItemList(deserializedFile);
-    TreeMap<LocalTime, List<Item>> sortedMap =
-            new TreeMap<LocalTime, List<Item>>(readMap);
+    Map<LocalDateTime, List<Item>> readMap = itemDeserializer.getItemList(deserializedFile);
+    TreeMap<LocalDateTime, List<Item>> sortedMap =
+            new TreeMap<LocalDateTime, List<Item>>(readMap);
 
             System.out.println(sortedMap.descendingMap());
             System.out.println(sampleMap);
@@ -75,7 +75,7 @@ public class ItemDeserializeTest {
 
 @Test
     void readItemsFilesForDisplay() throws IOException {
-        List<Item> itemList = List.of(itemDeserializer.getItems(new File(currentDirectory +   "/fxutil/src/main/resources/shopping/util/Item.json")));
+        List<Item> itemList = List.of(itemDeserializer.getItems(new File(currentDirectory + "/fxutil/src/main/resources/shopping/util/Item.json")));
         List<Item> sampleList = new ArrayList<>();
         sampleList.add(new Item(1,"Black Boots", 50.00, "Item1.jpeg", "grah"));
     sampleList.add(new Item(2,"White Shirt", 200.00, "Item2.jpeg", "fffj"));

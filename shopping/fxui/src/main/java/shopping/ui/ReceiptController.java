@@ -28,7 +28,7 @@ import shopping.util.JsonManager;
 import java.io.File;
 import java.io.IOException;
 import java.net.URISyntaxException;
-import java.time.LocalTime;
+import java.time.LocalDateTime;
 import java.util.*;
 
 public class ReceiptController extends AnchorPane{
@@ -59,7 +59,7 @@ public class ReceiptController extends AnchorPane{
         return newCart = cart;
     }
 
-    ShoppingCart newCart;
+    private ShoppingCart newCart;
 
 
     @FXML
@@ -76,11 +76,11 @@ public class ReceiptController extends AnchorPane{
 
     private String receiptPath = "/fxutil/src/main/resources/shopping/util/Receipt.json";
 
-    private ObservableList<LocalTime> timeList = FXCollections.observableArrayList();
+    private ObservableList<LocalDateTime> timeList = FXCollections.observableArrayList();
 
 
     final private File reciptFile = new File(currentDirectory+receiptPath);
-    public Map<LocalTime, List<Item>> getMap() throws IOException {
+    public Map<LocalDateTime, List<Item>> getMap() throws IOException {
         return itemdes.getItemList(reciptFile);
     };
 
@@ -90,12 +90,12 @@ public class ReceiptController extends AnchorPane{
         timeList.addAll(getMap().keySet());
 
         ObservableList<Receipt> receipts = FXCollections.observableArrayList();
-        for(LocalTime x: timeList){
+        for(LocalDateTime x: timeList){
             receipts.add(new Receipt(x,getMap().get(x).stream().mapToDouble(Item::getPrice).sum()));
 
         }
-        receiptTableDate.setCellValueFactory(new PropertyValueFactory<LocalTime, Double>("time"));
-        receiptTableSum.setCellValueFactory(new PropertyValueFactory<LocalTime,Double>("sum"));
+        receiptTableDate.setCellValueFactory(new PropertyValueFactory<LocalDateTime, Double>("time"));
+        receiptTableSum.setCellValueFactory(new PropertyValueFactory<LocalDateTime,Double>("sum"));
         receiptTable.setItems(receipts);
 
         receiptTable.refresh();

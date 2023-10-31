@@ -21,7 +21,7 @@ public class Item {
         super();
     }
     public String priceToString(){
-        return   getPrice().toString();
+        return getPrice().toString();
     }
 
     public Double getPrice() {
