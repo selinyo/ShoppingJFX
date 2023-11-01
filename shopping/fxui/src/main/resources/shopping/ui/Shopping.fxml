@@ -38,7 +38,7 @@
                       <TableColumn fx:id="priceCartColumn" prefWidth="64.800048828125" text="Price" />
                     </columns>
                   </TableView>
-                  <Button fx:id="deleteButton" layoutX="93.0" layoutY="10.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="102.0" text="Delete Selected" />
+                  <Button fx:id="deleteButton" onAction="#delete" layoutX="93.0" layoutY="10.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="102.0" text="Delete Selected" />
                   <Button fx:id="cartButton"  onAction="#checkout" layoutX="3.0" layoutY="453.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="194.0" text="Checkout" />
                </children>
             </Pane>
