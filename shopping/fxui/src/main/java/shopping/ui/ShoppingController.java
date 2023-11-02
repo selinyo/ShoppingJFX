@@ -305,3 +305,4 @@ public class ShoppingController {
         sumLabel.setText("0.00");
     }
 }
+

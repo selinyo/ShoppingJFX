@@ -33,10 +33,10 @@
                   <Text layoutX="13.0" layoutY="442.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Sum:" wrappingWidth="29.55859375" />
                   <Text layoutX="43.0" layoutY="442.0" strokeType="OUTSIDE" strokeWidth="0.0" text="0.00" fx:id="sumLabel" textAlignment="RIGHT" wrappingWidth="149.55859375" />
                   <TableView fx:id ="cartTable" layoutY="43.0" prefHeight="381.0" prefWidth="200.0">
-                     <columns>
-                        <TableColumn fx:id="itemCartColumn" prefWidth="135.199951171875" text="Item" />
-                        <TableColumn fx:id="priceCartColumn" prefWidth="64.800048828125" text="Price" />
-                     </columns>
+                    <columns>
+                      <TableColumn fx:id="itemCartColumn" prefWidth="135.199951171875" text="Item" />
+                      <TableColumn fx:id="priceCartColumn" prefWidth="64.800048828125" text="Price" />
+                    </columns>
                   </TableView>
                   <Button fx:id="deleteButton" onAction="#delete" layoutX="93.0" layoutY="10.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="102.0" text="Delete Selected" />
                   <Button fx:id="cartButton"  onAction="#checkout" layoutX="3.0" layoutY="453.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="194.0" text="Checkout" />
@@ -46,5 +46,3 @@
       </Pane>
    </children>
 </AnchorPane>
-
-
