@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import java.lang.*?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
@@ -10,6 +12,7 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Text?>
 
+<?import javafx.collections.FXCollections?>
 <AnchorPane fx:id="ap" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="531.0" prefWidth="795.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="shopping.ui.ShoppingController">
    <children>
       <Pane id="whole" fx:id="allPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="531.0" prefWidth="795.0" style="-fx-background-color: pink;">
@@ -33,10 +36,10 @@
                   <Text layoutX="13.0" layoutY="442.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Sum:" wrappingWidth="29.55859375" />
                   <Text layoutX="43.0" layoutY="442.0" strokeType="OUTSIDE" strokeWidth="0.0" text="0.00" fx:id="sumLabel" textAlignment="RIGHT" wrappingWidth="149.55859375" />
                   <TableView fx:id ="cartTable" layoutY="43.0" prefHeight="381.0" prefWidth="200.0">
-                    <columns>
-                      <TableColumn fx:id="itemCartColumn" prefWidth="135.199951171875" text="Item" />
-                      <TableColumn fx:id="priceCartColumn" prefWidth="64.800048828125" text="Price" />
-                    </columns>
+                     <columns>
+                        <TableColumn fx:id="itemCartColumn" prefWidth="135.199951171875" text="Item" />
+                        <TableColumn fx:id="priceCartColumn" prefWidth="64.800048828125" text="Price" />
+                     </columns>
                   </TableView>
                   <Button fx:id="deleteButton" onAction="#delete" layoutX="93.0" layoutY="10.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="102.0" text="Delete Selected" />
                   <Button fx:id="cartButton"  onAction="#checkout" layoutX="3.0" layoutY="453.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="194.0" text="Checkout" />
@@ -46,3 +49,5 @@
       </Pane>
    </children>
 </AnchorPane>
+
+

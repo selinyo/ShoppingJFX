@@ -22,6 +22,7 @@ import shopping.util.JsonManager;
 
 import java.io.File;
 import java.io.IOException;
+import java.net.MalformedURLException;
 import java.net.URISyntaxException;
 import java.net.URL;
 import java.util.List;
@@ -84,10 +85,6 @@ public class ShoppingController {
     /**
      * Reads items from Item.JSON
      * and displays them.
-     * Generates add to cart
-     * button for each item.
-     * Generates and displays
-     * item image and price.
      */
     @FXML
     public void displayItems() throws IOException, URISyntaxException {
@@ -105,7 +102,13 @@ public class ShoppingController {
         }
     }
 
-    public Pane createItemPane(Item x) throws URISyntaxException, IOException {
+    /**
+     * Generates new Pane with
+     * add button, price label, item image and
+     * image label. Displays pop up
+     * description of item after clicked.
+     */
+    private Pane createItemPane(Item x) throws URISyntaxException, IOException {
         Pane itemPane = new Pane();
         Popup popup = createPopup(x);
 
@@ -130,7 +133,12 @@ public class ShoppingController {
         return itemPane;
     }
 
-    public Button addToCartButton(Item x) {
+    /**
+     * Generates add button to items.
+     * Redirects to addButtonHandler(x)
+     * when add button is clicked.
+     */
+    private Button addToCartButton(Item x) {
         Button addButton = new Button("Legg til i handlekurv");
         addButton.setId(String.valueOf(x.getId()));
         addButton.setOnAction(e -> addButtonHandler(x));
@@ -138,21 +146,33 @@ public class ShoppingController {
         return addButton;
     }
 
-    public Label createImageLabel(Item x) {
+    /**
+     * Generates label
+     * to item and sets
+     * item name to it.
+     */
+    private Label createImageLabel(Item x) {
         Label imageLabel = new Label(x.getName());
         imageLabel.setText(x.getName());
 
         return imageLabel;
     }
 
-    public Label createPriceLabel(Item x) {
+    /**
+     * Generates label
+     * with item price.
+     */
+    private Label createPriceLabel(Item x) {
         return new Label(x.priceToString());
     }
 
-    public ImageView createItemImageView(Item x) throws URISyntaxException, IOException {
+    /**
+     * Generates ImageView
+     * with item image.
+     */
+    private ImageView createItemImageView(Item x) throws URISyntaxException, IOException {
         String urlString = x.getUrl();
         URL resourceUrl = new URL(getClass().getResource("/shopping/images/") + urlString);
-        System.out.println(resourceUrl);
         String mainPath = resourceUrl.toURI().toString();
 
         ImageView itemImage = new ImageView(mainPath);
@@ -163,15 +183,24 @@ public class ShoppingController {
         return itemImage;
     }
 
-    public Popup createPopup(Item x) {
+    /**
+     * Creates and displays
+     * new pop up window with
+     * item name, price, description
+     * and image.
+     */
+    private Popup createPopup(Item x) throws MalformedURLException, URISyntaxException {
         Popup popup = new Popup();
         popup.setAutoHide(true);
-
         popup.setX(500);
         popup.setY(300);
 
+        String urlString = x.getUrl();
+        URL resourceUrl = new URL(getClass().getResource("/shopping/images/") + urlString);
+        String mainPath = resourceUrl.toURI().toString();
+
         TextArea desc = new TextArea();
-        ImageView popImg = new ImageView(x.getUrl());
+        ImageView popImg = new ImageView(mainPath);
         popImg.setFitHeight(80);
         popImg.setFitWidth(80);
         popImg.setX(200);
@@ -187,7 +216,11 @@ public class ShoppingController {
         return popup;
     }
 
-    public void showPopup(Popup popup, ImageView itemImage) {
+    /**
+     * Checks if pop up is not showing,
+     * and displays if not.
+     */
+    private void showPopup(Popup popup, ImageView itemImage) {
         if (!popup.isShowing()) {
             popup.show(itemImage.getScene().getWindow());
         }
@@ -203,7 +236,7 @@ public class ShoppingController {
      */
     public void delete() {
         Item selected = cartTable.getSelectionModel().getSelectedItem();
-        if (selected != null) {
+        if (selected!=null) {
             getCart().removeItems(selected);
             cartTable.refresh();
             sumLabel.setText(String.valueOf(getCart().getSumPrice()));
@@ -249,13 +282,16 @@ public class ShoppingController {
      * Throws warning alert if trying to purchase an empty cart.
      * Refreshes tableview after purchase.
      */
-    public void checkout() {
+    public void checkout() throws IOException {
         if (!getCart().getItems().isEmpty()) {
             Alert a = new Alert(Alert.AlertType.INFORMATION);
             a.setTitle("Payment complete");
             a.setHeaderText("Thank you for the purchase!");
             a.setContentText("Click " + "\"Shopping history\"" + " to see previous receipt");
             a.show();
+            ShoppingCart payCart = new ShoppingCart();
+            manager.getSerializer().writeToFile(cart, new File(currentDirectory + receiptPath));
+            cart = payCart;
         } else {
             Alert a2 = new Alert(Alert.AlertType.WARNING);
             a2.setTitle("Cart is empty");
@@ -264,15 +300,8 @@ public class ShoppingController {
             a2.show();
         }
 
-        try {
-            ShoppingCart payCart = new ShoppingCart();
-            manager.getSerializer().writeToFile(cart, new File(currentDirectory + receiptPath));
-            cart = payCart;
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-
         cartTable.setItems(cart.getItems());
         cartTable.refresh();
+        sumLabel.setText("0.00");
     }
 }
