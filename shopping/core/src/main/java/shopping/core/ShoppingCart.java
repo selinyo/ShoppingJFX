@@ -5,7 +5,10 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
 import java.util.*;
+import java.time.LocalDateTime;
 public class ShoppingCart{
+
+    private LocalDateTime timeNow;
 
     private ObservableList<Item> items = FXCollections.observableArrayList();
 
@@ -40,6 +43,14 @@ public class ShoppingCart{
             allItems.append(x.getName()).append(" ").append(x.getPrice()).append(" ");
         }
         return allItems.toString();
+    }
+
+    public void setDate(){
+        this.timeNow = LocalDateTime.now();
+    }
+
+    public LocalDateTime getDate(){
+        return this.timeNow;
     }
 
 

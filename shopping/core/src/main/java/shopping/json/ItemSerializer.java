@@ -26,6 +26,8 @@ public class ItemSerializer{
         return receiptPath;
     }
 
+    @JsonSerialize(keyUsing = MapSerializer.class)
+    public Map<LocalDateTime, List<Item>> cartHash = new HashMap<>();
 
     public void setCartHash(Map<LocalDateTime, List<Item>> cartHash) {
         this.cartHash = cartHash;
@@ -34,11 +36,6 @@ public class ItemSerializer{
     public Map<LocalDateTime, List<Item>> getCartHash() {
         return this.cartHash;
     }
-
-    @JsonSerialize(keyUsing = MapSerializer.class)
-    public Map<LocalDateTime, List<Item>> cartHash = new HashMap<>();
-
-
 
     @JsonSerialize(keyUsing = MapSerializer.class)
     List<Item> itemList;

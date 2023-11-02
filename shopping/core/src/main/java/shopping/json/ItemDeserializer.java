@@ -11,7 +11,7 @@ import shopping.core.Item;
 
 import java.io.File;
 import java.io.IOException;
-import java.time.LocalTime;
+import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -33,31 +33,31 @@ public class ItemDeserializer extends KeyDeserializer {
 
 
     @JsonDeserialize(keyUsing = ItemDeserializer.class)
-    public Map<LocalTime, List<Item>> cartMap = new HashMap<>();
+    public Map<LocalDateTime, List<Item>> cartMap = new HashMap<>();
 
     @JsonDeserialize(keyUsing = ItemDeserializer.class)
     List<Item> itemList;
 
     @JsonDeserialize(keyUsing = ItemDeserializer.class)
-    LocalTime timeCheckout;
+    LocalDateTime timeCheckout;
     public String writeMapToString() throws JsonProcessingException {
         return   ItemMapper.writerWithDefaultPrettyPrinter()
                 .writeValueAsString(cartMap);
     }
-    public Map<LocalTime, List<Item>> getItemList(File file) throws IOException {
-       TypeReference<Map<LocalTime, List<Item>>> typeRef = new TypeReference<Map<LocalTime, List<Item>>>() {};
+    public Map<LocalDateTime, List<Item>> getItemList(File file) throws IOException {
+       TypeReference<Map<LocalDateTime, List<Item>>> typeRef = new TypeReference<Map<LocalDateTime, List<Item>>>() {};
         SimpleModule simpleModule = new SimpleModule();
-        simpleModule.addKeyDeserializer(LocalTime.class, new ItemDeserializer());
+        simpleModule.addKeyDeserializer(LocalDateTime.class, new ItemDeserializer());
         ItemMapper.registerModule(simpleModule);
-       Map<LocalTime, List<Item>> map = ItemMapper.readValue(file, typeRef);
+       Map<LocalDateTime, List<Item>> map = ItemMapper.readValue(file, typeRef);
 
        return map;
     }
 
     @Override
-    public LocalTime deserializeKey(String s,
+    public LocalDateTime deserializeKey(String s,
         DeserializationContext deserializationContext) throws IOException{
-        return LocalTime.parse(s);
+        return LocalDateTime.parse(s);
     }
 
     public Item[] getItems(File file) throws IOException {
