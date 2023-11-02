@@ -19,8 +19,6 @@ public class ShoppingApplication extends Application {
         stage.show();
         ShoppingController controller = (ShoppingController) fxmlLoader.getController();
         controller.displayItems();
-
-
     }
 
     public static void main(String[] args) {
