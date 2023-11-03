@@ -67,6 +67,7 @@
           <configuration>
             <source>17</source>
             <target>17</target>
+
           </configuration>
         </plugin>
 
@@ -116,7 +117,8 @@
           </dependencies>
           <configuration>
             <configLocation>google_checks.xml</configLocation>
-            <encoding>UTF-8</encoding>
+              <includeTestSourceDirectory>true</includeTestSourceDirectory>
+              <encoding>UTF-8</encoding>
             <consoleOutput>true</consoleOutput>
             <failsOnError>true</failsOnError>
             <linkXRef>false</linkXRef>
