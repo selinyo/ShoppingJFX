@@ -16,7 +16,7 @@ public class ShoppingCart {
   private ObservableList<Item> items = FXCollections.observableArrayList();
 
   //Setters and getters\\
-  public void setItemList(ObservableList<Item> list){
+  public void setItemList(ObservableList<Item> list) {
     this.items = list;
   }
 
@@ -27,6 +27,7 @@ public class ShoppingCart {
   /**
      * Saves the date of when contents of ObservableList
      * has been purchased.
+     *
      * @param time date of purchase
      */
   public void setDate(LocalDateTime time) {
@@ -36,6 +37,7 @@ public class ShoppingCart {
   /**
      * Returns the date of when contents of ObservableList
      * has been purchased.
+     *
      * @return LocalDateTime date of purchase
      */
   public LocalDateTime getDate() {
@@ -45,6 +47,7 @@ public class ShoppingCart {
   /**
      * Returns sum of prices of all Items
      * in the ObservableList.
+     *
      * @return double total price of all Item objects
      */
   public double getSumPrice() {
@@ -52,10 +55,11 @@ public class ShoppingCart {
     return this.sumPrice;
   }
 
-
   //--------Methods--------\\
+
   /**
      * Adds Item objects to ObservableList.
+     *
      * @param item to be added to attribute items
      */
   public void addItems(Item item) {
@@ -65,6 +69,7 @@ public class ShoppingCart {
   /**
      * Removes provided Item object from the
      * ObservableList, if it exists.
+     *
      * @param item to be removed from attribute items
      */
   public void removeItems(Item item) {
@@ -77,6 +82,7 @@ public class ShoppingCart {
   /**
      * Returns all items in ObservableList
      * as a String.
+     *
      * @return String all Item objects in attribute items
      */
   @JsonValue

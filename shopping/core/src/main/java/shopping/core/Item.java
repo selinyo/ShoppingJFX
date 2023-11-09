@@ -31,12 +31,9 @@ public class Item {
     this.description = description;
   }
 
-    public Item(){
-        super();
-    }
-    public String priceToString(){
-        return getPrice().toString();
-    }
+  public Item() {
+    super();
+  }
 
   //Getters and setters\\
   /**

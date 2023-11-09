@@ -53,6 +53,7 @@ public class ItemDeserializer extends KeyDeserializer {
   /**
      * Returns the contents of input JSON file as a Map,
      * with LocalDateTime as key and list of Item objects as values.
+     *
      * @param file file to be deserialized
      * @return map file contents represented as a Map
      */
@@ -80,6 +81,7 @@ public class ItemDeserializer extends KeyDeserializer {
   /**
      * Method meant for returning contents of
      * Item.json as an array of Item objects.
+     *
      * @param file file to be deserialized
      * @return itemList contents of file represented as an Item[] array
      */

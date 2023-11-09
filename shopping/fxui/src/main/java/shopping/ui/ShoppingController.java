@@ -48,9 +48,9 @@ public class ShoppingController {
     private ComboBox<String> sortComboBox;
 
     //Path to current directory, Item.json and Receipt.json \\
-    private final String currentDirectory = new File(System.getProperty("user.dir")).getParent();
-    final private static String itemPath = "/fxutil/src/main/resources/shopping/util/Item.json";
-    private final String receiptPath = "/fxutil/src/main/resources/shopping/util/Receipt.json";
+    private static final String currentDirectory = new File(System.getProperty("user.dir")).getParent();
+    private static final String itemPath = "/fxutil/src/main/resources/shopping/util/Item.json";
+    private static final String receiptPath = "/fxutil/src/main/resources/shopping/util/Receipt.json";
 
     //Instance of ShoppingCart.java and JsonManager.java\\
     private ShoppingCart cart = new ShoppingCart();
@@ -99,74 +99,8 @@ public class ShoppingController {
 
         int y = 1;
 
-        for(Item x : itemList) {
-            System.out.println(x.getUrl());
-            Pane itemPane = new Pane();
-            Popup popup = new Popup();
-            popup.setAutoHide(true);
-
-            itemPane.setId(x.getName().replaceAll("\\s", ""));
-            Button addButton = new Button("Legg til i Kurv");
-            addButton.setId(String.valueOf(x.getId()));
-
-            addButton.setOnAction(e -> addButtonHandler(x));
-            Label imageLabel = new Label(x.getName());
-            imageLabel.setText(x.getName());
-
-            Label priceLabel = new Label(x.priceToString());
-
-            String urlString = x.getUrl();
-            System.out.println(getClass().getResource("/shopping/images/" + urlString));
-            URL resourceUrl = new URL(getClass().getResource("/shopping/images/") + urlString);
-            String mainPath = resourceUrl.toURI().toString();
-
-            ImageView itemImage = new ImageView(mainPath);
-            itemImage.setId(x.getUrl().replace(".", ""));
-            itemImage.setFitWidth(175);
-            itemImage.setFitHeight(175);
-// egen CSS stylesheet for å legge til alle disse attributtene
-            popup.setX(500);
-            popup.setY(300);
-            TextArea desc = new TextArea();
-            ImageView popImg = new ImageView(itemImage.getImage());
-            popImg.setFitHeight(80);
-            popImg.setFitWidth(80);
-            popImg.setX(200);
-            popImg.setY(30);
-
-            desc.setPrefHeight(200);
-            desc.setPrefWidth(300);
-            desc.setText(x.getName() + "\n" + x.getPrice() + "kr" + "\n" + x.getDescription());
-            desc.setEditable(false);
-
-            popup.getContent().addAll(desc, popImg);
-            itemImage.setOnMouseEntered(new EventHandler<MouseEvent>() {
-                @Override
-                public void handle(MouseEvent mouseEvent) {
-                    itemImage.setCursor(Cursor.HAND);
-                }
-            });
-
-            itemImage.setOnMouseClicked(new EventHandler<MouseEvent>() {
-                @Override
-                public void handle(MouseEvent mouseEvent) {
-                    if (!popup.isShowing()) {
-                        popup.show(itemImage.getScene().getWindow());
-                    }
-                }
-            });
-
-            y++;
-
-            addButton.setLayoutX(itemImage.getLayoutX());
-            addButton.setLayoutY(itemImage.getLayoutY());
-            imageLabel.setLayoutX(itemImage.getLayoutX() + itemImage.getFitWidth() / 2);
-            imageLabel.setLayoutY(itemImage.getLayoutY() + itemImage.getFitHeight());
-            priceLabel.setLayoutX(itemImage.getLayoutX());
-            priceLabel.setLayoutY(itemImage.getLayoutY() + itemImage.getFitHeight());
-
-            itemPane.getChildren().addAll(itemImage, imageLabel, addButton, priceLabel);
-
+        for (Item x : itemList) {
+            Pane itemPane = createItemPane(x);
             shopContent.getChildren().add(itemPane);
             y++;
         }
