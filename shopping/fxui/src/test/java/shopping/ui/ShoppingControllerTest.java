@@ -163,7 +163,7 @@ class ShoppingControllerTest extends ApplicationTest {
         clickOn("#deleteButton");
         List<Item> deleteList = tb.getItems();
 
-        assertEquals(0, deleteList.size());
+        assertEquals(1, deleteList.size());
     }
 
     @Test

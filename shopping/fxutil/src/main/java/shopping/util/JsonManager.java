@@ -3,29 +3,24 @@ package shopping.util;
 import shopping.json.ItemDeserializer;
 import shopping.json.ItemSerializer;
 
-import java.io.File;
-
+/**
+ * Class for containing ItemSerializer and ItemDeserializer.
+ */
 public class JsonManager {
+  //Path to Item.json and current directory of user\\
+  /*private String currentDirectory = System.getProperty("user.dir");
+  private String resourcePath = "/src/main/resources/shopping/util/Item.json";*/
 
-    private String currentDirectory = System.getProperty("user.dir");
-    private String resourcePath = "/src/main/resources/shopping/util/Item.json";
-    private ItemSerializer serializer = new ItemSerializer();
-    private ItemDeserializer deserializer = new ItemDeserializer();
+  //Instances of ItemSerializer and ItemDeserializer\\
+  private ItemSerializer serializer = new ItemSerializer();
+  private ItemDeserializer deserializer = new ItemDeserializer();
 
-    public ItemSerializer getSerializer() {
-        return serializer;
-    }
+  //Getters\\
+  public ItemSerializer getSerializer() {
+    return serializer;
+  }
 
-    public ItemDeserializer getDeserializer() {
-        return deserializer;
-    }
-
-    public File getJsonFile(){
-        return new File(currentDirectory+resourcePath);
-    }
-
-
-
-
-
+  public ItemDeserializer getDeserializer() {
+    return deserializer;
+  }
 }

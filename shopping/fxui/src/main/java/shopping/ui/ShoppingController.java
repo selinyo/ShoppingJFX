@@ -134,7 +134,6 @@ public class ShoppingController {
             desc.setPrefWidth(300);
             desc.setText(x.getName() + "\n" + x.getPrice() + "kr" + "\n" + x.getDescription());
             desc.setEditable(false);
-            //desc.getChildren().addAll(text, itemImage);
 
             popup.getContent().addAll(desc, popImg);
             itemImage.setOnMouseEntered(new EventHandler<MouseEvent>() {
@@ -220,13 +219,16 @@ public class ShoppingController {
      * Throws warning alert if trying to purchase an empty cart.
      * Refreshes tableview after purchase.
      */
-    public void checkout() {
+    public void checkout() throws IOException {
         if (!getCart().getItems().isEmpty()) {
             Alert a = new Alert(Alert.AlertType.INFORMATION);
             a.setTitle("Payment complete");
             a.setHeaderText("Thank you for the purchase!");
             a.setContentText("Click "+"\"Shopping history\""+" to see previous receipt");
             a.show();
+            ShoppingCart payCart = new ShoppingCart();
+            manager.getSerializer().writeToFile(cart, new File(currentDirectory+receiptPath));
+            cart = payCart;
         } else {
             Alert a2 = new Alert(Alert.AlertType.WARNING);
             a2.setTitle("Cart is empty");
@@ -235,15 +237,8 @@ public class ShoppingController {
             a2.show();
         }
 
-        try {
-            ShoppingCart payCart = new ShoppingCart();
-            manager.getSerializer().writeToFile(cart, new File(currentDirectory+receiptPath));
-            cart = payCart;
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-
         cartTable.setItems(cart.getItems());
         cartTable.refresh();
+        sumLabel.setText("0.00");
     }
 }
