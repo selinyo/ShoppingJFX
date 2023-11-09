@@ -31,13 +31,12 @@ public class Item {
     this.description = description;
   }
 
-  /**
-   * Constructs an empty Item object. This constructor is typically used for
-   * reading items from Item.JSON and displaying them.
-   */
-  public Item() {
-    super();
-  }
+    public Item(){
+        super();
+    }
+    public String priceToString(){
+        return getPrice().toString();
+    }
 
   //Getters and setters\\
   /**

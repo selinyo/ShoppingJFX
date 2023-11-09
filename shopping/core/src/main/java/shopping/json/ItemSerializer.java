@@ -3,59 +3,62 @@ package shopping.json;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.fasterxml.jackson.databind.ser.std.MapSerializer;
-import shopping.core.Item;
-import shopping.core.ShoppingCart;
-
 import java.io.File;
 import java.io.IOException;
-import java.time.LocalTime;
+import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import shopping.core.Item;
+import shopping.core.ShoppingCart;
 
-public class ItemSerializer{
-    final private ObjectMapper ItemMapper = new ObjectMapper();
+/**
+ * Class for serializing JSON files.
+ */
+public class ItemSerializer {
+  //Instance of ObjectMapper, and paths to Receipt.json and Item.json\\
+  private final ObjectMapper itemMapper = new ObjectMapper();
+  private static final String receiptPath = "/fxutil/src/main/resources/shopping/util/Receipt.json";
+  private static final String itemPath = "/fxutil/src/main/resources/shopping/util/Item.json";
 
-    final private static String itemPath = "/fxutil/src/main/resources/shopping/util/Item.json";
-    public String getItemPath() {
-        return itemPath;
-    }
+  //Attributes initialized as Serializable keys for the ObjectMapper\\
+  @JsonSerialize(keyUsing = MapSerializer.class)
+   private List<Item> itemList;
 
-    final private static String receiptPath = "/fxutil/src/main/resources/shopping/util/Receipt.json";
-    public String getReceiptPath() {
-        return receiptPath;
-    }
+  @JsonSerialize(keyUsing = MapSerializer.class)
+   private LocalDateTime timeCheckout;
 
+  @JsonSerialize(keyUsing = MapSerializer.class)
+   private Map<LocalDateTime, List<Item>> cartHash = new HashMap<>();
 
-    public void setCartHash(Map<LocalTime, List<Item>> cartHash) {
-        this.cartHash = cartHash;
-    }
+  //Setter and getters\\
+  public void setCartHash(Map<LocalDateTime, List<Item>> cartHash) {
+    this.cartHash = cartHash;
+  }
 
-    public Map<LocalTime, List<Item>> getCartHash() {
-        return this.cartHash;
-    }
+  public Map<LocalDateTime, List<Item>> getCartHash() {
+    return this.cartHash;
+  }
 
-    @JsonSerialize(keyUsing = MapSerializer.class)
-    public Map<LocalTime, List<Item>> cartHash = new HashMap<>();
+  public String getItemPath() {
+    return itemPath;
+  }
 
+  public String getReceiptPath() {
+    return receiptPath;
+  }
 
-
-    @JsonSerialize(keyUsing = MapSerializer.class)
-    List<Item> itemList;
-
-    @JsonSerialize(keyUsing = MapSerializer.class)
-    LocalTime timeCheckout;
-
-
-
-
-    public void writeToFile(ShoppingCart shoppingCart, File file) throws IOException {
-            cartHash.put(timeCheckout.now(), shoppingCart.getItems());
-            ItemMapper.writeValue(file, cartHash);
-    }
-
-    
-
-
-
+  //--------Methods--------\\
+  /**
+     * Writes contents of @param shoppingcart
+     * as a Map to provided JSON file.
+     * @param shoppingCart ShoppingCart object to be written to JSON file
+     * @param file file to be serialized
+     */
+  public void writeToFile(ShoppingCart shoppingCart, File file) throws IOException {
+    LocalDateTime now = LocalDateTime.now();
+    shoppingCart.setDate(now);
+    cartHash.put(shoppingCart.getDate(), shoppingCart.getItems());
+    itemMapper.writeValue(file, cartHash);
+  }
 }
