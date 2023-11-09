@@ -44,7 +44,7 @@
                   <Button fx:id="deleteButton" layoutX="93.0" layoutY="10.0" mnemonicParsing="false" onAction="#delete" prefHeight="25.0" prefWidth="102.0" text="Delete Selected" />
                   <Button fx:id="cartButton" layoutX="3.0" layoutY="453.0" mnemonicParsing="false" onAction="#checkout" prefHeight="25.0" prefWidth="194.0" text="Checkout" />
                </children>
-            </Pane>m
+            </Pane>
             <ComboBox fx:id="sortComboBox" layoutX="463.0" layoutY="47.0" onAction="#sortChoice" prefHeight="26.0" prefWidth="121.0" promptText="Sort ">
                 <items>
                     <FXCollections fx:factory="observableArrayList">

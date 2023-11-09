@@ -52,6 +52,7 @@ public class ItemSerializer {
   /**
      * Writes contents of @param shoppingcart
      * as a Map to provided JSON file.
+     *
      * @param shoppingCart ShoppingCart object to be written to JSON file
      * @param file file to be serialized
      */
