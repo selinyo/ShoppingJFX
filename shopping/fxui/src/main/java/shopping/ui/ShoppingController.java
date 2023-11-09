@@ -25,6 +25,8 @@ import java.io.IOException;
 import java.net.MalformedURLException;
 import java.net.URISyntaxException;
 import java.net.URL;
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 public class ShoppingController {
@@ -42,6 +44,8 @@ public class ShoppingController {
     private TableColumn<Item, String> itemCartColumn;
     @FXML
     private TableColumn<Item, Double> priceCartColumn;
+    @FXML
+    private ComboBox<String> sortComboBox;
 
     //Path to current directory, Item.json and Receipt.json \\
     private final String currentDirectory = new File(System.getProperty("user.dir")).getParent();
@@ -369,5 +373,33 @@ public class ShoppingController {
         cartTable.setItems(cart.getItems());
         cartTable.refresh();
         sumLabel.setText("0.00");
+    }
+
+    public void sortChoice() throws IOException, URISyntaxException {
+      ItemDeserializer deserializer = manager.getDeserializer();
+      List<Item> unsortedList = new ArrayList<>(List.of(deserializer.getItems(new File(currentDirectory + itemPath))));
+
+      String selectedItem = sortComboBox.getSelectionModel().getSelectedItem();
+
+      if ("Alphabetically".equals(selectedItem)) {
+        unsortedList.sort(Comparator.comparing(Item::getName));
+      } else {
+        unsortedList.sort((a, b) -> {
+          double A = a.getPrice();
+          double B = b.getPrice();
+          return "High to low".equals(selectedItem) ? Double.compare(B, A) : Double.compare(A, B);
+        });
+      }
+      displaySorted(unsortedList);
+    }
+
+    public void displaySorted(List<Item> unsortedList) throws URISyntaxException, IOException {
+      shopContent.getChildren().clear();
+      int z = 1;
+      for (Item i : unsortedList) {
+        Pane sortedPane = createItemPane(i);
+        shopContent.getChildren().add(sortedPane);
+        z++;
+      }
     }
 }
