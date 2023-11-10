@@ -126,7 +126,8 @@ public class ShoppingController {
         itemImage.setOnMouseEntered(event -> itemImage.setCursor(Cursor.HAND));
 
         addButton.setLayoutX(itemImage.getLayoutX());
-        addButton.setLayoutY(itemImage.getLayoutY());
+        addButton.setLayoutY(itemImage.getLayoutY() + itemImage.getFitHeight()+ 35);
+        addButton.setPrefWidth(itemImage.getFitWidth());
         imageLabel.setLayoutX(itemImage.getLayoutX() + itemImage.getFitWidth() / 2);
         imageLabel.setLayoutY(itemImage.getLayoutY() + itemImage.getFitHeight());
         priceLabel.setLayoutX(itemImage.getLayoutX());
@@ -196,22 +197,23 @@ public class ShoppingController {
     private Popup createPopup(Item x) throws MalformedURLException, URISyntaxException {
         Popup popup = new Popup();
         popup.setAutoHide(true);
-        popup.setX(500);
-        popup.setY(300);
+        popup.setX(435);
+        popup.setY(250);
 
         String urlString = x.getUrl();
         URL resourceUrl = new URL(getClass().getResource("/shopping/images/") + urlString);
         String mainPath = resourceUrl.toURI().toString();
 
         TextArea desc = new TextArea();
+        desc.setId("popup");
         ImageView popImg = new ImageView(mainPath);
-        popImg.setFitHeight(80);
-        popImg.setFitWidth(80);
-        popImg.setX(200);
-        popImg.setY(30);
+        popImg.setFitHeight(200);
+        popImg.setFitWidth(200);
+        popImg.setX(225);
+        popImg.setY(50);
 
-        desc.setPrefHeight(200);
-        desc.setPrefWidth(300);
+        desc.setPrefHeight(300);
+        desc.setPrefWidth(450);
         desc.setText(x.getName() + "\n" + x.getPrice() + "kr" + "\n" + x.getDescription());
         desc.setEditable(false);
 

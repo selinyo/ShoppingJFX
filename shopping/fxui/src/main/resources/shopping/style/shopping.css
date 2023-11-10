@@ -1,0 +1,128 @@
+#ap{
+    -fx-font-family: "Georgia", serif;
+}
+
+#header{
+    -fx-background-color: #F875AA;
+}
+
+#shopContent, #background{
+    -fx-background-color: #FFF6F6;
+}
+
+#shopContent>*{
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.2), 5, 0.5, 1, 1);
+    -fx-background-color: aliceblue;
+}
+
+#shopContent .label{
+    -fx-padding: 10;
+}
+
+/*Popup styling*/
+#popup{
+    -fx-font-family: "Arial Narrow";
+}
+
+/*Buttons*/
+
+.button, #sortComboBox{
+    -fx-background-color: pink;
+}
+
+.button:hover,#sortComboBox:hover{
+    -fx-background-color: #FFDFDF;
+}
+
+.button:pressed,#sortComboBox:pressed{
+    -fx-background-color: #DF6999;
+}
+
+#deleteButton, #cartButton{
+    -fx-background-color: #AEDEFC;
+}
+
+#deleteButton:hover, #cartButton:hover{
+    -fx-background-color: #d0e0e3;
+}
+
+#deleteButton:pressed, #cartButton:pressed{
+    -fx-background-color: #7cc0eb;
+}
+
+
+
+/*Tableview styling*/
+
+.column-header{
+    -fx-background-color: #D6EEFD;
+}
+
+.table-row-cell {
+    -fx-table-cell-border-color: transparent;
+}
+
+.table-row-cell:odd{
+    -fx-background-color: white;
+    -fx-background-insets: 0, 0 0 1 0;
+    -fx-padding: 0.0em;
+}
+.table-row-cell:even{
+    -fx-background-color: aliceblue;
+    -fx-background-insets: 0, 0 0 1 0;
+    -fx-padding: 0.0em;
+}
+
+.scroll-bar:vertical .thumb{
+    -fx-background-color:  #F875AA;
+}
+
+.scroll-bar:vertical .track,
+.scroll-bar:vertical .track-background{
+    -fx-background-color: white;
+}
+
+
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button,.scroll-bar:horizontal .track,
+.scroll-bar:horizontal .track-background {
+    -fx-opacity: 0;
+}
+
+
+#selectedReceiptTable .table-row-cell{
+    -fx-background-color: white;
+}
+
+
+#selectedReceiptTable .column-header{
+    -fx-background-color: pink;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #c7e8fd;
+}
+.table-row-cell:selected .text {
+    -fx-fill: black ;
+
+}
+
+
+/*Hide horizontal scrollbar */
+
+.scroll-bar:horizontal *.increment-button,
+.scroll-bar:horizontal *.decrement-button {
+    -fx-background-color: null;
+    -fx-background-radius: 0;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.scroll-bar:horizontal *.increment-arrow,
+.scroll-bar:horizontal *.decrement-arrow {
+    -fx-background-color: null;
+    -fx-background-radius: 0;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+    -fx-shape: null;
+}
