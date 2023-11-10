@@ -54,15 +54,21 @@ public class ReceiptController {
   final ItemDeserializer itemdes = manager.getDeserializer();
 
   //Getters and setters\\
-
+  public TableView getReceiptTable() {
+    return receiptTable;
+  }
+  public TableColumn getReceiptTableDate() {
+    return receiptTableDate;
+  }
+  public TableView getSelectedReceiptTable() {
+    return selectedReceiptTable;
+  }
   public ShoppingCart getNewCart() {
     return newCart;
   }
-
   public ShoppingCart setNewCart(ShoppingCart cart) {
     return newCart = cart;
   }
-
   public Map<LocalDateTime, List<Item>> getMap() throws IOException {
     return itemdes.getItemList(reciptFile);
   }
@@ -75,6 +81,7 @@ public class ReceiptController {
   //Empty list
   private ObservableList<LocalDateTime> timeList = FXCollections.observableArrayList();
 
+
   /**
    * Initializes the receipt management view.
    * Populates the receipt TableView and related UI elements with data.
@@ -82,46 +89,43 @@ public class ReceiptController {
    * @throws IOException If there is an issue with input/output operations.
    */
   public void initialize() throws IOException {
+    timeList.clear();
+    timeList.addAll(getMap().keySet());
 
-      timeList.clear();
-      timeList.addAll(getMap().keySet());
+    ObservableList<ShoppingCart> receipts = FXCollections.observableArrayList();
+    for (LocalDateTime x : getMap().keySet()) {
+      ObservableList<Item> itemz = FXCollections.observableArrayList(getMap().get(x));
+      ShoppingCart purchased = new ShoppingCart();
+      purchased.setDate(x);
+      purchased.setItemList(itemz);
+      receipts.add(purchased);
+    }
+    receiptTableDate.setCellValueFactory(new PropertyValueFactory<LocalDateTime, Double>("date"));
+    receiptTableSum.setCellValueFactory(new PropertyValueFactory<LocalDateTime, Double>("sumPrice"));
+    receiptTable.setItems(receipts);
 
-      ObservableList<ShoppingCart> receipts = FXCollections.observableArrayList();
-      for(LocalDateTime x: getMap().keySet()){
-          ObservableList<Item> itemz = FXCollections.observableArrayList(getMap().get(x));
-          ShoppingCart purchased = new ShoppingCart();
-          purchased.setDate(x);
-          purchased.setItemList(itemz);
-          receipts.add(purchased);
+    receiptTable.refresh();
+
+
+    ShoppingCart selectedReceipt = (ShoppingCart) receiptTable.getItems().get(0);
+    ObservableList<Item> itemList = FXCollections.observableArrayList();
+    itemList.addAll(selectedReceipt.getItems());
+
+    selectedReceiptName.setCellValueFactory(new PropertyValueFactory<>("name"));
+    selectedReceiptPrice.setCellValueFactory(new PropertyValueFactory<>("price"));
+
+    selectedReceiptTable.setItems(itemList);
+
+    receiptTable.setOnMouseClicked(event -> {
+      try {
+        selectedReceiptDisplay((ShoppingCart) receiptTable.getSelectionModel().getSelectedItem());
+      } catch (IOException e) {
+        throw new RuntimeException(e);
       }
-      receiptTableDate.setCellValueFactory(new PropertyValueFactory<LocalDateTime, Double>("date"));
-      receiptTableSum.setCellValueFactory(new PropertyValueFactory<LocalDateTime,Double>("sumPrice"));
-      receiptTable.setItems(receipts);
-
-      receiptTable.refresh();
-
-
-      ShoppingCart selectedReceipt = (ShoppingCart) receiptTable.getItems().get(0);
-      ObservableList<Item> itemList = FXCollections.observableArrayList();
-      itemList.addAll(selectedReceipt.getItems());
-
-      selectedReceiptName.setCellValueFactory(new PropertyValueFactory<>("name"));
-      selectedReceiptPrice.setCellValueFactory(new PropertyValueFactory<>("price"));
-
-      selectedReceiptTable.setItems(itemList);
-
-      receiptTable.setOnMouseClicked(event -> {
-          try {
-              selectedReceiptDisplay((ShoppingCart) receiptTable.getSelectionModel().getSelectedItem());
-          } catch (IOException e) {
-              throw new RuntimeException(e);
-          }
-      });
-      dateField.setText("Date: "+selectedReceipt.getDate());
-      sumField.setText(String.valueOf(selectedReceipt.getSumPrice()));
-      selectedReceiptTable.refresh();
-
-
+    });
+    dateField.setText("Date: " + selectedReceipt.getDate());
+    sumField.setText(String.valueOf(selectedReceipt.getSumPrice()));
+    selectedReceiptTable.refresh();
   }
 
   /**
@@ -139,28 +143,32 @@ public class ReceiptController {
     selectedReceiptTable.refresh();
   }
 
-    public void functionInitialize() throws IOException, URISyntaxException {
+  /**
+   * Initializes the Shopping.fxml view and switches to it.
+   * Sets up the corresponding TableView and its values in the Shopping.fxml view.
+   * Ensures the shopping cart remains consistent when switching views.
+   *
+   * @throws IOException If there is an issue with input/output operations.
+   * @throws URISyntaxException If there is an issue with the URI syntax.
+   */
+  public void functionInitialize() throws IOException, URISyntaxException {
+    FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("Shopping.fxml"));
+    Parent root = fxmlLoader.load();
+    ShoppingController controller = fxmlLoader.getController();
+    Scene scene = new Scene(root);
+    Stage stage = (Stage) returnButton.getScene().getWindow();
+    stage.setScene(scene);
+    stage.show();
+    controller.setCart(this.getNewCart());
+    controller.displayItems();
 
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("Shopping.fxml"));
-        Parent root = fxmlLoader.load();
-        ShoppingController controller = fxmlLoader.getController();
-        Scene scene = new Scene(root);
-        Stage stage = (Stage) returnButton.getScene().getWindow();
-        stage.setScene(scene);
-        stage.show();
-        controller.setCart
-                (this.getNewCart());
-        controller.displayItems();
-
-        TableView tableView = controller.getCartTable();
-        TableColumn itemCartColumn = controller.getItemCartColumn();
-        itemCartColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
-        TableColumn priceCartColumn = controller.getPriceCartColumn();
-        priceCartColumn.setCellValueFactory(new PropertyValueFactory<>("price"));
-        tableView.setItems(controller.getCart().getItems());
-        controller.getSumLabel().setText(String.valueOf(controller.getCart().getSumPrice()));
-        tableView.refresh();
-
-    }
-
+    TableView tableView = controller.getCartTable();
+    TableColumn itemCartColumn = controller.getItemCartColumn();
+    itemCartColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
+    TableColumn priceCartColumn = controller.getPriceCartColumn();
+    priceCartColumn.setCellValueFactory(new PropertyValueFactory<>("price"));
+    tableView.setItems(controller.getCart().getItems());
+    controller.getSumLabel().setText(String.valueOf(controller.getCart().getSumPrice()));
+    tableView.refresh();
   }
+}
