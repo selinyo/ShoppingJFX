@@ -48,9 +48,9 @@ public class ShoppingController {
     private ComboBox<String> sortComboBox;
 
     //Path to current directory, Item.json and Receipt.json \\
-    private static final String currentDirectory = new File(System.getProperty("user.dir")).getParent();
-    private static final String itemPath = "/fxutil/src/main/resources/shopping/util/Item.json";
-    private static final String receiptPath = "/fxutil/src/main/resources/shopping/util/Receipt.json";
+    private static final String currentDirectory = (System.getProperty("user.dir"));
+    private static final String itemPath = "/shopping/fxutil/src/main/resources/shopping/util/Item.json";
+    private static final String receiptPath = "/shopping/fxutil/src/main/resources/shopping/util/Receipt.json";
 
     //Instance of ShoppingCart.java and JsonManager.java\\
     private ShoppingCart cart = new ShoppingCart();
