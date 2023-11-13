@@ -102,13 +102,19 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.1.2</version>
                 <configuration>
+                    <includes>
+                        <include>**/*ShoppingApplicationTest.java</include>
+                        <include>**/*ReceiptControllerTest.java</include>
+                        <include>**/*ShoppingControllerTest.java</include>
+                    </includes>
+
                     <argLine>
-                        @{jaCoCoArgLine} -Dtestfx.robot=awt
-                        --add-opens shopping.fxui/shopping.ui=ALL-UNNAMED --add-exports javafx.graphics/com.sun.javafx.application=ALL-UNNAMED
-                        --add-opens javafx.graphics/com.sun.glass.ui=ALL-UNNAMED --add-exports javafx.graphics/com.sun.glass.ui=ALL-UNNAMED
-                        --add-exports javafx.graphics/com.sun.glass.ui.delegate=ALL-UNNAMED
+                        @{jaCoCoArgLine}
+                        --add-opens shopping.fxui/shopping.ui=ALL-UNNAMED
+                        --add-exports javafx.graphics/com.sun.javafx.application=ALL-UNNAMED
                     </argLine>
                 </configuration>
+
             </plugin>
 
             <plugin>
