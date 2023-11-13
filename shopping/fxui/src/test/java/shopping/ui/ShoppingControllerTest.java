@@ -44,7 +44,6 @@ class ShoppingControllerTest extends ApplicationTest {
    * ShoppingController.java generates all necessary attributes for this test.
    */
 
-
   private ShoppingController controller;
 
   private JsonManager manager;
