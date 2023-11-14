@@ -1,5 +1,6 @@
     package shopping.rest;
 
+    import org.springframework.beans.factory.annotation.Autowired;
     import org.springframework.web.bind.annotation.*;
     import shopping.core.Item;
     import shopping.core.ShoppingCart;
@@ -14,16 +15,14 @@
     public class ShoppingBootController {
 
         RestApiAccess restAccess = new RestApiAccess();
+
+        @Autowired
         ShoppingBootService service = new ShoppingBootService();
 
         public ShoppingBootController() throws IOException {
 
     }
 
-    @GetMapping("/")
-    public String getGreeting(){
-        return "Oh my gawddd!";
-    }
 
    @GetMapping("/receipt")
     public Map<LocalDateTime, List<Item>> getReceipt() throws IOException, InterruptedException {
@@ -46,7 +45,10 @@
         public void postReceiptList(@RequestBody Map<LocalDateTime, List<Item>> map) throws IOException {
         service.writeMapToReceipt(map);
     }
-
+      @PostMapping("/items")
+      public void postItemList(@RequestBody Item[] items) throws IOException {
+        service.writeItemList(items);
+      }
 
  }
 

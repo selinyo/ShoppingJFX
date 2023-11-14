@@ -66,9 +66,9 @@ public class ShoppingController {
   private static final String currentDirectory = (
           System.getProperty("user.dir"));
   private static final String itemPath =
-          "/shopping/fxutil/src/main/resources/shopping/util/Item.json";
+          "/fxutil/src/main/resources/shopping/util/Item.json";
   private static final String receiptPath =
-          "/shopping/fxutil/src/main/resources/shopping/util/Receipt.json";
+          "/fxutil/src/main/resources/shopping/util/Receipt.json";
 
   //Instance of ShoppingCart.java and JsonManager.java\\
   private ShoppingCart cart = new ShoppingCart();
@@ -124,18 +124,17 @@ public class ShoppingController {
     List<Item> itemList;
     if (!getBoolean()) {
       try {
-          manager.getSerializer().setCartHash(manager.getDeserializer()
-                  .getItemList(new File(new File(currentDirectory).getParent()
-                          + "/fxutil/src/main/resources/shopping/util/Item.json")));
           itemList = List.of(manager.getDeserializer().getItems(
-                new File(currentDirectory + itemPath)));
+                  (new File(new File(currentDirectory).getParent() + itemPath))));
         } catch (IOException e) {
           throw new RuntimeException(e);
         }
       } else {
         try {
           RestApiAccess access = new RestApiAccess();
+          System.out.println(access);
           itemList = List.of(access.getDisplayItems("/items"));
+          System.out.println(itemList);
         } catch (IOException | URISyntaxException | InterruptedException e) {
           throw new RuntimeException(e);
         }
@@ -273,7 +272,7 @@ public class ShoppingController {
     popup.setY(250);
     String urlString = x.getUrl();
     URL resourceUrl = new URL(getClass()
-            .getResource("/shopping/images/") + urlString);
+            .getResource("/shopping/images/")+urlString);
     String mainPath = resourceUrl.toURI().toString();
 
     TextArea desc = new TextArea();
@@ -366,8 +365,8 @@ public class ShoppingController {
         RestApiAccess access = new RestApiAccess();
       if (!getCart().getItems().isEmpty()) {
           if(!getBoolean()){
-            manager.getSerializer().writeToFile(cart,
-                    new File(currentDirectory + receiptPath));
+            manager.getSerializer().writeToFile(cart, new File(
+                    new File(currentDirectory).getParent() + receiptPath));
           }else{
             access.putReceipts("/receipt", cart);
           }

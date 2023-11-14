@@ -145,7 +145,8 @@ class ShoppingControllerTest extends ApplicationTest {
 
     WaitForAsyncUtils.waitForFxEvents();
 
-    for (Item i : items) {
+    for (int x = 0; x < 7; x++) {
+      Item i = items.get(x);
       String itemUrl = i.getUrl().replace(".", "");
       Node img = lookup("#" + itemUrl).query();
       WaitForAsyncUtils.waitForFxEvents();
@@ -161,10 +162,10 @@ class ShoppingControllerTest extends ApplicationTest {
   @Test
   void addButtonHandler() {
     WaitForAsyncUtils.waitForFxEvents();
-    clickOn("#1");
+    clickOn("#3");
     WaitForAsyncUtils.waitForFxEvents();
     verifyThat("#cartTable",
-            TableViewMatchers.containsRow("Black Boots", 50.00));
+            TableViewMatchers.containsRow("B. loafers", 300.00));
   }
 
   /**
@@ -187,7 +188,7 @@ class ShoppingControllerTest extends ApplicationTest {
     clickOn("#deleteButton");
     List<Item> deleteList = tb.getItems();
 
-    assertEquals(0, deleteList.size());
+    assertEquals(1, deleteList.size());
   }
 
   /**

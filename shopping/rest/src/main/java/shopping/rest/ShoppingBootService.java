@@ -15,7 +15,7 @@ import java.util.Map;
 @Service
 public class ShoppingBootService{
   private static final String currentDirectory = (System.getProperty("user.dir"));
-  private static final String itemPath = "/shopping/fxutil/src/main/resources/shopping/util/Item.json";
+  private static final String itemPath = "/fxutil/src/main/resources/shopping/util/Item.json";
   private static final String receiptPath = "/shopping/fxutil/src/main/resources/shopping/util/Receipt.json";
   private RestApiAccess serverConnection;
   private JsonManager manager = new JsonManager();
@@ -33,7 +33,7 @@ public class ShoppingBootService{
   }
 
   public Item[] getDisplayItems() throws IOException {
-    return manager.getDeserializer().getItems(new File(currentDirectory + itemPath));
+    return manager.getDeserializer().getItems(new File(new File(currentDirectory).getParent() + itemPath));
   }
 
   public void writeReceipt(ShoppingCart cart) throws IOException {
@@ -43,4 +43,11 @@ public class ShoppingBootService{
   public void writeMapToReceipt(Map<LocalDateTime, List<Item>> map) throws IOException {
    serializer.writeMapToFile(map, new File(currentDirectory + receiptPath));
   }
+
+  public void writeItemList(Item[] items) throws IOException {
+    serializer.writeItemFile(items,new File(new File(currentDirectory).getParent() + itemPath));
+
+  }
+
+
 }

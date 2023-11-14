@@ -27,7 +27,7 @@ import java.util.Map;
 * content JSON files and make subsequent Objects in different class
 * based on said content of files.
 * */
-@SuppressWarnings("checkstyle:Indentation")
+
 public class RestApiAccess {
   private final JsonManager manager = new JsonManager();
 

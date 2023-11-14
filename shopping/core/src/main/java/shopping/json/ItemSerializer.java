@@ -78,4 +78,8 @@ public class ItemSerializer {
     cartHash.putAll(map);
     itemMapper.writeValue(file, cartHash);
   }
+
+  public void writeItemFile(Item[] items, File file) throws IOException {
+    itemMapper.writeValue(file, items);
+  }
 }
