@@ -20,12 +20,9 @@ public class ShoppingApplication extends Application {
         ShoppingController controller = (ShoppingController) fxmlLoader.getController();
         controller.setBoolean(true);
         controller.displayItems();
-
-
     }
 
     public static void main(String[] args) {
         launch();
     }
-
 }

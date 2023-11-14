@@ -154,6 +154,7 @@ public class RestApiAccess {
     return deserializer.getItemsFromString(response.body());
     }
 
+
     public void putReceipts(String endPoint, ShoppingCart cart) throws IOException, URISyntaxException, InterruptedException {
       Map<LocalDateTime, List<Item>> map = deserializer
               .getItemList(
@@ -178,7 +179,7 @@ public class RestApiAccess {
       serializer.insertCartToMap(cart);
       Map<LocalDateTime, List<Item>> map = deserializer
               .getItemList(
-                      new File(currentDirectory + "/shopping/" +  deserializer.getReceiptPath()));
+                      new File(currentDirectory  +  deserializer.getReceiptPath()));
       String cartJson = deserializer.writeMapToString(map);
       HttpRequest postReq = HttpRequest.newBuilder()
               .uri(new URI(httpDomain + endPoint))

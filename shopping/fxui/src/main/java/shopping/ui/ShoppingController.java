@@ -8,6 +8,8 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+
+import javafx.application.Platform;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -40,6 +42,7 @@ import shopping.util.RestApiAccess;
 public class ShoppingController {
 
   //Attributes\\
+  private Boolean bool;
   @FXML
   private FlowPane shopContent;
   @FXML
@@ -108,8 +111,6 @@ public class ShoppingController {
     return manager;
   }
 
-  public Boolean bool;
-
   /**
    * Reads items from Item.JSON and displays them in the UI.
    *
@@ -118,31 +119,38 @@ public class ShoppingController {
    */
   @FXML
   public void displayItems() throws IOException, URISyntaxException, InterruptedException {
-    RestApiAccess access = new RestApiAccess();
-    System.out.println(getBoolean());
+    Platform.runLater(() -> {
 
     List<Item> itemList;
-    if(!getBoolean()){
-      manager.getSerializer().setCartHash(manager.getDeserializer()
-              .getItemList(new File(new File(currentDirectory).getParent() + "/fxutil/src/main/resources/shopping/util/Item.json")));
-      ItemDeserializer deserializer = manager.getDeserializer();
+    if (!getBoolean()) {
+      try {
+          manager.getSerializer().setCartHash(manager.getDeserializer()
+                  .getItemList(new File(new File(currentDirectory).getParent()
+                          + "/fxutil/src/main/resources/shopping/util/Item.json")));
+          itemList = List.of(manager.getDeserializer().getItems(
+                new File(currentDirectory + itemPath)));
+        } catch (IOException e) {
+          throw new RuntimeException(e);
+        }
+      } else {
+        try {
+          RestApiAccess access = new RestApiAccess();
+          itemList = List.of(access.getDisplayItems("/items"));
+        } catch (IOException | URISyntaxException | InterruptedException e) {
+          throw new RuntimeException(e);
+        }
+      }
 
-      itemList = List.of(deserializer.getItems(
-              new File(currentDirectory + itemPath)));
-    }else{
-      itemList = List.of(access.getDisplayItems("/items"));
-    }
+      for (Item x : itemList) {
+        Pane itemPane;
+        try {
+          itemPane = createItemPane(x);
+        } catch (URISyntaxException | IOException e) {
+          throw new RuntimeException(e);
+        }
+          shopContent.getChildren().add(itemPane);
+      }});
 
-
-
-    int y = 1;
-
-
-    for (Item x : itemList) {
-      Pane itemPane = createItemPane(x);
-      shopContent.getChildren().add(itemPane);
-      y++;
-    }
   }
 
   /**
@@ -333,24 +341,18 @@ public class ShoppingController {
    * @throws IOException when there is an issue loading the Receipt.fxml file.
    */
   public void changeWindow() throws IOException {
-    Boolean bool = getBoolean();
-    System.out.println( "CONTROLLER SHOPPING" + bool);
+    Boolean bool = this.getBoolean();
     FXMLLoader fxmlLoader = new FXMLLoader(getClass()
             .getResource("Receipt.fxml"));
-    System.out.println("FXMLLOADER LOAD");
     Parent root = fxmlLoader.load();
-    System.out.println("PARENT LOADED");
     ReceiptController controller = fxmlLoader.getController();
-    System.out.println("CONTROLLERL LOADED");
-    controller.setBoolean(bool);
-    System.out.println( "CONTROLLER RECEIPT" + controller.getBoolean());
-
     Scene scene = new Scene(root);
     Stage stage = (Stage) historyButton.getScene().getWindow();
     stage.setScene(scene);
     stage.show();
 
     controller.setNewCart(this.getCart());
+    controller.setBoolean(bool);
   }
 
     /**
@@ -361,8 +363,7 @@ public class ShoppingController {
      * Refreshes tableview after purchase.
      */
     public void checkout() throws IOException, URISyntaxException, InterruptedException {
-      RestApiAccess access = new RestApiAccess();
-
+        RestApiAccess access = new RestApiAccess();
       if (!getCart().getItems().isEmpty()) {
           if(!getBoolean()){
             manager.getSerializer().writeToFile(cart,
@@ -402,7 +403,7 @@ public class ShoppingController {
       ItemDeserializer deserializer = new ItemDeserializer();
       unsortedList = new ArrayList<>(List.of(deserializer.getItems(new File(currentDirectory + receiptPath))));
     }else{
-     unsortedList = new ArrayList<>(List.of(access.getDisplayItems("/item")));
+     unsortedList = new ArrayList<>(List.of(access.getDisplayItems("/items")));
     }
 
     String selectedItem = sortComboBox.getSelectionModel().getSelectedItem();

@@ -6,6 +6,8 @@ import java.net.URISyntaxException;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
+
+import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -72,17 +74,16 @@ public class ReceiptController {
   }
   public Map<LocalDateTime, List<Item>> getMap() throws IOException, URISyntaxException, InterruptedException {
     RestApiAccess access = new RestApiAccess();
-    if(!getBoolean()){
+    if(!this.getBoolean()) {
       ItemDeserializer itemdes = new ItemDeserializer();
       final String currentDirectory = new File(System.getProperty("user.dir")).getParent();
       final String receiptPath = "/fxutil/src/main/resources/shopping/util/Receipt.json";
       final File reciptFile = new File(currentDirectory + receiptPath);
       return itemdes.getItemList(reciptFile);
-    }else{
+    } else {
       return access.getReceipts("/receipt");
-    }
-
   }
+}
 
   public void setBoolean(Boolean bool) {
     this.bool = bool;
@@ -106,48 +107,53 @@ public class ReceiptController {
    * @throws IOException If there is an issue with input/output operations.
    */
   public void initialize() throws IOException, URISyntaxException, InterruptedException {
-
-    timeList.clear();
-    timeList.addAll(getMap().keySet());
-
-    ObservableList<ShoppingCart> receipts = FXCollections.observableArrayList();
-    for (LocalDateTime x : getMap().keySet()) {
-      ObservableList<Item> itemz = FXCollections.observableArrayList(getMap().get(x));
-      ShoppingCart purchased = new ShoppingCart();
-      purchased.setDate(x);
-      purchased.setItemList(itemz);
-      receipts.add(purchased);
-    }
-    receiptTableDate.setCellValueFactory(new PropertyValueFactory<LocalDateTime, Double>("date"));
-    receiptTableSum.setCellValueFactory(new PropertyValueFactory<LocalDateTime, Double>("sumPrice"));
-    receiptTable.setItems(receipts);
-
-    receiptTable.refresh();
-
-
-    ShoppingCart selectedReceipt = (ShoppingCart) receiptTable.getItems().get(0);
-    ObservableList<Item> itemList = FXCollections.observableArrayList();
-    itemList.addAll(selectedReceipt.getItems());
-
-    selectedReceiptName.setCellValueFactory(new PropertyValueFactory<>("name"));
-    selectedReceiptPrice.setCellValueFactory(new PropertyValueFactory<>("price"));
-
-    selectedReceiptTable.setItems(itemList);
-
-    receiptTable.setOnMouseClicked(event -> {
+    Platform.runLater(() -> {
+      timeList.clear();
       try {
-        selectedReceiptDisplay((ShoppingCart) receiptTable.getSelectionModel().getSelectedItem());
-      } catch (IOException e) {
+        timeList.addAll(getMap().keySet());
+      } catch (IOException | URISyntaxException | InterruptedException e) {
         throw new RuntimeException(e);
-      } catch (URISyntaxException e) {
-				throw new RuntimeException(e);
-			} catch (InterruptedException e) {
-				throw new RuntimeException(e);
-			}
-		});
-    dateField.setText("Date: " + selectedReceipt.getDate());
-    sumField.setText(String.valueOf(selectedReceipt.getSumPrice()));
-    selectedReceiptTable.refresh();
+      }
+
+        ObservableList<ShoppingCart> receipts = FXCollections.observableArrayList();
+      try {
+        for (LocalDateTime x : getMap().keySet()) {
+          ObservableList<Item> itemz = FXCollections.observableArrayList(getMap().get(x));
+          ShoppingCart purchased = new ShoppingCart();
+          purchased.setDate(x);
+          purchased.setItemList(itemz);
+          receipts.add(purchased);
+        }
+      } catch (IOException | URISyntaxException | InterruptedException e) {
+        throw new RuntimeException(e);
+      }
+        receiptTableDate.setCellValueFactory(new PropertyValueFactory<LocalDateTime, Double>("date"));
+      receiptTableSum.setCellValueFactory(new PropertyValueFactory<LocalDateTime, Double>("sumPrice"));
+      receiptTable.setItems(receipts);
+
+      receiptTable.refresh();
+
+
+      ShoppingCart selectedReceipt = (ShoppingCart) receiptTable.getItems().get(0);
+      ObservableList<Item> itemList = FXCollections.observableArrayList();
+      itemList.addAll(selectedReceipt.getItems());
+
+      selectedReceiptName.setCellValueFactory(new PropertyValueFactory<>("name"));
+      selectedReceiptPrice.setCellValueFactory(new PropertyValueFactory<>("price"));
+
+      selectedReceiptTable.setItems(itemList);
+
+      receiptTable.setOnMouseClicked(event -> {
+        try {
+          selectedReceiptDisplay((ShoppingCart) receiptTable.getSelectionModel().getSelectedItem());
+        } catch (IOException | URISyntaxException | InterruptedException e) {
+          throw new RuntimeException(e);
+        }
+      });
+      dateField.setText("Date: " + selectedReceipt.getDate());
+      sumField.setText(String.valueOf(selectedReceipt.getSumPrice()));
+      selectedReceiptTable.refresh();});
+
   }
 
   /**

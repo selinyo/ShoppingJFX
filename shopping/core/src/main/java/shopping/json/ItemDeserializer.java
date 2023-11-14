@@ -32,7 +32,7 @@ public class ItemDeserializer extends KeyDeserializer {
   @JsonDeserialize(keyUsing = ItemDeserializer.class)
     private LocalDateTime timeCheckout;
 
-  TypeReference<Map<LocalDateTime, List<Item>>> typeRef = new TypeReference<Map<LocalDateTime, List<Item>>>() {};
+  private final TypeReference<Map<LocalDateTime, List<Item>>> typeRef = new TypeReference<Map<LocalDateTime, List<Item>>>() {};
 
   //Instance of ObjectMapper\\
   private final ObjectMapper itemMapper = new ObjectMapper();
@@ -125,6 +125,4 @@ public class ItemDeserializer extends KeyDeserializer {
 
     return itemMapper.readValue(json, typeRef);
   }
-
-
 }
