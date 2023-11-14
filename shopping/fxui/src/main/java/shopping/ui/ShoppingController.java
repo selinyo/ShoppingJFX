@@ -19,6 +19,7 @@ import shopping.core.Item;
 import shopping.core.ShoppingCart;
 import shopping.json.ItemDeserializer;
 import shopping.util.JsonManager;
+import shopping.util.RestApiAccess;
 
 import java.io.File;
 import java.io.IOException;
@@ -56,7 +57,12 @@ public class ShoppingController {
     private ShoppingCart cart = new ShoppingCart();
     private final JsonManager manager = new JsonManager();
 
-    //Setters and getters\\
+    private final RestApiAccess access = new RestApiAccess();
+
+	public ShoppingController() throws IOException {
+	}
+
+	//Setters and getters\\
     public void setCart(ShoppingCart cart) {
         this.cart = cart;
     }
@@ -91,11 +97,9 @@ public class ShoppingController {
      * and displays them.
      */
     @FXML
-    public void displayItems() throws IOException, URISyntaxException {
-        manager.getSerializer().setCartHash(manager.getDeserializer().getItemList(new File(currentDirectory+receiptPath)));
-        ItemDeserializer deserializer = manager.getDeserializer();
+    public void displayItems() throws IOException, URISyntaxException, InterruptedException {
 
-        List<Item> itemList = List.of(deserializer.getItems(new File(currentDirectory+itemPath)));
+        List<Item> itemList = List.of(access.getDisplayItems("/items"));
 
         int y = 1;
 
@@ -288,7 +292,7 @@ public class ShoppingController {
      * Throws warning alert if trying to purchase an empty cart.
      * Refreshes tableview after purchase.
      */
-    public void checkout() throws IOException {
+    public void checkout() throws IOException, URISyntaxException, InterruptedException {
         if (!getCart().getItems().isEmpty()) {
             Alert a = new Alert(Alert.AlertType.INFORMATION);
             a.setTitle("Payment complete");
@@ -296,8 +300,8 @@ public class ShoppingController {
             a.setContentText("Click " + "\"Shopping history\"" + " to see previous receipt");
             a.show();
             ShoppingCart payCart = new ShoppingCart();
-            manager.getSerializer().writeToFile(cart, new File(currentDirectory+receiptPath));
             cart = payCart;
+            access.putReceipts("/receipt", payCart);
         } else {
             Alert a2 = new Alert(Alert.AlertType.WARNING);
             a2.setTitle("Cart is empty");
@@ -311,9 +315,9 @@ public class ShoppingController {
         sumLabel.setText("0.00");
     }
 
-    public void sortChoice() throws IOException, URISyntaxException {
-      ItemDeserializer deserializer = manager.getDeserializer();
-      List<Item> unsortedList = new ArrayList<>(List.of(deserializer.getItems(new File(currentDirectory + itemPath))));
+    public void sortChoice() throws IOException, URISyntaxException, InterruptedException {
+
+      List<Item> unsortedList = new ArrayList<>(List.of(access.getDisplayItems("/item")));
 
       String selectedItem = sortComboBox.getSelectionModel().getSelectedItem();
 

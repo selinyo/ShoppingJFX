@@ -38,10 +38,10 @@ public class ItemDeserializer extends KeyDeserializer {
   private final ObjectMapper itemMapper = new ObjectMapper();
 
   //Paths to Item.json and Receipt.json\\
-  private static final  String itemPath = "/fxutil/target/classes/shopping/util/Item.json";
+  private static final  String itemPath = "/shopping/fxutil/target/classes/shopping/util/Item.json";
 
   private static final  String receiptPath =
-          "/fxutil/src/main/resources/shopping/util/Receipt.json";
+          "/shopping/fxutil/src/main/resources/shopping/util/Receipt.json";
 
   //Getters\\
   public String getReceiptPath() {
@@ -88,6 +88,16 @@ public class ItemDeserializer extends KeyDeserializer {
   public Item[] getItems(final File file) throws IOException {
     return itemMapper.readValue(file, Item[].class);
   }
+  /**
+   * Method meant for returning contents of
+   * Item.json as an array of Item objects.
+   *
+   * @param json file to be deserialized
+   * @return itemList contents of file represented as an Item[] array
+   */
+  public Item[] getItemsFromString(final String json) throws IOException {
+    return itemMapper.readValue(json, Item[].class);
+  }
 
   /**
    * Method meant for returning contents of
@@ -109,7 +119,11 @@ public class ItemDeserializer extends KeyDeserializer {
    * @return itemList contents of file represented as an Item[] array
    */
   public Map<LocalDateTime, List<Item>> writeStringToMap(final String json) throws JsonProcessingException {
-      return itemMapper.readValue(json, typeRef);
+    SimpleModule simpleModule = new SimpleModule();
+    simpleModule.addKeyDeserializer(LocalDateTime.class, new ItemDeserializer());
+    itemMapper.registerModule(simpleModule);
+
+    return itemMapper.readValue(json, typeRef);
   }
 
 

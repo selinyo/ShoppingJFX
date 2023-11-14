@@ -36,7 +36,6 @@
      return service.getDisplayItems();
     }
 
-
    @PutMapping("/receipt")
     public void updateReceiptList(@RequestBody ShoppingCart cart) throws IOException, InterruptedException {
         System.out.println("The Receipt has been UPDATED");

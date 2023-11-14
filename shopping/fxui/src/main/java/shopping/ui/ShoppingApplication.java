@@ -11,7 +11,7 @@ import java.net.URISyntaxException;
 
 public class ShoppingApplication extends Application {
     @Override
-    public void start(Stage stage) throws IOException, URISyntaxException {
+    public void start(Stage stage) throws IOException, URISyntaxException, InterruptedException {
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("Shopping.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 795.0, 531.0);
         stage.setTitle("Hello!");

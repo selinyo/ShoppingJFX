@@ -14,8 +14,7 @@ import java.util.List;
 import java.util.Map;
 @Service
 public class ShoppingBootService{
-
-  private static final String currentDirectory = (new File(System.getProperty("user.dir"))).getParent().toString();
+  private static final String currentDirectory = (System.getProperty("user.dir"));
   private static final String itemPath = "/shopping/fxutil/src/main/resources/shopping/util/Item.json";
   private static final String receiptPath = "/shopping/fxutil/src/main/resources/shopping/util/Receipt.json";
   private RestApiAccess serverConnection;

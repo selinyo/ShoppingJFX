@@ -20,8 +20,7 @@ import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import shopping.core.Item;
 import shopping.core.ShoppingCart;
-import shopping.json.ItemDeserializer;
-import shopping.util.JsonManager;
+import shopping.util.RestApiAccess;
 
 /**
  * Controller for managing and displaying receipts in the application.
@@ -50,10 +49,12 @@ public class ReceiptController {
 
   //Instance of other classes\\
   private ShoppingCart newCart;
-  final JsonManager manager = new JsonManager();
-  final ItemDeserializer itemdes = manager.getDeserializer();
+  final RestApiAccess access = new RestApiAccess();
 
-  //Getters and setters\\
+	public ReceiptController() throws IOException {
+	}
+
+	//Getters and setters\\
   public TableView getReceiptTable() {
     return receiptTable;
   }
@@ -69,14 +70,12 @@ public class ReceiptController {
   public ShoppingCart setNewCart(ShoppingCart cart) {
     return newCart = cart;
   }
-  public Map<LocalDateTime, List<Item>> getMap() throws IOException {
-    return itemdes.getItemList(reciptFile);
+  public Map<LocalDateTime, List<Item>> getMap() throws IOException, URISyntaxException, InterruptedException {
+    return access.getReceipts("/receipt");
   }
 
   //Path to current directory, Receipt.json and full filepath\\
-  private static final String currentDirectory = new File(System.getProperty("user.dir")).getParent().toString();
-  private static final String receiptPath = "/fxutil/src/main/resources/shopping/util/Receipt.json";
-  final File reciptFile = new File(currentDirectory + receiptPath);
+
 
   //Empty list
   private ObservableList<LocalDateTime> timeList = FXCollections.observableArrayList();
@@ -88,7 +87,7 @@ public class ReceiptController {
    *
    * @throws IOException If there is an issue with input/output operations.
    */
-  public void initialize() throws IOException {
+  public void initialize() throws IOException, URISyntaxException, InterruptedException {
     timeList.clear();
     timeList.addAll(getMap().keySet());
 
@@ -121,8 +120,12 @@ public class ReceiptController {
         selectedReceiptDisplay((ShoppingCart) receiptTable.getSelectionModel().getSelectedItem());
       } catch (IOException e) {
         throw new RuntimeException(e);
-      }
-    });
+      } catch (URISyntaxException e) {
+				throw new RuntimeException(e);
+			} catch (InterruptedException e) {
+				throw new RuntimeException(e);
+			}
+		});
     dateField.setText("Date: " + selectedReceipt.getDate());
     sumField.setText(String.valueOf(selectedReceipt.getSumPrice()));
     selectedReceiptTable.refresh();
@@ -134,7 +137,7 @@ public class ReceiptController {
    * @param cart          The ShoppingCart object representing the selected receipt to be displayed
    * @throws IOException     If there is an issue with the input/output operations.
    */
-  public void selectedReceiptDisplay(ShoppingCart cart) throws IOException {
+  public void selectedReceiptDisplay(ShoppingCart cart) throws IOException, URISyntaxException, InterruptedException {
     ObservableList<Item> itemList = FXCollections.observableArrayList();
     itemList.addAll(getMap().get(cart.getDate()));
     selectedReceiptTable.setItems(itemList);
@@ -151,7 +154,7 @@ public class ReceiptController {
    * @throws IOException If there is an issue with input/output operations.
    * @throws URISyntaxException If there is an issue with the URI syntax.
    */
-  public void functionInitialize() throws IOException, URISyntaxException {
+  public void functionInitialize() throws IOException, URISyntaxException, InterruptedException {
     FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("Shopping.fxml"));
     Parent root = fxmlLoader.load();
     ShoppingController controller = fxmlLoader.getController();

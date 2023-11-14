@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import shopping.core.Item;
 import shopping.core.ShoppingCart;
 import shopping.json.ItemDeserializer;
+import shopping.json.ItemSerializer;
 
 import java.io.File;
 import java.io.IOException;
@@ -28,10 +29,15 @@ import java.util.Map;
 * */
 @SuppressWarnings("checkstyle:Indentation")
 public class RestApiAccess {
-  private JsonManager manager;
+  private final JsonManager manager = new JsonManager();
 
+  ItemSerializer serializer = manager.getSerializer();
+
+  ItemDeserializer deserializer = manager.getDeserializer();
   private static final String currentDirectory = System.getProperty("user.dir");
   private static final String itemPath = "/shopping/fxutil/src/main/resources/shopping/util/Item.json";
+
+
 
   public String getHttpDomain() {
     return httpDomain;
@@ -48,7 +54,6 @@ public class RestApiAccess {
   * */
   public RestApiAccess() throws IOException {
     this.httpDomain = "http://localhost:8080";
-    this.manager = new JsonManager();
   }
 
   /**
@@ -87,33 +92,6 @@ public class RestApiAccess {
     return response.body();
   }
 
-  /**
-  *  The Function makes a HttpRequest from client with
-  *  the static domain, and builds it before being used
-  * in another function to let itself be read.
-  * The Request sends for the Item.Json file.
-  * The Function returns a File. The File is made from the
-  * resulting string from the body of the servers response to the
-  * inputted HttpRequest, built from the static client.
-  *  @throws IOException Throws IOException
-  *  @throws InterruptedException Throws exception if request was interrupted
-  *  @return File of the given client request, and the consequent response.
-  * */
-
-  /* public File clientMakeItemRequestAsFile() throws IOException, InterruptedException {
-  HttpRequest itemRequest = HttpRequest.newBuilder()
-          .uri(URI.create(httpDomain +"/item"))
-          .header("Accept","application/json")
-          .GET()
-          .build();
-  HttpClient currentClient = HttpClient.newHttpClient();
-  File response = new File(currentClient
-          .send(itemRequest, HttpResponse.BodyHandlers.ofString())
-          .body());
-  return response;
-  }*/
-
-
 
   /**
    *  The Function makes a HttpRequest from client with
@@ -125,8 +103,6 @@ public class RestApiAccess {
    * */
 
   public void clientPostReceipt() throws IOException, InterruptedException {
-
-    ItemDeserializer deserializer = manager.getDeserializer();
     Map<LocalDateTime, List<Item>> map = deserializer
             .getItemList(
                     new File(currentDirectory + "/shopping/" +  deserializer.getReceiptPath()));
@@ -157,63 +133,33 @@ public class RestApiAccess {
      *  @throws InterruptedException Throws exception if request was interrupted.
      * */
 
-    public void messagePost(String input) throws IOException, InterruptedException {
-
-      HttpRequest receiptPostRequest = HttpRequest.newBuilder()
-              .uri(URI.create(httpDomain + "/melding"))
-              .header("Accept", "application/json")
-              .header("Content-Type", "application/json")
-              .POST(BodyPublishers.ofString(input))
-              .build();
-      HttpClient currentClient = HttpClient.newHttpClient();
-
-      HttpResponse<String> string = currentClient.send(
-              receiptPostRequest, HttpResponse.BodyHandlers.ofString());
-      System.out.println(string.body());
-    }
-    public String getMessagePost() throws IOException, InterruptedException {
-
-      HttpRequest receiptPostRequest = HttpRequest.newBuilder()
-              .uri(URI.create(httpDomain + "/melding"))
-              .header("Accept", "application/json")
-              .GET()
-              .build();
-      HttpClient currentClient = HttpClient.newHttpClient();
-
-      HttpResponse<String> string = currentClient.send(
-              receiptPostRequest, HttpResponse.BodyHandlers.ofString());
-      System.out.println(string.body());
-      return  string.body();
-    }
-
     public Map<LocalDateTime, List<Item>> getReceipts(String endPoint) throws URISyntaxException, IOException, InterruptedException {
-      ObjectMapper mapper = new ObjectMapper();
       HttpRequest getRequest = (HttpRequest) HttpRequest.newBuilder()
               .uri(new URI(httpDomain + endPoint))
               .header("Accept", "application/json")
               .GET()
               .build();
       final HttpResponse<String> response = HttpClient.newBuilder().build().send(getRequest, HttpResponse.BodyHandlers.ofString());
-      Map<LocalDateTime, List<Item>> map = mapper.readValue(response.body(), new TypeReference<Map<LocalDateTime, List<Item>>>() {
-      });
-      return map;
+			return deserializer.writeStringToMap(response.body());
     }
 
     public Item[] getDisplayItems(String endPoint) throws IOException, URISyntaxException, InterruptedException {
-      ObjectMapper mapper = new ObjectMapper();
+
       HttpRequest getRequest = (HttpRequest) HttpRequest.newBuilder()
               .uri(new URI(this.httpDomain + endPoint))
               .header("Accept", "application/json")
               .GET()
               .build();
       final HttpResponse<String> response = HttpClient.newBuilder().build().send(getRequest, HttpResponse.BodyHandlers.ofString());
-      Item[] items = mapper.readValue(response.body(), new TypeReference<Item[]>() {});
-      return items;
+    return deserializer.getItemsFromString(response.body());
     }
 
     public void putReceipts(String endPoint, ShoppingCart cart) throws IOException, URISyntaxException, InterruptedException {
-      ObjectMapper mapper = new ObjectMapper();
-      String cartJson = mapper.writeValueAsString(cart);
+      serializer.insertCartToMap(cart);
+      Map<LocalDateTime, List<Item>> map = deserializer
+              .getItemList(
+                      new File(currentDirectory +  deserializer.getReceiptPath()));
+      String cartJson = deserializer.writeMapToString(map);
       HttpRequest putReq = HttpRequest.newBuilder()
               .uri(new URI(this.httpDomain + endPoint))
               .header("Accept", "application/json")
@@ -226,9 +172,11 @@ public class RestApiAccess {
     }
 
     public void postReceipts(String endPoint, ShoppingCart cart) throws IOException, InterruptedException, URISyntaxException {
-      ObjectMapper mapper = new ObjectMapper();
-      String cartJson = mapper.writeValueAsString(cart);
-
+      serializer.insertCartToMap(cart);
+      Map<LocalDateTime, List<Item>> map = deserializer
+              .getItemList(
+                      new File(currentDirectory + "/shopping/" +  deserializer.getReceiptPath()));
+      String cartJson = deserializer.writeMapToString(map);
       HttpRequest postReq = HttpRequest.newBuilder()
               .uri(new URI(httpDomain + endPoint))
               .header("Accept", "application/json")
@@ -242,7 +190,7 @@ public class RestApiAccess {
 
 
 
-    public static void main(String[] args)  {
+   /* public static void main(String[] args)  {
        /* RestApiAccess restApiAccess = new RestApiAccess();
       ItemDeserializer deserializer = restApiAccess.manager.getDeserializer();
       Map<LocalDateTime, List<Item>> map = deserializer
@@ -251,7 +199,7 @@ public class RestApiAccess {
       String receipt = deserializer
               .writeMapToString(map);
       System.out.println(receipt);
-        */
+
       System.out.println(RestApiAccess.currentDirectory + RestApiAccess.itemPath);
-    }
+    }*/
 }

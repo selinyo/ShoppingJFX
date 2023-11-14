@@ -63,5 +63,13 @@ public class ItemSerializer {
     itemMapper.writeValue(file, cartHash);
   }
 
+  public void insertCartToMap(ShoppingCart cart){
+    cartHash.put(cart.getDate(), cart.getItems());
+  }
+  public void writeMapToFile(Map<LocalDateTime, List<Item>> map, File file) throws IOException {
+    cartHash.putAll(map);
+    itemMapper.writeValue(file, cartHash);
+  }
+
 
 }
