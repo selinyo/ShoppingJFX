@@ -8,7 +8,6 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Cursor;
@@ -20,13 +19,12 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
-import javafx.scene.control.TextArea;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.text.Text;
-import javafx.stage.Popup;
 import javafx.stage.Stage;
 import shopping.core.Item;
 import shopping.core.ShoppingCart;
@@ -57,6 +55,14 @@ public class ShoppingController {
   private TableColumn<Item, Double> priceCartColumn;
   @FXML
   private ComboBox<String> sortComboBox;
+  @FXML
+  private ImageView descImage;
+  @FXML
+  private Button descCloseButton;
+  @FXML
+  private Text descText;
+  @FXML
+  private Pane descPane;
 
   //Path to current directory, Item.json and Receipt.json\\
   private static final String currentDirectory = new File(
@@ -116,12 +122,10 @@ public class ShoppingController {
     List<Item> itemList = List.of(deserializer.getItems(
             new File(currentDirectory + itemPath)));
 
-    int y = 1;
 
     for (Item x : itemList) {
       Pane itemPane = createItemPane(x);
       shopContent.getChildren().add(itemPane);
-      y++;
     }
   }
 
@@ -139,8 +143,6 @@ public class ShoppingController {
   public Pane createItemPane(final Item x)
           throws URISyntaxException, IOException {
     Pane itemPane = new Pane();
-    final Popup popup;
-    popup = createPopup(x);
 
     itemPane.setId(x.getName().replaceAll("\\s", ""));
     final Button addButton;
@@ -151,7 +153,13 @@ public class ShoppingController {
     imageLabel = createImageLabel(x);
 
     ImageView itemImage = createItemImageView(x);
-    itemImage.setOnMouseClicked(event -> showPopup(popup, itemImage));
+    itemImage.setOnMouseClicked(event -> {
+      try {
+        updateDescPane(x);
+      } catch (MalformedURLException | URISyntaxException e) {
+        throw new RuntimeException(e);
+      }
+    });
     itemImage.setOnMouseEntered(event -> itemImage.setCursor(Cursor.HAND));
 
     addButton.setLayoutX(itemImage.getLayoutX());
@@ -227,55 +235,29 @@ public class ShoppingController {
   }
 
   /**
-   * Creates and displays
-   * new pop up window with
-   * item name, price, description
-   * and image.
+   * Changes the information in the description pane, and sets it to visible.
+   * The pane will contain: item name, price, description and image.
    *
-   * @param x The item for which the pop-up is created.
-   * @return The generated Popup.
+   * @param x The item which the description pane is updated for.
    * @throws MalformedURLException when there is an issue with the URL syntax.
    * @throws URISyntaxException when there is an issue with the URI syntax.
    */
-  private Popup createPopup(final Item x)
-          throws MalformedURLException, URISyntaxException {
-    Popup popup = new Popup();
-    popup.setAutoHide(true);
-    popup.setX(435);
-    popup.setY(250);
+  private void updateDescPane(Item x) throws MalformedURLException, URISyntaxException {
     String urlString = x.getUrl();
-    URL resourceUrl = new URL(getClass()
-            .getResource("/shopping/images/") + urlString);
+    URL resourceUrl = new URL(getClass().getResource("/shopping/images/") + urlString);
     String mainPath = resourceUrl.toURI().toString();
-
-    TextArea desc = new TextArea();
-    desc.setId("popup");
-    ImageView popImg = new ImageView(mainPath);
-    popImg.setFitHeight(200);
-    popImg.setFitWidth(200);
-    popImg.setX(225);
-    popImg.setY(50);
-
-    desc.setPrefHeight(300);
-    desc.setPrefWidth(450);
-    desc.setText(x.getName() + "\n" + x.getPrice() + "kr"
-            + "\n" + x.getDescription());
-    desc.setEditable(false);
-    popup.getContent().addAll(desc, popImg);
-
-    return popup;
+    descImage.setImage(new Image(mainPath));
+    descText.setText(x.getName() + "\n" + x.getPrice() + "kr"
+            + "\n\n" + x.getDescription());
+    descPane.setVisible(true);
   }
 
   /**
-   * Checks if pop up is not showing, and displays if not.
-   *
-   * @param popup The pop-up to be shown.
-   * @param itemImage The ImageView triggering the pop-up.
+   * Closes the description pane, when descCloseButton is clicked.
    */
-  private void showPopup(final Popup popup, final ImageView itemImage) {
-    if (!popup.isShowing()) {
-      popup.show(itemImage.getScene().getWindow());
-    }
+  @FXML
+  private void closeDescPane()  {
+    descPane.setVisible(false);
   }
 
   /**
@@ -301,7 +283,7 @@ public class ShoppingController {
     getCart().addItems(s);
     itemCartColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
     priceCartColumn.setCellValueFactory(new PropertyValueFactory<>("price"));
-    cartTable.setItems((ObservableList<Item>) getCart().getItems());
+    cartTable.setItems(getCart().getItems());
     cartTable.refresh();
     sumLabel.setText(String.valueOf(getCart().getSumPrice()));
   }
@@ -391,11 +373,9 @@ public class ShoppingController {
   public void displaySorted(final List<Item> unsortedList)
           throws URISyntaxException, IOException {
     shopContent.getChildren().clear();
-    int z = 1;
     for (Item i : unsortedList) {
       Pane sortedPane = createItemPane(i);
       shopContent.getChildren().add(sortedPane);
-      z++;
     }
   }
 }
