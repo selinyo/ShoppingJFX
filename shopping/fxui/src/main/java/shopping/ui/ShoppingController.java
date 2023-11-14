@@ -60,8 +60,8 @@ public class ShoppingController {
   private ComboBox<String> sortComboBox;
 
   //Path to current directory, Item.json and Receipt.json\\
-  private static final String currentDirectory = new File(
-          System.getProperty("user.dir")).getParent();
+  private static final String currentDirectory = (
+          System.getProperty("user.dir"));
   private static final String itemPath =
           "/shopping/fxutil/src/main/resources/shopping/util/Item.json";
   private static final String receiptPath =
@@ -334,14 +334,13 @@ public class ShoppingController {
      */
     public void checkout() throws IOException, URISyntaxException, InterruptedException {
         if (!getCart().getItems().isEmpty()) {
+            access.putReceipts("/receipt", cart);
             Alert a = new Alert(Alert.AlertType.INFORMATION);
             a.setTitle("Payment complete");
             a.setHeaderText("Thank you for the purchase!");
             a.setContentText("Click " + "\"Shopping history\"" + " to see previous receipt");
             a.show();
-            ShoppingCart payCart = new ShoppingCart();
-            cart = payCart;
-            access.putReceipts("/receipt", payCart);
+					cart = new ShoppingCart();
         } else {
             Alert a2 = new Alert(Alert.AlertType.WARNING);
             a2.setTitle("Cart is empty");
