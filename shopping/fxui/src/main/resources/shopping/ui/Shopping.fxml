@@ -8,6 +8,7 @@
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.Pane?>
@@ -54,6 +55,13 @@
                     </FXCollections>
                 </items>
             </ComboBox>
+         </children>
+      </Pane>
+      <Pane fx:id="descPane" layoutX="90.0" layoutY="148.0" prefHeight="287.0" prefWidth="400.0" visible="false">
+         <children>
+            <Text fx:id="descText" layoutX="6.0" layoutY="18.0" strokeType="OUTSIDE" strokeWidth="0.0" text="placeholder" wrappingWidth="179.0" />
+            <Button fx:id="descCloseButton" layoutX="370.0" mnemonicParsing="false" onAction="#closeDescPane" prefHeight="23.0" prefWidth="30.0" text="X" />
+            <ImageView fx:id="descImage" fitHeight="248.0" fitWidth="179.0" layoutX="207.0" layoutY="26.0" pickOnBounds="true" preserveRatio="true" />
          </children>
       </Pane>
    </children>

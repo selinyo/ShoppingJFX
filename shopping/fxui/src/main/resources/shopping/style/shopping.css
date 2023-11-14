@@ -19,45 +19,36 @@
     -fx-padding: 10;
 }
 
-/*Popup styling*/
-#popup{
-    -fx-font-family: "Arial Narrow";
+/*Description Pane styling*/
+#descPane{
+    -fx-background-color: white;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.2), 10, 0.5, 1, 1);
 }
 
 /*Buttons*/
-
 .button, #sortComboBox{
-    -fx-background-color: pink;
+  -fx-background-color: pink;
 }
-
 .button:hover,#sortComboBox:hover{
-    -fx-background-color: #FFDFDF;
+  -fx-background-color: #FFDFDF;
 }
-
 .button:pressed,#sortComboBox:pressed{
     -fx-background-color: #DF6999;
 }
-
 #deleteButton, #cartButton{
     -fx-background-color: #AEDEFC;
 }
-
 #deleteButton:hover, #cartButton:hover{
     -fx-background-color: #d0e0e3;
 }
-
 #deleteButton:pressed, #cartButton:pressed{
     -fx-background-color: #7cc0eb;
 }
 
-
-
 /*Tableview styling*/
-
 .column-header{
     -fx-background-color: #D6EEFD;
 }
-
 .table-row-cell {
     -fx-table-cell-border-color: transparent;
 }
