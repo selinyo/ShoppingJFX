@@ -74,8 +74,8 @@ public class ReceiptController {
   }
 
   //Path to current directory, Receipt.json and full filepath\\
-  private static final String currentDirectory = (System.getProperty("user.dir"));
-  private static final String receiptPath = "/shopping/fxutil/src/main/resources/shopping/util/Receipt.json";
+  private static final String currentDirectory = new File(System.getProperty("user.dir")).getParent().toString();
+  private static final String receiptPath = "/fxutil/src/main/resources/shopping/util/Receipt.json";
   final File reciptFile = new File(currentDirectory + receiptPath);
 
   //Empty list

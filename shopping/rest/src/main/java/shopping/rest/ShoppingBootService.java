@@ -1,50 +1,47 @@
-
 package shopping.rest;
 
 import org.springframework.stereotype.Service;
 import shopping.core.Item;
-import shopping.json.ItemDeserializer;
+import shopping.json.ItemSerializer;
 import shopping.util.JsonManager;
 import shopping.util.RestApiAccess;
+import shopping.core.ShoppingCart;
 
 import java.io.File;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
-import java.util.jar.JarEntry;
-
 @Service
 public class ShoppingBootService{
 
+  private static final String currentDirectory = (new File(System.getProperty("user.dir"))).getParent().toString();
+  private static final String itemPath = "/shopping/fxutil/src/main/resources/shopping/util/Item.json";
+  private static final String receiptPath = "/shopping/fxutil/src/main/resources/shopping/util/Receipt.json";
+  private RestApiAccess serverConnection;
+  private JsonManager manager = new JsonManager();
+  private Map<LocalDateTime, List<Item>> map;
+  private Item[] items;
 
-    private final String currentDirectory = System.getProperty("user.dir");
-    private final String resourcePath = "/shopping/fxutil/src/main/resources/shopping/util/Receipt.json";
+  private ItemSerializer serializer = manager.getSerializer();
 
-    private RestApiAccess serverConnection;
+  public ShoppingBootService(){
 
-    private JsonManager manager = new JsonManager();
+  }
 
-    ItemDeserializer deserializer =   manager.getDeserializer();
-    public ShoppingBootService() throws IOException {
-        JsonManager manager = new JsonManager();
-        this.serverConnection = new RestApiAccess();
-    }
+  public Map<LocalDateTime, List<Item>> getReceiptMap() throws IOException {
+    return manager.getDeserializer().getItemList(new File(currentDirectory + receiptPath));
+  }
 
-    public String postReceipt() throws IOException {
-       Map<LocalDateTime, List<Item>> map = deserializer.getItemList(new File(currentDirectory + resourcePath));
-       return deserializer.writeMapToString(map);
+  public Item[] getDisplayItems() throws IOException {
+    return manager.getDeserializer().getItems(new File(currentDirectory + itemPath));
+  }
 
-    }
-    public Map<LocalDateTime,List<Item>> getReceipt() throws IOException {
+  public void writeReceipt(ShoppingCart cart) throws IOException {
+    serializer.writeToFile(cart, new File(currentDirectory + receiptPath));
+  }
 
-        return deserializer.getItemList(new File(currentDirectory + resourcePath));
-
-    }
-
-
-
-
-
-
+  public void writeMapToReceipt(Map<LocalDateTime, List<Item>> map) throws IOException {
+   serializer.writeMapToFile(map, new File(currentDirectory + receiptPath));
+  }
 }

@@ -1,18 +1,24 @@
-  package shopping.util;
+package shopping.util;
 
-  import shopping.core.Item;
-  import shopping.json.ItemDeserializer;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import shopping.core.Item;
+import shopping.core.ShoppingCart;
+import shopping.json.ItemDeserializer;
 
-  import java.io.File;
-  import java.io.IOException;
-  import java.net.URI;
-  import java.net.http.HttpClient;
-  import java.net.http.HttpRequest;
-  import java.net.http.HttpRequest.BodyPublishers;
-  import java.net.http.HttpResponse;
-  import java.time.LocalDateTime;
-  import java.util.List;
-  import java.util.Map;
+import java.io.File;
+import java.io.IOException;
+import java.net.URI;
+import java.net.URISyntaxException;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpRequest.BodyPublishers;
+import java.net.http.HttpResponse;
+import java.time.LocalDateTime;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
   /**
 * Using Synchronous Connections the class allows for the client
@@ -24,7 +30,8 @@
 public class RestApiAccess {
   private JsonManager manager;
 
-  private final String currentDirectory = System.getProperty("user.dir");
+  private static final String currentDirectory = System.getProperty("user.dir");
+  private static final String itemPath = "/shopping/fxutil/src/main/resources/shopping/util/Item.json";
 
   public String getHttpDomain() {
     return httpDomain;
@@ -179,9 +186,64 @@ public class RestApiAccess {
       return  string.body();
     }
 
+    public Map<LocalDateTime, List<Item>> getReceipts(String endPoint) throws URISyntaxException, IOException, InterruptedException {
+      ObjectMapper mapper = new ObjectMapper();
+      HttpRequest getRequest = (HttpRequest) HttpRequest.newBuilder()
+              .uri(new URI(httpDomain + endPoint))
+              .header("Accept", "application/json")
+              .GET()
+              .build();
+      final HttpResponse<String> response = HttpClient.newBuilder().build().send(getRequest, HttpResponse.BodyHandlers.ofString());
+      Map<LocalDateTime, List<Item>> map = mapper.readValue(response.body(), new TypeReference<Map<LocalDateTime, List<Item>>>() {
+      });
+      return map;
+    }
 
-    public static void main(String[] args) throws IOException {
-        RestApiAccess restApiAccess = new RestApiAccess();
+    public Item[] getDisplayItems(String endPoint) throws IOException, URISyntaxException, InterruptedException {
+      ObjectMapper mapper = new ObjectMapper();
+      HttpRequest getRequest = (HttpRequest) HttpRequest.newBuilder()
+              .uri(new URI(this.httpDomain + endPoint))
+              .header("Accept", "application/json")
+              .GET()
+              .build();
+      final HttpResponse<String> response = HttpClient.newBuilder().build().send(getRequest, HttpResponse.BodyHandlers.ofString());
+      Item[] items = mapper.readValue(response.body(), new TypeReference<Item[]>() {});
+      return items;
+    }
+
+    public void putReceipts(String endPoint, ShoppingCart cart) throws IOException, URISyntaxException, InterruptedException {
+      ObjectMapper mapper = new ObjectMapper();
+      String cartJson = mapper.writeValueAsString(cart);
+      HttpRequest putReq = HttpRequest.newBuilder()
+              .uri(new URI(this.httpDomain + endPoint))
+              .header("Accept", "application/json")
+              .header("Content-type", "application/json")
+              .PUT(BodyPublishers.ofString(cartJson))
+              .build();
+
+      HttpClient httpClient = HttpClient.newHttpClient();
+      httpClient.send(putReq, HttpResponse.BodyHandlers.ofString());
+    }
+
+    public void postReceipts(String endPoint, ShoppingCart cart) throws IOException, InterruptedException, URISyntaxException {
+      ObjectMapper mapper = new ObjectMapper();
+      String cartJson = mapper.writeValueAsString(cart);
+
+      HttpRequest postReq = HttpRequest.newBuilder()
+              .uri(new URI(httpDomain + endPoint))
+              .header("Accept", "application/json")
+              .header("Content-Type", "application/json")
+              .POST(BodyPublishers.ofString(cartJson))
+              .build();
+      HttpClient client = HttpClient.newHttpClient();
+      client.send(postReq, HttpResponse.BodyHandlers.ofString());
+    }
+
+
+
+
+    public static void main(String[] args)  {
+       /* RestApiAccess restApiAccess = new RestApiAccess();
       ItemDeserializer deserializer = restApiAccess.manager.getDeserializer();
       Map<LocalDateTime, List<Item>> map = deserializer
               .getItemList(
@@ -189,9 +251,7 @@ public class RestApiAccess {
       String receipt = deserializer
               .writeMapToString(map);
       System.out.println(receipt);
-
-
+        */
+      System.out.println(RestApiAccess.currentDirectory + RestApiAccess.itemPath);
     }
-
-
 }

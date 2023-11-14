@@ -2,6 +2,7 @@
 
     import org.springframework.web.bind.annotation.*;
     import shopping.core.Item;
+    import shopping.core.ShoppingCart;
     import shopping.util.RestApiAccess;
 
     import java.io.IOException;
@@ -24,30 +25,29 @@
         return "Oh my gawddd!";
     }
 
-    @GetMapping("/receipt")
+   @GetMapping("/receipt")
     public Map<LocalDateTime, List<Item>> getReceipt() throws IOException, InterruptedException {
         System.out.println("The Receipt has been GETTED");
-        return service.getReceipt();
-    }
-    @GetMapping("/melding")
-    public String getMessage() throws IOException, InterruptedException {
-        System.out.println("The Message has been GETTED");
-        return restAccess.getMessagePost();
-    }
-    @PostMapping("/melding")
-    public void postMessage(String input) throws IOException, InterruptedException {
-        System.out.println("The Message has been POSTED");
-        restAccess.messagePost(input);
+        return service.getReceiptMap();
     }
 
+    @GetMapping("/items")
+    public Item[] getDisplayItems() throws IOException {
+     return service.getDisplayItems();
+    }
+
+
+   @PutMapping("/receipt")
+    public void updateReceiptList(@RequestBody ShoppingCart cart) throws IOException, InterruptedException {
+        System.out.println("The Receipt has been UPDATED");
+        service.writeReceipt(cart);
+    }
 
     @PostMapping("/receipt")
-    public void postReceiptList() throws IOException, InterruptedException {
-        System.out.println("The Receipt has been POSTED");
-        service.postReceipt();
-        
+        public void postReceiptList(@RequestBody Map<LocalDateTime, List<Item>> map) throws IOException {
+        service.writeMapToReceipt(map);
     }
-  
 
-    }
+
+ }
 
