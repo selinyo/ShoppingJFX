@@ -13,6 +13,9 @@ public class ShoppingBootApplication {
         SpringApplication bootApplication = new SpringApplication(ShoppingBootApplication.class);
         bootApplication.run(args);
         Application.launch(ShoppingApplication.class, args);
+
+
+
     }
 
 }

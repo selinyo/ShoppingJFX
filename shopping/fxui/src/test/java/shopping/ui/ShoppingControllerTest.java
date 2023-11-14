@@ -63,6 +63,7 @@ class ShoppingControllerTest extends ApplicationTest {
             getClass().getResource("Shopping.fxml"));
     final Parent root = loader.load();
     this.controller = loader.getController();
+    this.controller.setBoolean(false);
     this.manager = controller.getManager();
     Scene scene = new Scene(root);
     stage.setScene(scene);
@@ -211,7 +212,7 @@ class ShoppingControllerTest extends ApplicationTest {
    * and checking the item count after checkout.
    */
   @Test
-  void checkout() {
+  void checkout() throws IOException, URISyntaxException, InterruptedException {
     WaitForAsyncUtils.waitForFxEvents();
     clickOn("#2");
     clickOn("#3");

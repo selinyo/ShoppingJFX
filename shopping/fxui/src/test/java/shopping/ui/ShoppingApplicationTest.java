@@ -3,9 +3,11 @@ package shopping.ui;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
+import java.io.Console;
 import java.io.File;
 import java.io.IOException;
 import java.util.List;
+
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
@@ -15,6 +17,7 @@ import org.junit.jupiter.api.Test;
 import org.testfx.framework.junit5.ApplicationTest;
 import org.testfx.util.WaitForAsyncUtils;
 import shopping.core.Item;
+import shopping.core.ShoppingCart;
 import shopping.json.ItemDeserializer;
 import shopping.util.JsonManager;
 
@@ -29,7 +32,7 @@ class ShoppingApplicationTest extends ApplicationTest {
   private JsonManager manager = new JsonManager();
 
   //Path to current directory and Item.json\\
-  private final String currentDirectory = new File(System.getProperty("user.dir")).getParent();
+  private final String currentDirectory =  new File(System.getProperty("user.dir")).getParent();;
   private final String itemPath = "/fxutil/src/main/resources/shopping/util/Item.json";
 
   //Showing the application\\
@@ -42,6 +45,7 @@ class ShoppingApplicationTest extends ApplicationTest {
     this.controller = loader.getController();
     stage.setScene(new Scene(root));
     stage.show();
+    this.controller.setBoolean(false);
     controller.displayItems();
   }
 
@@ -76,5 +80,12 @@ class ShoppingApplicationTest extends ApplicationTest {
       WaitForAsyncUtils.waitForFxEvents();
       assertEquals(itemUrl, img.getId());
     }
+  }
+
+  public static void main(String[] args) {
+    ShoppingApplicationTest test = new ShoppingApplicationTest();
+
+    System.out.println(test.currentDirectory);
+    System.out.println(test.getClass().getResource("Shopping.fxml"));
   }
 }

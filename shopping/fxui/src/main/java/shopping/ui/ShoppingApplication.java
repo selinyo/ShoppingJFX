@@ -18,6 +18,7 @@ public class ShoppingApplication extends Application {
         stage.setScene(scene);
         stage.show();
         ShoppingController controller = (ShoppingController) fxmlLoader.getController();
+        controller.setBoolean(true);
         controller.displayItems();
 
 

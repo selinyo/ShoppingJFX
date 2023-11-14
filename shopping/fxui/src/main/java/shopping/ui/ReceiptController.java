@@ -20,6 +20,7 @@ import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import shopping.core.Item;
 import shopping.core.ShoppingCart;
+import shopping.json.ItemDeserializer;
 import shopping.util.RestApiAccess;
 
 /**
@@ -49,10 +50,9 @@ public class ReceiptController {
 
   //Instance of other classes\\
   private ShoppingCart newCart;
-  final RestApiAccess access = new RestApiAccess();
 
-	public ReceiptController() throws IOException {
-	}
+  private Boolean bool;
+
 
 	//Getters and setters\\
   public TableView getReceiptTable() {
@@ -71,7 +71,25 @@ public class ReceiptController {
     return newCart = cart;
   }
   public Map<LocalDateTime, List<Item>> getMap() throws IOException, URISyntaxException, InterruptedException {
-    return access.getReceipts("/receipt");
+    RestApiAccess access = new RestApiAccess();
+    if(!getBoolean()){
+      ItemDeserializer itemdes = new ItemDeserializer();
+      final String currentDirectory = new File(System.getProperty("user.dir")).getParent();
+      final String receiptPath = "/fxutil/src/main/resources/shopping/util/Receipt.json";
+      final File reciptFile = new File(currentDirectory + receiptPath);
+      return itemdes.getItemList(reciptFile);
+    }else{
+      return access.getReceipts("/receipt");
+    }
+
+  }
+
+  public void setBoolean(Boolean bool) {
+    this.bool = bool;
+  }
+
+  public Boolean getBoolean() {
+    return this.bool;
   }
 
   //Path to current directory, Receipt.json and full filepath\\
@@ -88,6 +106,7 @@ public class ReceiptController {
    * @throws IOException If there is an issue with input/output operations.
    */
   public void initialize() throws IOException, URISyntaxException, InterruptedException {
+
     timeList.clear();
     timeList.addAll(getMap().keySet());
 
@@ -164,6 +183,7 @@ public class ReceiptController {
     stage.show();
     controller.setCart(this.getNewCart());
     controller.displayItems();
+    controller.setBoolean(this.getBoolean());
 
     TableView tableView = controller.getCartTable();
     TableColumn itemCartColumn = controller.getItemCartColumn();

@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import java.io.File;
 import java.io.IOException;
+import java.net.URISyntaxException;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
@@ -47,8 +48,10 @@ class ReceiptControllerTest extends ApplicationTest {
     final FXMLLoader loader = new FXMLLoader(getClass().getResource("Receipt.fxml"));
     final Parent root = loader.load();
     this.controller = loader.getController();
+    controller.setBoolean(false);
     stage.setScene(new Scene(root));
     stage.show();
+
   }
 
   //Getters and setters\\
@@ -68,7 +71,7 @@ class ReceiptControllerTest extends ApplicationTest {
   }
 
   @Test
-  void getReceiptTable() throws IOException {
+  void getReceiptTable() throws IOException, URISyntaxException, InterruptedException {
     WaitForAsyncUtils.waitForFxEvents();
     TableView tb = controller.getReceiptTable();
 
@@ -87,7 +90,7 @@ class ReceiptControllerTest extends ApplicationTest {
   }
 
   @Test
-  void getSelectedReceiptTable() throws IOException {
+  void getSelectedReceiptTable() throws IOException, URISyntaxException, InterruptedException {
     WaitForAsyncUtils.waitForFxEvents();
     TableView tv = controller.getReceiptTable();
 
@@ -105,7 +108,7 @@ class ReceiptControllerTest extends ApplicationTest {
   }
 
   @Test
-  void getMap() throws IOException {
+  void getMap() throws IOException, URISyntaxException, InterruptedException {
     WaitForAsyncUtils.waitForFxEvents();
     ItemDeserializer itemDeserializer = manager.getDeserializer();
     Map<LocalDateTime, List<Item>> correctMap = controller.getMap();
@@ -128,7 +131,7 @@ class ReceiptControllerTest extends ApplicationTest {
    * @throws IOException If there is an issue with input/output operations.
    */
   @Test
-  void initialize() throws IOException {
+  void initialize() throws IOException, URISyntaxException, InterruptedException {
     WaitForAsyncUtils.waitForFxEvents();
 
     TableView tb = controller.getReceiptTable();
@@ -159,7 +162,7 @@ class ReceiptControllerTest extends ApplicationTest {
    * @throws IOException If there is an issue with input/output operations.
    */
   @Test
-  void selectedReceiptDisplay() throws IOException {
+  void selectedReceiptDisplay() throws IOException, URISyntaxException, InterruptedException {
     WaitForAsyncUtils.waitForFxEvents();
     TableView tb = controller.getReceiptTable();
 

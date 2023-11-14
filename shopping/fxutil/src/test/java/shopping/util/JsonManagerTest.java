@@ -8,7 +8,7 @@ public class JsonManagerTest {
     //Paths to Item.json and Receipt.json, and instance of JsonManager\\
     private JsonManager manager;
     private String testItemPath = "/fxutil/src/main/resources/shopping/util/Item.json";
-    private String testReceiptPath = "/fxutil/src/main/resources/shopping/util/Receipt.json";
+    private String testReceiptPath = "/shopping/fxutil/src/main/resources/shopping/util/Receipt.json";
 
     @BeforeEach
     public void setUp(){

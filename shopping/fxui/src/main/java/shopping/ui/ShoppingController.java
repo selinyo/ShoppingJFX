@@ -70,10 +70,14 @@ public class ShoppingController {
   //Instance of ShoppingCart.java and JsonManager.java\\
   private ShoppingCart cart = new ShoppingCart();
   private final JsonManager manager = new JsonManager();
-	private final RestApiAccess access = new RestApiAccess();
 
-	public ShoppingController() throws IOException {
-	}
+  public void setBoolean(Boolean bool) {
+    this.bool = bool;
+  }
+
+  public Boolean getBoolean() {
+    return this.bool;
+  }
 
   //Setters and getters\\
   public void setCart(final ShoppingCart cart) {
@@ -104,6 +108,8 @@ public class ShoppingController {
     return manager;
   }
 
+  public Boolean bool;
+
   /**
    * Reads items from Item.JSON and displays them in the UI.
    *
@@ -112,12 +118,25 @@ public class ShoppingController {
    */
   @FXML
   public void displayItems() throws IOException, URISyntaxException, InterruptedException {
-    manager.getSerializer().setCartHash(manager.getDeserializer()
-            .getItemList(new File(currentDirectory + receiptPath)));
+    RestApiAccess access = new RestApiAccess();
+    System.out.println(getBoolean());
 
-        List<Item> itemList = List.of(access.getDisplayItems("/items"));
+    List<Item> itemList;
+    if(!getBoolean()){
+      manager.getSerializer().setCartHash(manager.getDeserializer()
+              .getItemList(new File(new File(currentDirectory).getParent() + "/fxutil/src/main/resources/shopping/util/Item.json")));
+      ItemDeserializer deserializer = manager.getDeserializer();
+
+      itemList = List.of(deserializer.getItems(
+              new File(currentDirectory + itemPath)));
+    }else{
+      itemList = List.of(access.getDisplayItems("/items"));
+    }
+
+
 
     int y = 1;
+
 
     for (Item x : itemList) {
       Pane itemPane = createItemPane(x);
@@ -314,14 +333,23 @@ public class ShoppingController {
    * @throws IOException when there is an issue loading the Receipt.fxml file.
    */
   public void changeWindow() throws IOException {
+    Boolean bool = getBoolean();
+    System.out.println( "CONTROLLER SHOPPING" + bool);
     FXMLLoader fxmlLoader = new FXMLLoader(getClass()
             .getResource("Receipt.fxml"));
+    System.out.println("FXMLLOADER LOAD");
     Parent root = fxmlLoader.load();
+    System.out.println("PARENT LOADED");
     ReceiptController controller = fxmlLoader.getController();
+    System.out.println("CONTROLLERL LOADED");
+    controller.setBoolean(bool);
+    System.out.println( "CONTROLLER RECEIPT" + controller.getBoolean());
+
     Scene scene = new Scene(root);
     Stage stage = (Stage) historyButton.getScene().getWindow();
     stage.setScene(scene);
     stage.show();
+
     controller.setNewCart(this.getCart());
   }
 
@@ -333,8 +361,15 @@ public class ShoppingController {
      * Refreshes tableview after purchase.
      */
     public void checkout() throws IOException, URISyntaxException, InterruptedException {
-        if (!getCart().getItems().isEmpty()) {
+      RestApiAccess access = new RestApiAccess();
+
+      if (!getCart().getItems().isEmpty()) {
+          if(!getBoolean()){
+            manager.getSerializer().writeToFile(cart,
+                    new File(currentDirectory + receiptPath));
+          }else{
             access.putReceipts("/receipt", cart);
+          }
             Alert a = new Alert(Alert.AlertType.INFORMATION);
             a.setTitle("Payment complete");
             a.setHeaderText("Thank you for the purchase!");
@@ -361,8 +396,14 @@ public class ShoppingController {
    * @throws URISyntaxException when there is an issue with the URI syntax.
    */
   public void sortChoice() throws IOException, URISyntaxException, InterruptedException {
-
-      List<Item> unsortedList = new ArrayList<>(List.of(access.getDisplayItems("/item")));
+    RestApiAccess access = new RestApiAccess();
+    List<Item> unsortedList;
+    if(!getBoolean()){
+      ItemDeserializer deserializer = new ItemDeserializer();
+      unsortedList = new ArrayList<>(List.of(deserializer.getItems(new File(currentDirectory + receiptPath))));
+    }else{
+     unsortedList = new ArrayList<>(List.of(access.getDisplayItems("/item")));
+    }
 
     String selectedItem = sortComboBox.getSelectionModel().getSelectedItem();
 
