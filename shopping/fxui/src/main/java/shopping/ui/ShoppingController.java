@@ -8,6 +8,9 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+
+import javafx.application.Platform;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Cursor;
@@ -28,8 +31,8 @@ import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import shopping.core.Item;
 import shopping.core.ShoppingCart;
-import shopping.json.ItemDeserializer;
 import shopping.util.JsonManager;
+import shopping.util.RestApiAccess;
 
 /**
  * Controller for managing and displaying items in application.
@@ -37,6 +40,7 @@ import shopping.util.JsonManager;
 public class ShoppingController {
 
   //Attributes\\
+
   @FXML
   private FlowPane shopContent;
   @FXML
@@ -65,12 +69,6 @@ public class ShoppingController {
   private Pane descPane;
 
   //Path to current directory, Item.json and Receipt.json\\
-  private static final String currentDirectory = new File(
-          System.getProperty("user.dir")).getParent();
-  private static final String itemPath =
-          "/fxutil/src/main/resources/shopping/util/Item.json";
-  private static final String receiptPath =
-          "/fxutil/src/main/resources/shopping/util/Receipt.json";
 
   //Instance of ShoppingCart.java and JsonManager.java\\
   private ShoppingCart cart = new ShoppingCart();
@@ -105,8 +103,6 @@ public class ShoppingController {
     return manager;
   }
 
-  //--------Methods--------\\
-
   /**
    * Reads items from Item.JSON and displays them in the UI.
    *
@@ -114,20 +110,20 @@ public class ShoppingController {
    * @throws URISyntaxException when there is an issue with the URI syntax.
    */
   @FXML
-  public void displayItems() throws IOException, URISyntaxException {
-    manager.getSerializer().setCartHash(manager.getDeserializer()
-            .getItemList(new File(currentDirectory + receiptPath)));
-    ItemDeserializer deserializer = manager.getDeserializer();
+  public void displayItems() throws IOException, URISyntaxException, InterruptedException {
 
-    List<Item> itemList = List.of(deserializer.getItems(
-            new File(currentDirectory + itemPath)));
+    RestApiAccess access = new RestApiAccess();
+    List<Item> itemList = List.of(access.getDisplayItems("/items"));
 
 
     for (Item x : itemList) {
-      Pane itemPane = createItemPane(x);
-      shopContent.getChildren().add(itemPane);
+      Pane itemPane;
+        itemPane = createItemPane(x);
+        shopContent.getChildren().add(itemPane);
     }
-  }
+  };
+
+
 
   /**
    * Generates new Pane with
@@ -244,7 +240,8 @@ public class ShoppingController {
    */
   private void updateDescPane(Item x) throws MalformedURLException, URISyntaxException {
     String urlString = x.getUrl();
-    URL resourceUrl = new URL(getClass().getResource("/shopping/images/") + urlString);
+    URL resourceUrl = new URL(getClass()
+            .getResource("/shopping/images/")+urlString);
     String mainPath = resourceUrl.toURI().toString();
     descImage.setImage(new Image(mainPath));
     descText.setText(x.getName() + "\n" + x.getPrice() + "kr"
@@ -304,36 +301,38 @@ public class ShoppingController {
     stage.setScene(scene);
     stage.show();
     controller.setNewCart(this.getCart());
+
   }
 
-  /**
-   * Generates a new ShoppingCart and writes items in current cart to Receipt.json.
-   * Refreshes tableview after purchase.
-   *
-   * @throws IOException when there is an issue writing to the JSON file.
-   */
-  public void checkout() throws IOException {
-    if (!getCart().getItems().isEmpty()) {
-      Alert a = new Alert(Alert.AlertType.INFORMATION);
-      a.setTitle("Payment complete");
-      a.setHeaderText("Thank you for the purchase!");
-      a.setContentText("Click " + "\"Shopping history\"" + " to see previous receipt");
-      a.show();
-      ShoppingCart payCart = new ShoppingCart();
-      manager.getSerializer().writeToFile(cart,
-              new File(currentDirectory + receiptPath));
-      cart = payCart;
-    } else {
-      Alert a2 = new Alert(Alert.AlertType.WARNING);
-      a2.setTitle("Cart is empty");
-      a2.setHeaderText("Cannot complete purchase because cart is empty");
-      a2.setContentText("");
-      a2.show();
+    /**
+     * Generates a new ShoppingCart
+     * and writes items in current cart to Receipt.json.
+     * Throws information alert after completed purchase.
+     * Throws warning alert if trying to purchase an empty cart.
+     * Refreshes tableview after purchase.
+     */
+    public void checkout() throws IOException, URISyntaxException, InterruptedException {
+        RestApiAccess access = new RestApiAccess();
+      if (!getCart().getItems().isEmpty()) {
+            access.putReceipts("/receipt", cart);
+            Alert a = new Alert(Alert.AlertType.INFORMATION);
+            a.setTitle("Payment complete");
+            a.setHeaderText("Thank you for the purchase!");
+            a.setContentText("Click " + "\"Shopping history\"" + " to see previous receipt");
+            a.show();
+					cart = new ShoppingCart();
+        } else {
+            Alert a2 = new Alert(Alert.AlertType.WARNING);
+            a2.setTitle("Cart is empty");
+            a2.setHeaderText("Cannot complete purchase because cart is empty");
+            a2.setContentText("");
+            a2.show();
+        }
+
+        cartTable.setItems(cart.getItems());
+        cartTable.refresh();
+        sumLabel.setText("0.00");
     }
-    cartTable.setItems(cart.getItems());
-    cartTable.refresh();
-    sumLabel.setText("0.00");
-  }
 
   /**
    * Sorts the item list based on the selected sorting criteria.
@@ -341,11 +340,10 @@ public class ShoppingController {
    * @throws IOException when there is an issue reading the item data.
    * @throws URISyntaxException when there is an issue with the URI syntax.
    */
-  public void sortChoice() throws IOException, URISyntaxException {
-    ItemDeserializer deserializer = manager.getDeserializer();
-    File itemFile = new File(currentDirectory + itemPath);
-    Item[] itemsArray = deserializer.getItems(itemFile);
-    List<Item> unsortedList = new ArrayList<>(List.of(itemsArray));
+  public void sortChoice() throws IOException, URISyntaxException, InterruptedException {
+    RestApiAccess access = new RestApiAccess();
+    List<Item> unsortedList = new ArrayList<>(List.of(access.getDisplayItems("/items")));
+
 
     String selectedItem = sortComboBox.getSelectionModel().getSelectedItem();
 

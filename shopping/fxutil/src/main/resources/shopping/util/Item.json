@@ -2,10 +2,10 @@
   {"id":1,"name":"White shirt","price":200.0,"url":"Item1.jpeg","description":"White classic shirt Cut from soft and fluid cotton for a classic and spacious fit.\nThis shirt is finished with single cuffs, mother of pearl buttons and a cut away collar."},
   {"id":2,"name":"Jeans","price":100.0,"url":"Item2.jpeg","description":"Crafted with 100% organic cotton, our Ryder Jeans are cut a relaxed, baggy fit.\nWith five pockets and the traditional jacron logo at the back.\nThey're perfect for those who prefer retro jeans for a '90s look."},
   {"id":3,"name":"B. loafers","price":300.0,"url":"Item3.jpeg","description":"Loafer in goatskin. For a chic look. \nMade in Italy"},
-  {"id":4,"name":"Red dress","price":450.00,"url":"Item4.JPG","description":"This double-lined silhouette is made to hug your body and offer a snatched, smoothed look. \nFits true to size."},
+  {"id":4,"name":"Red dress","price":450.00,"url":"Item4.jpeg","description":"This double-lined silhouette is made to hug your body and offer a snatched, smoothed look. \nFits true to size."},
   {"id":4,"name":"Blue skirt","price":200.00,"url":"Item5.jpeg","description":"Black striped mini skirt with built in shorts inside and two pockets on the side. \nFabrics: 68% polyester , 30% viscose, 2% elastan. Measurements: 10 (25 cm) length, 30 (76 cm) waist."},
-  {"id":4,"name":"Y. sweater","price":150.00,"url":"Item6.JPG","description":"Lightweight soft, wide neck sweater with raw hem. \nFabrics: 100% Cotton."},
-  {"id":4,"name":"G. gloves","price":70.00,"url":"Item7.JPG","description":"Knit wool gloves. \nFabrics: 65% acrylic, 30% wool, 5% spandex."},
-  {"id":4,"name":"T. beanie","price":100.00,"url":"Item8.JPG","description":"A classic beanie that's perfect for wintry weather.\nThe Walter Cotton Beanie arrives in a stretchy wide rib, and features a small brand label on the brim. \n100% Cotton."},
-  {"id":4,"name":"C. scarf","price":170.00,"url":"Item9.JPG","description":"Stole in cashmere (100% cashmere).\nOur iconic double-sided pure cashmere. \nMade in Great Britain.\nDimensions: 70 x 175 cm."}
+  {"id":4,"name":"Y. sweater","price":150.00,"url":"Item6.jpeg","description":"Lightweight soft, wide neck sweater with raw hem. \nFabrics: 100% Cotton."},
+  {"id":4,"name":"G. gloves","price":70.00,"url":"Item7.jpeg","description":"Knit wool gloves. \nFabrics: 65% acrylic, 30% wool, 5% spandex."},
+  {"id":4,"name":"T. beanie","price":100.00,"url":"Item8.jpeg","description":"A classic beanie that's perfect for wintry weather.\nThe Walter Cotton Beanie arrives in a stretchy wide rib, and features a small brand label on the brim. \n100% Cotton."},
+  {"id":4,"name":"C. scarf","price":170.00,"url":"Item9.jpeg","description":"Stole in cashmere (100% cashmere).\nOur iconic double-sided pure cashmere. \nMade in Great Britain.\nDimensions: 70 x 175 cm."}
 ]

@@ -144,11 +144,10 @@ class ShoppingControllerTest extends ApplicationTest {
 
     WaitForAsyncUtils.waitForFxEvents();
 
-    for (Item i : items) {
-      String itemUrl = i.getUrl().replace(".", "");
+    for (Item x : items) {
+      String itemUrl = x.getUrl().replace(".", "");
       Node img = lookup("#" + itemUrl).query();
       WaitForAsyncUtils.waitForFxEvents();
-      clickOn(img);
       WaitForAsyncUtils.waitForFxEvents();
       assertEquals(itemUrl, img.getId());
     }
@@ -160,10 +159,10 @@ class ShoppingControllerTest extends ApplicationTest {
   @Test
   void addButtonHandler() {
     WaitForAsyncUtils.waitForFxEvents();
-    clickOn("#1");
+    clickOn("#3");
     WaitForAsyncUtils.waitForFxEvents();
     verifyThat("#cartTable",
-            TableViewMatchers.containsRow("Black Boots", 50.00));
+            TableViewMatchers.containsRow("B. loafers", 300.00));
   }
 
   /**
@@ -211,7 +210,7 @@ class ShoppingControllerTest extends ApplicationTest {
    * and checking the item count after checkout.
    */
   @Test
-  void checkout() {
+  void checkout() throws IOException, URISyntaxException, InterruptedException {
     WaitForAsyncUtils.waitForFxEvents();
     clickOn("#2");
     clickOn("#3");
