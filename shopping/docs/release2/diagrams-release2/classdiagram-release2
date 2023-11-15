@@ -1,0 +1,121 @@
+@startuml
+
+!theme plain
+top to bottom direction
+skinparam linetype ortho
+
+class Item {
+  + Item(int, String, Double, String, String): 
+  + Item(): 
+  - price: Double
+  - id: int
+  - name: String
+  - description: String
+  - url: String
+  + priceToString(): String
+
+}
+class ItemDeserializer {
+  + ItemDeserializer(): 
+  - itemPath: String
+  - itemMapper: ObjectMapper
+  - cartMap: Map<LocalDateTime, List<Item>>
+  - timeCheckout: LocalDateTime
+  - itemList: List<Item>
+  - receiptPath: String
+  + deserializeKey(String, DeserializationContext): LocalDateTime
+}
+class ItemSerializer {
+  + ItemSerializer(): 
+  - itemMapper: ObjectMapper
+  - itemPath: String
+  - cartHash: Map<LocalDateTime, List<Item>>
+  - timeCheckout: LocalDateTime
+  - receiptPath: String
+  - itemList: List<Item>
+  + setCartHash(Map<LocalDateTime, List<Item>>): void
+  + writeToFile(ShoppingCart, File): void
+}
+class JsonManager {
+  + JsonManager(): 
+  - serializer: ItemSerializer
+  - deserializer: ItemDeserializer
+}
+class ReceiptController {
+  + ReceiptController(): 
+  ~ manager: JsonManager
+  - receiptPath: String
+  - returnButton: Button
+  + receiptTableSum: TableColumn
+  + dateField: Text
+  - timeList: ObservableList<LocalDateTime>
+  + receiptTable: TableView
+  ~ itemdes: ItemDeserializer
+  ~ reciptFile: File
+  + selectedReceiptTable: TableView
+  + selectedReceiptName: TableColumn
+  + selectedReceiptPrice: TableColumn
+  + receiptTableDate: TableColumn
+  + sumField: Text
+  - currentDirectory: String
+  - newCart: ShoppingCart
+  + functionInitialize(): void
+  + initialize(): void
+  + selectedReceiptDisplay(ShoppingCart): void
+}
+class ShoppingCart {
+  + ShoppingCart(): 
+  - items: ObservableList<Item>
+  - date: LocalDateTime
+  - sumPrice: Double
+  + addItems(Item): void
+  + cartItemsAsString(): String
+  + removeItems(Item): void
+}
+class ShoppingController {
+  + ShoppingController(): 
+  - descCloseButton: Button
+  - currentDirectory: String
+  + sumLabel: Text
+  - priceCartColumn: TableColumn<Item, Double>
+  - descText: Text
+  - sortComboBox: ComboBox<String>
+  - shopContent: FlowPane
+  - manager: JsonManager
+  + deleteButton: Button
+  - itemPath: String
+  - cart: ShoppingCart
+  - itemCartColumn: TableColumn<Item, String>
+  - receiptPath: String
+  - descImage: ImageView
+  + cartTable: TableView<Item>
+  + historyButton: Button
+  - descPane: Pane
+  + cartButton: Button
+  + changeWindow(): void
+  + displayItems(): void
+  - updateDescPane(Item): void
+  - closeDescPane(): void
+  + addButtonHandler(Item): void
+  + delete(): void
+  + sortChoice(): void
+  - createImageLabel(Item): Label
+  - createPriceLabel(Item): Label
+  - addToCartButton(Item): Button
+  - createItemImageView(Item): ImageView
+  + checkout(): void
+  + displaySorted(List<Item>): void
+  + createItemPane(Item): Pane
+}
+
+ItemDeserializer   "1" *-[#595959,plain]-> "itemList\n*" Item               
+ItemSerializer     "1" *-[#595959,plain]-> "itemList\n*" Item               
+JsonManager        "1" *-[#595959,plain]-> "deserializer\n1" ItemDeserializer   
+JsonManager        "1" *-[#595959,plain]-> "serializer\n1" ItemSerializer     
+ReceiptController  "1" *-[#595959,plain]-> "itemdes\n1" ItemDeserializer   
+ReceiptController  "1" *-[#595959,plain]-> "manager\n1" JsonManager        
+ReceiptController  "1" *-[#595959,plain]-> "newCart\n1" ShoppingCart       
+ShoppingCart       "1" *-[#595959,plain]-> "items\n*" Item               
+ShoppingController "1" *-[#595959,plain]-> "manager\n1" JsonManager        
+ShoppingController "1" *-[#595959,plain]-> "cart\n1" ShoppingCart       
+@enduml
