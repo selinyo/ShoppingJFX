@@ -22,7 +22,6 @@ import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import shopping.core.Item;
 import shopping.core.ShoppingCart;
-import shopping.json.ItemDeserializer;
 import shopping.util.RestApiAccess;
 
 /**
@@ -53,8 +52,10 @@ public class ReceiptController {
   //Instance of other classes\\
   private ShoppingCart newCart;
 
-  private Boolean bool;
+  RestApiAccess access = new RestApiAccess();
 
+	public ReceiptController() throws IOException {
+	}
 
 	//Getters and setters\\
   public TableView getReceiptTable() {
@@ -72,33 +73,14 @@ public class ReceiptController {
   public ShoppingCart setNewCart(ShoppingCart cart) {
     return newCart = cart;
   }
+
   public Map<LocalDateTime, List<Item>> getMap() throws IOException, URISyntaxException, InterruptedException {
-    RestApiAccess access = new RestApiAccess();
-    if(!this.getBoolean()) {
-      ItemDeserializer itemdes = new ItemDeserializer();
-      final String currentDirectory = new File(System.getProperty("user.dir")).getParent();
-      final String receiptPath = "/fxutil/src/main/resources/shopping/util/Receipt.json";
-      final File reciptFile = new File(currentDirectory + receiptPath);
-      return itemdes.getItemList(reciptFile);
-    } else {
       return access.getReceipts("/receipt");
   }
-}
-
-  public void setBoolean(Boolean bool) {
-    this.bool = bool;
-  }
-
-  public Boolean getBoolean() {
-    return this.bool;
-  }
-
-  //Path to current directory, Receipt.json and full filepath\\
 
 
   //Empty list
   private ObservableList<LocalDateTime> timeList = FXCollections.observableArrayList();
-
 
   /**
    * Initializes the receipt management view.
@@ -107,16 +89,10 @@ public class ReceiptController {
    * @throws IOException If there is an issue with input/output operations.
    */
   public void initialize() throws IOException, URISyntaxException, InterruptedException {
-    Platform.runLater(() -> {
-      timeList.clear();
-      try {
         timeList.addAll(getMap().keySet());
-      } catch (IOException | URISyntaxException | InterruptedException e) {
-        throw new RuntimeException(e);
-      }
 
         ObservableList<ShoppingCart> receipts = FXCollections.observableArrayList();
-      try {
+
         for (LocalDateTime x : getMap().keySet()) {
           ObservableList<Item> itemz = FXCollections.observableArrayList(getMap().get(x));
           ShoppingCart purchased = new ShoppingCart();
@@ -124,10 +100,8 @@ public class ReceiptController {
           purchased.setItemList(itemz);
           receipts.add(purchased);
         }
-      } catch (IOException | URISyntaxException | InterruptedException e) {
-        throw new RuntimeException(e);
-      }
-        receiptTableDate.setCellValueFactory(new PropertyValueFactory<LocalDateTime, Double>("date"));
+
+      receiptTableDate.setCellValueFactory(new PropertyValueFactory<LocalDateTime, Double>("date"));
       receiptTableSum.setCellValueFactory(new PropertyValueFactory<LocalDateTime, Double>("sumPrice"));
       receiptTable.setItems(receipts);
 
@@ -152,9 +126,11 @@ public class ReceiptController {
       });
       dateField.setText("Date: " + selectedReceipt.getDate());
       sumField.setText(String.valueOf(selectedReceipt.getSumPrice()));
-      selectedReceiptTable.refresh();});
+      selectedReceiptTable.refresh();
 
-  }
+  };
+
+
 
   /**
    * Displays a selected receipt's details in the user interface.
@@ -189,7 +165,6 @@ public class ReceiptController {
     stage.show();
     controller.setCart(this.getNewCart());
     controller.displayItems();
-    controller.setBoolean(this.getBoolean());
 
     TableView tableView = controller.getCartTable();
     TableColumn itemCartColumn = controller.getItemCartColumn();

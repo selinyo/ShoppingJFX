@@ -20,8 +20,9 @@ import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
-  /**
+/**
 * Using Synchronous Connections the class allows for the client
 * and server to communicate and effectively change and load
 * content JSON files and make subsequent Objects in different class
@@ -34,7 +35,7 @@ public class RestApiAccess {
   ItemSerializer serializer = manager.getSerializer();
 
   ItemDeserializer deserializer = manager.getDeserializer();
-  private static final String currentDirectory = System.getProperty("user.dir");
+  private static final String currentDirectory = new File(System.getProperty("user.dir")).getParent();
   private static final String itemPath = "/shopping/fxutil/src/main/resources/shopping/util/Item.json";
 
 
@@ -156,13 +157,22 @@ public class RestApiAccess {
 
 
     public void putReceipts(String endPoint, ShoppingCart cart) throws IOException, URISyntaxException, InterruptedException {
-      Map<LocalDateTime, List<Item>> map = deserializer
-              .getItemList(
-                      new File(currentDirectory +  deserializer.getReceiptPath()));
-      serializer.setCartHash(map);
-      serializer.writeToFile(cart,
-              new File(currentDirectory +  deserializer.getReceiptPath()));
-
+      Map<LocalDateTime, List<Item>> map;
+      if(Objects.equals(endPoint, "/receipt")) {
+        map = deserializer
+                .getItemList(
+                        new File(currentDirectory + deserializer.getReceiptPath()));
+        serializer.setCartHash(map);
+        serializer.writeToFile(cart,
+                new File(currentDirectory + deserializer.getReceiptPath()));
+      }  else {
+        map = deserializer
+                .getItemList(
+                        new File(currentDirectory + "/fxutil/src/main/resources/shopping/util/ReceiptTest.json"));
+        serializer.setCartHash(map);
+        serializer.writeToFile(cart,
+                new File(currentDirectory + "/fxutil/src/main/resources/shopping/util/ReceiptTest.json"));
+      }
       String cartJson = deserializer.writeMapToString(map);
       HttpRequest putReq = HttpRequest.newBuilder()
               .uri(new URI(this.httpDomain + endPoint))

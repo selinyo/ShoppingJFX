@@ -35,7 +35,8 @@
      return service.getDisplayItems();
     }
 
-   @PutMapping("/receipt")
+
+      @PutMapping("/receipt")
     public void updateReceiptList(@RequestBody ShoppingCart cart) throws IOException, InterruptedException {
         System.out.println("The Receipt has been UPDATED");
         service.writeReceipt(cart);
@@ -50,5 +51,17 @@
         service.writeItemList(items);
       }
 
- }
+      @GetMapping("/testReceipt")
+      public Map<LocalDateTime, List<Item>> getTestReceipt() throws IOException, InterruptedException {
+        System.out.println("The Receipt has been GETTED");
+        return service.getTestReceiptMap();
+      }
+
+      @PutMapping("/testReceipt")
+      public void updateTestReceipt(@RequestBody ShoppingCart cart) throws IOException, InterruptedException {
+        System.out.println("The Receipt has been UPDATED");
+        service.writeTestReceipt(cart);
+      }
+
+    }
 

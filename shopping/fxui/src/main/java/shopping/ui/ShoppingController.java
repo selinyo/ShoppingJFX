@@ -31,7 +31,6 @@ import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import shopping.core.Item;
 import shopping.core.ShoppingCart;
-import shopping.json.ItemDeserializer;
 import shopping.util.JsonManager;
 import shopping.util.RestApiAccess;
 
@@ -41,7 +40,7 @@ import shopping.util.RestApiAccess;
 public class ShoppingController {
 
   //Attributes\\
-  private Boolean bool;
+
   @FXML
   private FlowPane shopContent;
   @FXML
@@ -70,24 +69,10 @@ public class ShoppingController {
   private Pane descPane;
 
   //Path to current directory, Item.json and Receipt.json\\
-  private static final String currentDirectory = (
-          System.getProperty("user.dir"));
-  private static final String itemPath =
-          "/fxutil/src/main/resources/shopping/util/Item.json";
-  private static final String receiptPath =
-          "/fxutil/src/main/resources/shopping/util/Receipt.json";
 
   //Instance of ShoppingCart.java and JsonManager.java\\
   private ShoppingCart cart = new ShoppingCart();
   private final JsonManager manager = new JsonManager();
-
-  public void setBoolean(Boolean bool) {
-    this.bool = bool;
-  }
-
-  public Boolean getBoolean() {
-    return this.bool;
-  }
 
   //Setters and getters\\
   public void setCart(final ShoppingCart cart) {
@@ -126,38 +111,19 @@ public class ShoppingController {
    */
   @FXML
   public void displayItems() throws IOException, URISyntaxException, InterruptedException {
-    Platform.runLater(() -> {
 
-    List<Item> itemList;
-    if (!getBoolean()) {
-      try {
-          itemList = List.of(manager.getDeserializer().getItems(
-                  (new File(new File(currentDirectory).getParent() + itemPath))));
-        } catch (IOException e) {
-          throw new RuntimeException(e);
-        }
-      } else {
-        try {
-          RestApiAccess access = new RestApiAccess();
-          System.out.println(access);
-          itemList = List.of(access.getDisplayItems("/items"));
-          System.out.println(itemList);
-        } catch (IOException | URISyntaxException | InterruptedException e) {
-          throw new RuntimeException(e);
-        }
-      }
+    RestApiAccess access = new RestApiAccess();
+    List<Item> itemList = List.of(access.getDisplayItems("/items"));
 
-      for (Item x : itemList) {
-        Pane itemPane;
-        try {
-          itemPane = createItemPane(x);
-        } catch (URISyntaxException | IOException e) {
-          throw new RuntimeException(e);
-        }
-          shopContent.getChildren().add(itemPane);
-      }});
 
-  }
+    for (Item x : itemList) {
+      Pane itemPane;
+        itemPane = createItemPane(x);
+        shopContent.getChildren().add(itemPane);
+    }
+  };
+
+
 
   /**
    * Generates new Pane with
@@ -326,7 +292,6 @@ public class ShoppingController {
    * @throws IOException when there is an issue loading the Receipt.fxml file.
    */
   public void changeWindow() throws IOException {
-    Boolean bool = this.getBoolean();
     FXMLLoader fxmlLoader = new FXMLLoader(getClass()
             .getResource("Receipt.fxml"));
     Parent root = fxmlLoader.load();
@@ -335,9 +300,8 @@ public class ShoppingController {
     Stage stage = (Stage) historyButton.getScene().getWindow();
     stage.setScene(scene);
     stage.show();
-
     controller.setNewCart(this.getCart());
-    controller.setBoolean(bool);
+
   }
 
     /**
@@ -350,12 +314,7 @@ public class ShoppingController {
     public void checkout() throws IOException, URISyntaxException, InterruptedException {
         RestApiAccess access = new RestApiAccess();
       if (!getCart().getItems().isEmpty()) {
-          if(!getBoolean()){
-            manager.getSerializer().writeToFile(cart, new File(
-                    new File(currentDirectory).getParent() + receiptPath));
-          }else{
             access.putReceipts("/receipt", cart);
-          }
             Alert a = new Alert(Alert.AlertType.INFORMATION);
             a.setTitle("Payment complete");
             a.setHeaderText("Thank you for the purchase!");
@@ -383,13 +342,8 @@ public class ShoppingController {
    */
   public void sortChoice() throws IOException, URISyntaxException, InterruptedException {
     RestApiAccess access = new RestApiAccess();
-    List<Item> unsortedList;
-    if(!getBoolean()){
-      ItemDeserializer deserializer = new ItemDeserializer();
-      unsortedList = new ArrayList<>(List.of(deserializer.getItems(new File(currentDirectory + receiptPath))));
-    }else{
-     unsortedList = new ArrayList<>(List.of(access.getDisplayItems("/items")));
-    }
+    List<Item> unsortedList = new ArrayList<>(List.of(access.getDisplayItems("/items")));
+
 
     String selectedItem = sortComboBox.getSelectionModel().getSelectedItem();
 

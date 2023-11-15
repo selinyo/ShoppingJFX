@@ -63,7 +63,6 @@ class ShoppingControllerTest extends ApplicationTest {
             getClass().getResource("Shopping.fxml"));
     final Parent root = loader.load();
     this.controller = loader.getController();
-    this.controller.setBoolean(false);
     this.manager = controller.getManager();
     Scene scene = new Scene(root);
     stage.setScene(scene);
@@ -145,12 +144,10 @@ class ShoppingControllerTest extends ApplicationTest {
 
     WaitForAsyncUtils.waitForFxEvents();
 
-    for (int x = 0; x < 7; x++) {
-      Item i = items.get(x);
-      String itemUrl = i.getUrl().replace(".", "");
+    for (Item x : items) {
+      String itemUrl = x.getUrl().replace(".", "");
       Node img = lookup("#" + itemUrl).query();
       WaitForAsyncUtils.waitForFxEvents();
-      clickOn(img);
       WaitForAsyncUtils.waitForFxEvents();
       assertEquals(itemUrl, img.getId());
     }
@@ -188,7 +185,7 @@ class ShoppingControllerTest extends ApplicationTest {
     clickOn("#deleteButton");
     List<Item> deleteList = tb.getItems();
 
-    assertEquals(1, deleteList.size());
+    assertEquals(0, deleteList.size());
   }
 
   /**

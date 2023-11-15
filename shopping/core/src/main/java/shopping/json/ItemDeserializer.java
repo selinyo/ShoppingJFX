@@ -38,10 +38,10 @@ public class ItemDeserializer extends KeyDeserializer {
   private final ObjectMapper itemMapper = new ObjectMapper();
 
   //Paths to Item.json and Receipt.json\\
-  private static final  String itemPath = "/shopping/fxutil/target/classes/shopping/util/Item.json";
+  private static final  String itemPath = "/fxutil/target/classes/shopping/util/Item.json";
 
   private static final  String receiptPath =
-          "/shopping/fxutil/src/main/resources/shopping/util/Receipt.json";
+          "/fxutil/src/main/resources/shopping/util/Receipt.json";
 
   //Getters\\
   public String getReceiptPath() {

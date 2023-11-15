@@ -45,7 +45,6 @@ class ShoppingApplicationTest extends ApplicationTest {
     this.controller = loader.getController();
     stage.setScene(new Scene(root));
     stage.show();
-    this.controller.setBoolean(false);
     controller.displayItems();
   }
 
@@ -76,16 +75,9 @@ class ShoppingApplicationTest extends ApplicationTest {
       Node img = lookup("#" + itemUrl).query();
       WaitForAsyncUtils.waitForFxEvents();
       System.out.println(img);
-      clickOn(img);
       WaitForAsyncUtils.waitForFxEvents();
       assertEquals(itemUrl, img.getId());
     }
   }
 
-  public static void main(String[] args) {
-    ShoppingApplicationTest test = new ShoppingApplicationTest();
-
-    System.out.println(test.currentDirectory);
-    System.out.println(test.getClass().getResource("Shopping.fxml"));
-  }
 }

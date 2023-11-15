@@ -48,7 +48,6 @@ class ReceiptControllerTest extends ApplicationTest {
     final FXMLLoader loader = new FXMLLoader(getClass().getResource("Receipt.fxml"));
     final Parent root = loader.load();
     this.controller = loader.getController();
-    controller.setBoolean(false);
     stage.setScene(new Scene(root));
     stage.show();
 

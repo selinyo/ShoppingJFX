@@ -1,5 +1,6 @@
 package shopping.ui;
 
+import java.io.File;
 import java.io.IOException;
 import java.net.URISyntaxException;
 import javafx.application.Application;
@@ -21,8 +22,8 @@ public class ShoppingApplication extends Application {
         stage.setScene(scene);
         stage.show();
         ShoppingController controller = (ShoppingController) fxmlLoader.getController();
-        controller.setBoolean(true);
         controller.displayItems();
+
     }
 
     public static void main(String[] args) {
