@@ -4,7 +4,11 @@ module shopping.fxui {
     requires javafx.base;
     requires shopping.core;
     requires shopping.fxutil;
+    requires com.fasterxml.jackson.databind;
+
+    requires java.net.http;
 
     opens shopping.ui to javafx.fxml, javafx.graphics,javafx.base;
+	  exports shopping.ui;
 
 }

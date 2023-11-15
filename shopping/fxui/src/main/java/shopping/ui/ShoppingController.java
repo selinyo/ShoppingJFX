@@ -219,10 +219,12 @@ public class ShoppingController {
   private ImageView createItemImageView(final Item x)
           throws URISyntaxException, IOException {
     String urlString = x.getUrl();
-    URL resourceUrl = new URL(getClass()
-            .getResource("/shopping/images/") + urlString);
+    System.out.println(urlString);
+    URL resourceUrl = getClass().getResource(urlString);
+    System.out.println(resourceUrl);
     String mainPath = resourceUrl.toURI().toString();
-    ImageView itemImage = new ImageView(mainPath);
+    System.out.println(mainPath);
+    ImageView itemImage = new ImageView(String.valueOf(resourceUrl));
     itemImage.setId(x.getUrl().replace(".", ""));
     itemImage.setFitWidth(175);
     itemImage.setFitHeight(175);
@@ -240,10 +242,11 @@ public class ShoppingController {
    */
   private void updateDescPane(Item x) throws MalformedURLException, URISyntaxException {
     String urlString = x.getUrl();
-    URL resourceUrl = new URL(getClass()
-            .getResource("/shopping/images/")+urlString);
+    URL resourceUrl = getClass().getResource(urlString);
+    System.out.println(resourceUrl);
     String mainPath = resourceUrl.toURI().toString();
-    descImage.setImage(new Image(mainPath));
+    System.out.println(mainPath);
+    descImage.setImage(new Image(String.valueOf(resourceUrl)));
     descText.setText(x.getName() + "\n" + x.getPrice() + "kr"
             + "\n\n" + x.getDescription());
     descPane.setVisible(true);
