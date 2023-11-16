@@ -12,11 +12,10 @@ There are primarily two ways to run the application, the first is locally from t
 
 ## Eclipse Che Run:
 To run the application, the user needs to be located in the **gr2306/shopping** directory. 
-Then, in the terminal, run the command `mvn clean install -DskipTests`. After the build is successful, the user should write the commands
-directory to `shopping/rest`. 
+Then, in the terminal, run the command `mvn clean install -DskipTests`. After the build is successful, the user should change directory to `shopping/rest`. 
 To run the Spring Boot Server, the command `mvn spring-boot:run` must be launched. Then, while the server is running, the user must split terminal into two and relocate back to **gr2306/shopping** in the second terminal. From there, execute the command `cd fxui` to change directory to the fxui module. 
-The application is then launched by running the command `mvn javafx:run`. 
-To run the tests, the user must still have the server running, change directory back to **gr2306/shopping** and then run the command `mvn test`. 
+The application is then launched by running the command `mvn javafx:run` in this terminal. 
+To run the tests, the user must still have the server running, change directory back to **gr2306/shopping** and then run the command `mvn test` in the second terminal. 
 The tests will only work if you have launched the springboot server from the **rest** directory beforehand. This also applies to checking unit test coverage with JaCoCo; the user must build the project as previously mentioned, and run the Springboot server. Then, the user must split the terminal and execute the command `mvn clean verify site` before `mvn test` in the second terminal to see the test coverage. The test coverage is found in the **site** file in **target** package that is generated for each module. Inside **site**, user must open **index.html** in the IDE or in a browser.
 
 ## Shippable Application Run:
