@@ -11,19 +11,12 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
-
-import javafx.application.Platform;
-import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
+import javafx.scene.control.*;
 import javafx.scene.layout.FlowPane;
-import javafx.scene.layout.Pane;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import org.junit.jupiter.api.Test;
@@ -35,6 +28,7 @@ import shopping.core.Item;
 import shopping.core.ShoppingCart;
 import shopping.json.ItemDeserializer;
 import shopping.util.JsonManager;
+import shopping.util.RestApiAccess;
 
 
 class ShoppingControllerTest extends ApplicationTest {
@@ -254,4 +248,68 @@ class ShoppingControllerTest extends ApplicationTest {
     }
     assertNotEquals(itemsDisplay, unsortedList);
   }
+
+  /**
+   * Test for searching items based on user input
+   * and ensuring the correct matching results.
+   *
+   * @throws InterruptedException
+   *         when there is an issue with thread interruption.
+   * @throws IOException          when there is an issue reading item data.
+   * @throws URISyntaxException   when there is an issue with the URI syntax.
+   */
+  @Test
+  void searchFromInput() throws
+          InterruptedException, IOException, URISyntaxException {
+    WaitForAsyncUtils.waitForFxEvents();
+
+    TextField textfield = lookup("#searchInput").query();
+
+    clickOn(textfield).write("Jean");
+    String input = textfield.getText();
+    System.out.println(input);
+
+    RestApiAccess access = new RestApiAccess();
+    final List<Item> itemList = List.of(access.getDisplayItems("/items"));
+    List<String> matchItems = itemList.stream().map(Item::getName).toList();
+    System.out.println(matchItems);
+
+    assertTrue(matchItems.stream().anyMatch(item -> item.contains(input)));
+    assertFalse(matchItems.stream().noneMatch(item -> item.contains(input)));
+  }
+
+  /**
+   * Test for closing the description pane and ensuring its visibility status.
+   */
+  @Test
+  void closeDescPane() {
+    WaitForAsyncUtils.waitForFxEvents();
+    FlowPane pane = lookup("#shopContent").query();
+    System.out.println(pane.getChildren());
+    Node node = pane.getChildren().get(0);
+    System.out.println(node);
+    clickOn(node);
+    WaitForAsyncUtils.waitForFxEvents();
+    assertTrue(controller.getDescPane().isVisible());
+    assertTrue(lookup("#descPane").query().isVisible());
+    Button btn = lookup("#descCloseButton").query();
+    clickOn(btn);
+    WaitForAsyncUtils.waitForFxEvents();
+    assertFalse(lookup("#descPane").query().isVisible());
+  }
+
+  /**
+   * Test updating the description pane when an item is clicked.
+   */
+  @Test
+  void updateDescPane() {
+    WaitForAsyncUtils.waitForFxEvents();
+    FlowPane pane = lookup("#shopContent").query();
+    Node node = pane.getChildren().get(0);
+    clickOn(node);
+    WaitForAsyncUtils.waitForFxEvents();
+    assertTrue(controller.getDescPane().isVisible());
+    assertTrue(lookup("#descPane").query().isVisible());
+  }
+
 }

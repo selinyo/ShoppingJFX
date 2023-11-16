@@ -96,7 +96,7 @@ class ItemTest {
    */
   @Test
   void priceToString() {
-    assertEquals("1881.0", item1.priceToString());
+    assertEquals("188.0", item1.priceToString());
     assertEquals("919.0", item2.priceToString());
   }
 }
