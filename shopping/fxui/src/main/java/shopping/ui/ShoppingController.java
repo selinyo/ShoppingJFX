@@ -49,6 +49,16 @@ public class ShoppingController {
   @FXML
   private Text sumLabel;
   /**
+   * Deletes selected item from cart.
+   */
+  @FXML
+  private Button deleteButton;
+  /**
+   * Triggers checkout() function.
+   */
+  @FXML
+  private Button cartButton;
+  /**
    * Switches scene to Receipt.fxml.
    */
   @FXML
@@ -198,7 +208,7 @@ public class ShoppingController {
    * @param x The item for which the pane is created.
    * @return The generated Pane.
    */
-  public Pane createItemPane(final Item x){
+  public Pane createItemPane(final Item x)  {
     Pane itemPane = new Pane();
 
     itemPane.setId(x.getName().replaceAll("\\s", ""));
@@ -277,7 +287,7 @@ public class ShoppingController {
    * @param x The item for which the ImageView is created.
    * @return The generated ImageView.
    */
-  private ImageView createItemImageView(final Item x){
+  private ImageView createItemImageView(final Item x) {
     String urlString = x.getUrl();
     URL resourceUrl = getClass().getResource(urlString);
     ImageView itemImage = new ImageView(String.valueOf(resourceUrl));
@@ -306,7 +316,14 @@ public class ShoppingController {
             + "\n\n" + x.getDescription());
     descPane.setVisible(true);
   }
-
+  /**
+   * Getter for descPane.
+   *
+   * @return descPane
+   */
+  public Pane getDescPane() {
+    return descPane;
+  }
   /**
    * Closes the description pane, when descCloseButton is clicked.
    */
@@ -428,7 +445,7 @@ public class ShoppingController {
    *
    * @param unsortedList The unsorted list of items.
    */
-  public void displaySorted(final List<Item> unsortedList){
+  public void displaySorted(final List<Item> unsortedList)  {
     shopContent.getChildren().clear();
     for (Item i : unsortedList) {
       Pane sortedPane = createItemPane(i);
