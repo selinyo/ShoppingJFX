@@ -10,17 +10,40 @@ import org.junit.jupiter.api.Test;
  */
 class ItemTest {
 
-  //Attributes\\
-  private Item item1;
-  private Item item2;
-  private ShoppingCart cart;
+  //Attributes
 
-  //Initialize test data\\
+  /**
+   * The first test item.
+   */
+  private Item item1;
+
+  /**
+   * The second test item.
+   */
+  private Item item2;
+
+  //Magic numbers
+
+  /**
+   * The default price for the first item.
+   */
+  private static final double ITEM_ID = 188.00;
+
+  /**
+   * The default price for the second item.
+   */
+  private static final double ITEM_ID2 = 919.00;
+
+  //Initialize test data
+
+  /**
+   * Sets up the test environment by initializing test data.
+   */
   @BeforeEach
   public void setUp() {
-    item1 = new Item(1, "GooGoo", 1881.00, "@", "hehfhf");
-    item2 = new Item(1, "GaaGaa", 919.00, "@", "siofdj");
-    cart = new ShoppingCart();
+    item1 = new Item(1, "GooGoo", ITEM_ID, "@", "hehfhf");
+    item2 = new Item(1, "GaaGaa", ITEM_ID2, "@", "siofdj");
+    ShoppingCart cart = new ShoppingCart();
     cart.addItems(item1);
     cart.addItems(item2);
   }
@@ -33,8 +56,8 @@ class ItemTest {
    */
   @Test
   void getPrice() {
-    assertEquals(1881, item1.getPrice());
-    assertEquals(919, item2.getPrice());
+    assertEquals(ITEM_ID, item1.getPrice());
+    assertEquals(ITEM_ID2, item2.getPrice());
   }
 
   /**

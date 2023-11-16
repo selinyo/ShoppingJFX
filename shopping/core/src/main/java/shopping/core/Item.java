@@ -1,41 +1,68 @@
 package shopping.core;
 
 /**
- * Core data of items in a ShoppingCart.
+ * Represents core data of items in a ShoppingCart.
  */
 public class Item {
 
-  //Attributes\\
+  //Attributes
+
+  /**
+   * The name of the item.
+   */
   private String name;
+
+  /**
+   * The description of the item.
+   */
   private String description;
+
+  /**
+   * The URL or path to the item's image.
+   */
   private String url;
+
+  /**
+   * The price of the item.
+   */
   private Double price;
+
+  /**
+   * The unique identifier for the item.
+   */
   private int id;
 
-  //Constructors\\
+  //Constructors
 
   /**
    * Constructs an Item object with the specified attributes.
    *
-   * @param id          The unique identifier for the item.
-   * @param name        The name of the item.
-   * @param price       The price of the item.
-   * @param url         The URL or path to the item's image.
-   * @param description The description of the item.
+   * @param idId          The unique identifier for the item.
+   * @param nameId        The name of the item.
+   * @param priceId       The price of the item.
+   * @param urlId         The URL or path to the item's image.
+   * @param descriptionId The description of the item.
    */
-  public Item(int id, String name, Double price, String url, String description) {
-    this.id = id;
-    this.name = name;
-    this.url = url;
-    this.price = price;
-    this.description = description;
+  public Item(final int idId,
+              final String nameId,
+              final Double priceId,
+              final String urlId,
+              final String descriptionId) {
+    this.id = idId;
+    this.name = nameId;
+    this.url = urlId;
+    this.price = priceId;
+    this.description = descriptionId;
   }
 
+  /**
+   * Default constructor for the Item class.
+   */
   public Item() {
     super();
   }
 
-  //Getters and setters\\
+  //Getters and setters
   /**
    * Returns the price of the item as a string representation.
    *

@@ -10,16 +10,32 @@ import javafx.collections.ObservableList;
  */
 public class ShoppingCart {
 
-  //Attributes\\
+  //Attributes
+  /**
+   * The date and time when the shopping cart was added.
+   */
   private LocalDateTime date;
-  private Double sumPrice;
+
+  /**
+   * Empty items list in the shopping cart.
+   */
   private ObservableList<Item> items = FXCollections.observableArrayList();
 
-  //Setters and getters\\
-  public void setItemList(ObservableList<Item> list) {
+  //Setters and getters
+  /**
+   * Sets the list of items in the shopping cart.
+   *
+   * @param list The new list of items to set.
+   */
+  public void setItemList(final ObservableList<Item> list) {
     this.items = list;
   }
 
+  /**
+   * Gets the list of items in the shopping cart.
+   *
+   * @return The list of items in the shopping cart.
+   */
   public ObservableList<Item> getItems() {
     return this.items;
   }
@@ -30,7 +46,7 @@ public class ShoppingCart {
      *
      * @param time date of purchase
      */
-  public void setDate(LocalDateTime time) {
+  public void setDate(final LocalDateTime time) {
     this.date = time;
   }
 
@@ -51,8 +67,7 @@ public class ShoppingCart {
      * @return double total price of all Item objects
      */
   public double getSumPrice() {
-    this.sumPrice = items.stream().mapToDouble(Item::getPrice).sum();
-    return this.sumPrice;
+    return items.stream().mapToDouble(Item::getPrice).sum();
   }
 
   //--------Methods--------\\
@@ -62,7 +77,7 @@ public class ShoppingCart {
      *
      * @param item to be added to attribute items
      */
-  public void addItems(Item item) {
+  public void addItems(final Item item) {
     items.add(item);
   }
 
@@ -72,7 +87,7 @@ public class ShoppingCart {
      *
      * @param item to be removed from attribute items
      */
-  public void removeItems(Item item) {
+  public void removeItems(final Item item) {
     if (!items.contains(item)) {
       return;
     }
