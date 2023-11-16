@@ -41,6 +41,5 @@ The documentation for each release is in the root directory, as well as user sto
 ./fxui contains fxml files, the controller classes, and images used for the user interface. It also contains TestFX unit tests for the user interface. ./fxutil contains the JSON files, and a class that collects the serializer and deserializer classes located in ./core. It also has a client class for the REST API called RestApiAccess.java, that accesses server-related classes located in ./rest. **Item.json** contains information about the images that the ShoppingController reads and displays on **shopping.fxml**, while **Receipts.json** is used to serialize and deserialize receipts. **ItemDeserializeTest.json, ItemDeserializeTest2.json,** and **ItemSerializeTest.json** are JSON files stricly meant for testing.
 
 ## Link to project info
-- [README](shopping/README.md) - info on the project
 - [Eclipse Che](https://che.stud.ntnu.no/#https://gitlab.stud.idi.ntnu.no/it1901/groups-2023/gr2306/gr2306) Link to open the project in Eclipse Che
 
