@@ -1,0 +1,62 @@
+@startuml
+!theme vibrant
+top to bottom direction
+skinparam linetype ortho
+
+class node11 as "com.fasterxml.jackson.annotation"
+class node19 as "com.fasterxml.jackson.annotation"
+class node7 as "com.fasterxml.jackson.core"
+class node17 as "com.fasterxml.jackson.core"
+class node14 as "com.fasterxml.jackson.databind"
+class node21 as "com.fasterxml.jackson.databind"
+class rest
+class node5 as "javafx.base"
+class node0 as "javafx.controls"
+class node29 as "javafx.fxml"
+class node25 as "javafx.graphics"
+class node24 as "shopping.core"
+class node26 as "shopping.fxui"
+class node18 as "shopping.fxutil"
+class node22 as "spring.beans"
+class node2 as "spring.boot"
+class node10 as "spring.boot.autoconfigure"
+class node27 as "spring.context"
+class node8 as "spring.core"
+class node9 as "spring.web"
+
+node19  -[#595959,plain]->  node21
+node11  -[#595959,plain]->  node14
+node17  -[#595959,plain]->  node14
+node7   -[#595959,plain]->  node21
+node7   -[#595959,plain]->  rest
+node21  -[#595959,plain]->  rest
+node14  -[#595959,plain]->  node24
+node14  -[#595959,plain]->  node26
+node14  -[#595959,plain]->  node18
+node24  -[#595959,plain]->  rest
+node24  -[#595959,plain]->  node26
+node24  -[#595959,plain]->  node18
+node18  -[#595959,plain]->  rest
+node18  -[#595959,plain]->  node26
+node22  -[#595959,plain]->  rest
+node2   -[#595959,plain]->  rest
+node10  -[#595959,plain]->  rest
+node27  -[#595959,plain]->  rest
+node8   -[#595959,plain]->  rest
+node9   -[#595959,plain]->  rest
+node29  -[#595959,plain]->  node24
+node29  -[#595959,plain]->  node26
+node29  -[#595959,plain]->  node18
+node25  -[#595959,plain]->  node0
+node25  -[#595959,plain]->  node29
+node5   -[#595959,plain]->  node0
+node5   -[#595959,plain]->  node29
+node5   -[#595959,plain]->  node25
+node5   -[#595959,plain]->  node26
+node5   -[#595959,plain]->  node18
+node0   -[#595959,plain]->  node24
+node0   -[#595959,plain]->  node26
+node0   -[#595959,plain]->  node18
+node25  -[#595959,plain]->  node0
+node25  -[#595959,plain]->  node29
+@enduml
