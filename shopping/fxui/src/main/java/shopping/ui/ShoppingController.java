@@ -180,7 +180,7 @@ public class ShoppingController {
    * @return The generated "Add to Cart" button.
    */
   private Button addToCartButton(final Item x) {
-    Button addButton = new Button("Legg til i handlekurv");
+    Button addButton = new Button("Add to cart");
     addButton.setId(String.valueOf(x.getId()));
     addButton.setOnAction(e -> addButtonHandler(x));
     return addButton;
@@ -238,10 +238,10 @@ public class ShoppingController {
    * @throws MalformedURLException when there is an issue with the URL syntax.
    * @throws URISyntaxException when there is an issue with the URI syntax.
    */
-  private void updateDescPane(Item x) throws MalformedURLException, URISyntaxException {
+  private void updateDescPane(final Item x) throws MalformedURLException, URISyntaxException {
     String urlString = x.getUrl();
     URL resourceUrl = new URL(getClass()
-            .getResource("/shopping/images/")+urlString);
+            .getResource("/shopping/images/") + urlString);
     String mainPath = resourceUrl.toURI().toString();
     descImage.setImage(new Image(mainPath));
     descText.setText(x.getName() + "\n" + x.getPrice() + "kr"
@@ -249,6 +249,10 @@ public class ShoppingController {
     descPane.setVisible(true);
   }
 
+
+  public Pane getDescPane() {
+    return descPane;
+  }
   /**
    * Closes the description pane, when descCloseButton is clicked.
    */
