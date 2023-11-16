@@ -1,7 +1,7 @@
 
 Release 3 dokumentasjon:
 
-# Documentation release 3 - group 06
+# Documentation release 3 - group 2306
 This is the third and final release of the shopping application project. The main criteria for this sprint was to replace the JSON filehandler with a REST-api, using SpringBoot. There was also a focus on adding more functionality, utilizing checkstyle, jacoco and spotbugs and improving the overall quality of the software.
 
 This release, similar to the previous releases, allows the user to run an application that simulates the experience of online clothes shopping. The newest additions to this release is a sorting dropdown-menu, that allows the user to sort the items after price, from low to high and high to low, as well as alphabetically by name. The application now has a stylesheet, to better the user experience and overall aesthetics.
