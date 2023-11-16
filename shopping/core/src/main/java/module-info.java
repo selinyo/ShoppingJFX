@@ -7,4 +7,5 @@ module shopping.core {
         opens shopping.core to javafx.fxml,javafx.controls, com.fasterxml.jackson.databind;
         exports shopping.core;
         exports shopping.json;
+
 }

@@ -180,7 +180,7 @@ public class ShoppingController {
    * @return The generated "Add to Cart" button.
    */
   private Button addToCartButton(final Item x) {
-    Button addButton = new Button("Add to cart");
+    Button addButton = new Button("Legg til i handlekurv");
     addButton.setId(String.valueOf(x.getId()));
     addButton.setOnAction(e -> addButtonHandler(x));
     return addButton;
@@ -219,10 +219,8 @@ public class ShoppingController {
   private ImageView createItemImageView(final Item x)
           throws URISyntaxException, IOException {
     String urlString = x.getUrl();
-    URL resourceUrl = new URL(getClass()
-            .getResource("/shopping/images/") + urlString);
-    String mainPath = resourceUrl.toURI().toString();
-    ImageView itemImage = new ImageView(mainPath);
+    URL resourceUrl = getClass().getResource(urlString);
+    ImageView itemImage = new ImageView(String.valueOf(resourceUrl));
     itemImage.setId(x.getUrl().replace(".", ""));
     itemImage.setFitWidth(175);
     itemImage.setFitHeight(175);
@@ -240,10 +238,8 @@ public class ShoppingController {
    */
   private void updateDescPane(final Item x) throws MalformedURLException, URISyntaxException {
     String urlString = x.getUrl();
-    URL resourceUrl = new URL(getClass()
-            .getResource("/shopping/images/") + urlString);
-    String mainPath = resourceUrl.toURI().toString();
-    descImage.setImage(new Image(mainPath));
+    URL resourceUrl = getClass().getResource(urlString);
+    descImage.setImage(new Image(String.valueOf(resourceUrl)));
     descText.setText(x.getName() + "\n" + x.getPrice() + "kr"
             + "\n\n" + x.getDescription());
     descPane.setVisible(true);

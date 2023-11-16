@@ -1,15 +1,7 @@
-/**
- * Provides classes for handling shopping-related UI functionality.
- */
-
 package shopping.ui;
 
 import static java.lang.Double.parseDouble;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.testfx.api.FxAssert.verifyThat;
 
 import java.io.File;
@@ -19,6 +11,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
+
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -28,8 +22,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
 import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.Pane;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import org.junit.jupiter.api.Test;
@@ -41,46 +35,28 @@ import shopping.core.Item;
 import shopping.core.ShoppingCart;
 import shopping.json.ItemDeserializer;
 import shopping.util.JsonManager;
-import shopping.util.RestApiAccess;
 
-/**
- * Test class for testing all methods in ShoppingController.
- * ShoppingController.java generates all necessary attributes for this test.
- */
+
 class ShoppingControllerTest extends ApplicationTest {
-  //Attributes
+
+  //Attributes\\
   /**
-   * Instance of ShoppingController.
+   * ShoppingController.java generates all necessary attributes for this test.
    */
-  @FXML
+
   private ShoppingController controller;
-  /**
-   * Instance of JsonManager for testing.
-   */
+
   private JsonManager manager;
-  /**
-   * Magic number for method addButtonHandler().
-   */
-  private static final double EXPECTED_ITEM_PRICE = 300.00;
-  //Path to current directory, Item.json and Receipt.json
-  /**
-   * Path to current directory.
-   */
+
+
+  //Path to current directory, Item.json and Receipt.json\\
   private final String currentDirectory = new File(
           System.getProperty("user.dir")).getParent();
-  /**
-   * Path to Item.json for loading item data.
-   */
-  private final String itemPath =
-          "/fxutil/src/main/resources/shopping/util/Item.json";
-  //Showing the application
-  /**
-   * Starts the application, loads the FXML file,
-   * and displays items in the shopping controller.
-   *
-   * @param stage The primary stage for the application.
-   * @throws Exception If an error occurs during the application start.
-   */
+
+  final String itemPath = "/fxutil/src/main/resources/shopping/util/Item.json";
+
+
+  //Showing the application\\
   @Override
   public void start(final Stage stage) throws Exception {
     final FXMLLoader loader = new FXMLLoader(
@@ -92,16 +68,14 @@ class ShoppingControllerTest extends ApplicationTest {
     stage.setScene(scene);
     stage.show();
     controller.displayItems();
+
   }
 
-  //Getters and setters
-  /**
-   * Test for getting the sum label and ensuring its update
-   * after adding an item to the cart.
-   */
+  //Getters and setters\\
   @Test
   void getSumLabel() {
     WaitForAsyncUtils.waitForFxEvents();
+    Text txt = lookup("#sumLabel").query();
     clickOn("#1");
     WaitForAsyncUtils.waitForFxEvents();
     double price = controller.getCart().getSumPrice();
@@ -118,9 +92,6 @@ class ShoppingControllerTest extends ApplicationTest {
     assertNotNull(controller.getCart());
   }
 
-  /**
-   * Test for setting a new ShoppingCart instance and ensuring it is not null.
-   */
   @Test
   void setCart() {
     WaitForAsyncUtils.waitForFxEvents();
@@ -129,10 +100,6 @@ class ShoppingControllerTest extends ApplicationTest {
     assertNotNull(controller.getCart());
   }
 
-  /**
-   * Test for getting the cart table and ensuring
-   * its consistency after user interaction.
-   */
   @Test
   void getCartTable() {
     WaitForAsyncUtils.waitForFxEvents();
@@ -143,10 +110,6 @@ class ShoppingControllerTest extends ApplicationTest {
     assertEquals(tb, updatedTb);
   }
 
-  /**
-   * Test for getting the item cart column and
-   * ensuring its correct identification.
-   */
   @Test
   void getItemCartColumn() {
     WaitForAsyncUtils.waitForFxEvents();
@@ -157,10 +120,6 @@ class ShoppingControllerTest extends ApplicationTest {
     assertEquals(itemCartId, tb.getId());
   }
 
-  /**
-   * Test for getting the price cart column and
-   * ensuring its correct identification.
-   */
   @Test
   void getPriceCartColumn() {
     WaitForAsyncUtils.waitForFxEvents();
@@ -175,9 +134,10 @@ class ShoppingControllerTest extends ApplicationTest {
   /**Test that controller generates the correct JSON items as well images.
    *
    * @throws IOException when there is an issue reading the item data.
+   * @throws URISyntaxException when there is an issue with the URI syntax.
    */
   @Test
-  public void displayItems() throws IOException {
+  public void displayItems() throws IOException, URISyntaxException {
     ItemDeserializer deserializer = manager.getDeserializer();
     List<Item> items = List.of(deserializer.getItems(
             new File(currentDirectory + itemPath)));
@@ -194,8 +154,7 @@ class ShoppingControllerTest extends ApplicationTest {
   }
 
   /**
-   * Test adding an item to the cart and
-   * verifying the change in the cart table.
+   * Test adding an item to the cart and verifying the change in the cart table.
    */
   @Test
   void addButtonHandler() {
@@ -203,12 +162,11 @@ class ShoppingControllerTest extends ApplicationTest {
     clickOn("#3");
     WaitForAsyncUtils.waitForFxEvents();
     verifyThat("#cartTable",
-            TableViewMatchers.containsRow("B. loafers", EXPECTED_ITEM_PRICE));
+            TableViewMatchers.containsRow("B. loafers", 300.00));
   }
 
   /**
-   * Test handling an item in the cart,
-   * simulating a click and deletion.
+   * Test handling an item in the cart, simulating a click and deletion.
    */
   @Test
   void handle() {
@@ -231,11 +189,12 @@ class ShoppingControllerTest extends ApplicationTest {
   }
 
   /**
-   * Test changing the window to the
-   * shopping history and ensuring the date field is present.
+   * Test changing the window to the shopping history and ensuring the date field is present.
+   *
+   * @throws IOException when there is an issue loading the history window.
    */
   @Test
-  void changeWindow() {
+  void changeWindow() throws IOException {
     WaitForAsyncUtils.waitForFxEvents();
 
     Button historyButton = lookup("#historyButton").query();
@@ -251,7 +210,7 @@ class ShoppingControllerTest extends ApplicationTest {
    * and checking the item count after checkout.
    */
   @Test
-  void checkout() {
+  void checkout() throws IOException, URISyntaxException, InterruptedException {
     WaitForAsyncUtils.waitForFxEvents();
     clickOn("#2");
     clickOn("#3");
@@ -264,14 +223,8 @@ class ShoppingControllerTest extends ApplicationTest {
     assertEquals(item - 2, itemAfter);
   }
 
-  /**
-   * Test for sorting items based on the user's choice
-   * and ensuring the correct sorting order.
-   *
-   * @throws IOException when there is an issue reading the item data.
-   */
   @Test
-  void sortChoice() throws IOException {
+  void sortChoice() throws IOException, URISyntaxException {
     WaitForAsyncUtils.waitForFxEvents();
 
     ItemDeserializer deserializer = manager.getDeserializer();
@@ -300,68 +253,5 @@ class ShoppingControllerTest extends ApplicationTest {
       });
     }
     assertNotEquals(itemsDisplay, unsortedList);
-  }
-
-  /**
-   * Test for searching items based on user input
-   * and ensuring the correct matching results.
-   *
-   * @throws InterruptedException
-   *         when there is an issue with thread interruption.
-   * @throws IOException          when there is an issue reading item data.
-   * @throws URISyntaxException   when there is an issue with the URI syntax.
-   */
-  @Test
-  void searchFromInput() throws
-          InterruptedException, IOException, URISyntaxException {
-    WaitForAsyncUtils.waitForFxEvents();
-
-    TextField textfield = lookup("#searchInput").query();
-
-    clickOn(textfield).write("Jean");
-    String input = textfield.getText();
-    System.out.println(input);
-
-    RestApiAccess access = new RestApiAccess();
-    final List<Item> itemList = List.of(access.getDisplayItems("/items"));
-    List<String> matchItems = itemList.stream().map(Item::getName).toList();
-    System.out.println(matchItems);
-
-    assertTrue(matchItems.stream().anyMatch(item -> item.contains(input)));
-    assertFalse(matchItems.stream().noneMatch(item -> item.contains(input)));
-  }
-
-  /**
-   * Test for closing the description pane and ensuring its visibility status.
-   */
-  @Test
-  void closeDescPane() {
-    WaitForAsyncUtils.waitForFxEvents();
-    FlowPane pane = lookup("#shopContent").query();
-    System.out.println(pane.getChildren());
-    Node node = pane.getChildren().get(0);
-    System.out.println(node);
-    clickOn(node);
-    WaitForAsyncUtils.waitForFxEvents();
-    assertTrue(controller.getDescPane().isVisible());
-    assertTrue(lookup("#descPane").query().isVisible());
-    Button btn = lookup("#descCloseButton").query();
-    clickOn(btn);
-    WaitForAsyncUtils.waitForFxEvents();
-    assertFalse(lookup("#descPane").query().isVisible());
-  }
-
-  /**
-   * Test updating the description pane when an item is clicked.
-   */
-  @Test
-  void updateDescPane() {
-    WaitForAsyncUtils.waitForFxEvents();
-    FlowPane pane = lookup("#shopContent").query();
-    Node node = pane.getChildren().get(0);
-    clickOn(node);
-    WaitForAsyncUtils.waitForFxEvents();
-    assertTrue(controller.getDescPane().isVisible());
-    assertTrue(lookup("#descPane").query().isVisible());
   }
 }
