@@ -1,6 +1,5 @@
 package shopping.ui;
 
-import java.io.File;
 import java.io.IOException;
 import java.net.MalformedURLException;
 import java.net.URISyntaxException;
@@ -8,20 +7,22 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import java.util.stream.Collectors;
 
-import javafx.application.Platform;
-import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Cursor;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.*;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.text.Text;
@@ -36,69 +37,131 @@ import shopping.util.RestApiAccess;
  */
 public class ShoppingController {
 
-  //Attributes\\
-
+  //Attributes
+  /**
+   * Displays the catalogue og items in the shop.
+   */
   @FXML
   private FlowPane shopContent;
+  /**
+   * Displays the sum of prices of the items in the cart.
+   */
   @FXML
-  public Text sumLabel;
+  private Text sumLabel;
+  /**
+   * Switches scene to Receipt.fxml.
+   */
   @FXML
-  public Button deleteButton;
+  private Button historyButton;
+  /**
+   * Displays items in cart.
+   */
   @FXML
-  public Button cartButton;
-  @FXML
-  public Button historyButton;
-  @FXML
-  public TableView<Item> cartTable;
+  private TableView<Item> cartTable;
+  /**
+   * Column for item names in cart.
+   */
   @FXML
   private TableColumn<Item, String> itemCartColumn;
+  /**
+   * Column for item prices in cart.
+   */
   @FXML
   private TableColumn<Item, Double> priceCartColumn;
+  /**
+   * Drop-down menu to choose how to sort the items in catalogue.
+   */
   @FXML
   private ComboBox<String> sortComboBox;
+  /**
+   * Image displayed on the description-pane.
+   */
   @FXML
   private ImageView descImage;
-  @FXML
-  private Button descCloseButton;
+  /**
+   * Text displayed on the description-pane.
+   */
   @FXML
   private Text descText;
+  /**
+   * When item is clicked,
+   * pane becomes visible and displays description of selected item.
+   */
   @FXML
   private Pane descPane;
+  /**
+   * Search bar for searching through items in shop.
+   */
   @FXML
   private TextField searchInput;
 
-  //Path to current directory, Item.json and Receipt.json\\
+  //Path to current directory, Item.json and Receipt.json
 
-  //Instance of ShoppingCart.java and JsonManager.java\\
+  //Instance of ShoppingCart.java and JsonManager.java
+  /**
+   * Cart that is displayed through cartTable.
+   */
   private ShoppingCart cart = new ShoppingCart();
+  /**
+   * Manager for managing JSON-files.
+   */
   private final JsonManager manager = new JsonManager();
 
 
-  //Setters and getters\\
-  public void setCart(final ShoppingCart cart) {
-    this.cart = cart;
+  //Setters and getters
+  /**
+   * Sets cart.
+   *
+   * @param newCart ShoppingCart that is set.
+   */
+  public void setCart(final ShoppingCart newCart) {
+    this.cart = newCart;
   }
-
+  /**
+   * Gets cart.
+   *
+   * @return cart.
+   */
   public ShoppingCart getCart() {
     return cart;
   }
-
+  /**
+   * Gets sumLabel.
+   *
+   * @return sumLabel
+   */
   public Text getSumLabel() {
     return sumLabel;
   }
-
+  /**
+   * Gets cartTable.
+   *
+   * @return cartTable
+   */
   public TableView<Item> getCartTable() {
     return cartTable;
   }
-
+  /**
+   * Gets itemCartColumn.
+   *
+   * @return itemCartColumn
+   */
   public TableColumn<Item, String> getItemCartColumn() {
     return itemCartColumn;
   }
-
+  /**
+   * Gets priceCartColumn.
+   *
+   * @return priceCartColumn
+   */
   public TableColumn<Item, Double> getPriceCartColumn() {
     return priceCartColumn;
   }
-
+  /**
+   * Gets manager.
+   *
+   * @return manager
+   */
   public JsonManager getManager() {
     return manager;
   }
@@ -110,7 +173,8 @@ public class ShoppingController {
    * @throws URISyntaxException when there is an issue with the URI syntax.
    */
   @FXML
-  public void displayItems() throws IOException, URISyntaxException, InterruptedException {
+  public void displayItems()
+          throws IOException, URISyntaxException, InterruptedException {
 
     RestApiAccess access = new RestApiAccess();
     List<Item> itemList = List.of(access.getDisplayItems("/items"));
@@ -121,7 +185,7 @@ public class ShoppingController {
         itemPane = createItemPane(x);
         shopContent.getChildren().add(itemPane);
     }
-  };
+  }
 
 
 
@@ -133,11 +197,8 @@ public class ShoppingController {
    *
    * @param x The item for which the pane is created.
    * @return The generated Pane.
-   * @throws URISyntaxException when there is an issue with the URI syntax.
-   * @throws IOException when there is an issue reading the item data.
    */
-  public Pane createItemPane(final Item x)
-          throws URISyntaxException, IOException {
+  public Pane createItemPane(final Item x){
     Pane itemPane = new Pane();
 
     itemPane.setId(x.getName().replaceAll("\\s", ""));
@@ -157,9 +218,11 @@ public class ShoppingController {
       }
     });
     itemImage.setOnMouseEntered(event -> itemImage.setCursor(Cursor.HAND));
+    final int padding = 35;
 
     addButton.setLayoutX(itemImage.getLayoutX());
-    addButton.setLayoutY(itemImage.getLayoutY() + itemImage.getFitHeight() + 35);
+    addButton.setLayoutY(
+            itemImage.getLayoutY() + itemImage.getFitHeight() + padding);
     addButton.setPrefWidth(itemImage.getFitWidth());
     imageLabel.setLayoutX(itemImage.getLayoutX() + itemImage.getFitWidth() / 2);
     imageLabel.setLayoutY(itemImage.getLayoutY() + itemImage.getFitHeight());
@@ -180,7 +243,7 @@ public class ShoppingController {
    * @return The generated "Add to Cart" button.
    */
   private Button addToCartButton(final Item x) {
-    Button addButton = new Button("Legg til i handlekurv");
+    Button addButton = new Button("Add to cart");
     addButton.setId(String.valueOf(x.getId()));
     addButton.setOnAction(e -> addButtonHandler(x));
     return addButton;
@@ -213,17 +276,15 @@ public class ShoppingController {
    *
    * @param x The item for which the ImageView is created.
    * @return The generated ImageView.
-   * @throws URISyntaxException when there is an issue with the URI syntax.
-   * @throws IOException when there is an issue reading the item image.
    */
-  private ImageView createItemImageView(final Item x)
-          throws URISyntaxException, IOException {
+  private ImageView createItemImageView(final Item x){
     String urlString = x.getUrl();
     URL resourceUrl = getClass().getResource(urlString);
     ImageView itemImage = new ImageView(String.valueOf(resourceUrl));
     itemImage.setId(x.getUrl().replace(".", ""));
-    itemImage.setFitWidth(175);
-    itemImage.setFitHeight(175);
+    final int sizing = 175;
+    itemImage.setFitWidth(sizing);
+    itemImage.setFitHeight(sizing);
 
     return itemImage;
   }
@@ -236,7 +297,8 @@ public class ShoppingController {
    * @throws MalformedURLException when there is an issue with the URL syntax.
    * @throws URISyntaxException when there is an issue with the URI syntax.
    */
-  private void updateDescPane(final Item x) throws MalformedURLException, URISyntaxException {
+  private void updateDescPane(final Item x)
+          throws MalformedURLException, URISyntaxException {
     String urlString = x.getUrl();
     URL resourceUrl = getClass().getResource(urlString);
     descImage.setImage(new Image(String.valueOf(resourceUrl)));
@@ -245,10 +307,6 @@ public class ShoppingController {
     descPane.setVisible(true);
   }
 
-
-  public Pane getDescPane() {
-    return descPane;
-  }
   /**
    * Closes the description pane, when descCloseButton is clicked.
    */
@@ -311,14 +369,16 @@ public class ShoppingController {
      * Throws warning alert if trying to purchase an empty cart.
      * Refreshes tableview after purchase.
      */
-    public void checkout() throws IOException, URISyntaxException, InterruptedException {
+    public void checkout()
+            throws IOException, URISyntaxException, InterruptedException {
         RestApiAccess access = new RestApiAccess();
       if (!getCart().getItems().isEmpty()) {
             access.putReceipts("/receipt", cart);
             Alert a = new Alert(Alert.AlertType.INFORMATION);
             a.setTitle("Payment complete");
             a.setHeaderText("Thank you for the purchase!");
-            a.setContentText("Click " + "\"Shopping history\"" + " to see previous receipt");
+            a.setContentText("Click " + "\"Shopping history\""
+                    + " to see previous receipt");
             a.show();
 					cart = new ShoppingCart();
         } else {
@@ -340,9 +400,11 @@ public class ShoppingController {
    * @throws IOException when there is an issue reading the item data.
    * @throws URISyntaxException when there is an issue with the URI syntax.
    */
-  public void sortChoice() throws IOException, URISyntaxException, InterruptedException {
+  public void sortChoice()
+          throws IOException, URISyntaxException, InterruptedException {
     RestApiAccess access = new RestApiAccess();
-    List<Item> unsortedList = new ArrayList<>(List.of(access.getDisplayItems("/items")));
+    List<Item> unsortedList
+            = new ArrayList<>(List.of(access.getDisplayItems("/items")));
 
 
     String selectedItem = sortComboBox.getSelectionModel().getSelectedItem();
@@ -351,11 +413,11 @@ public class ShoppingController {
       unsortedList.sort(Comparator.comparing(Item::getName));
     } else {
       unsortedList.sort((a, b) -> {
-        double aprice = a.getPrice();
-        double bprice = b.getPrice();
+        double aPrice = a.getPrice();
+        double bPrice = b.getPrice();
         return "High to low".equals(selectedItem)
-                ? Double.compare(bprice, aprice)
-                : Double.compare(aprice, bprice);
+                ? Double.compare(bPrice, aPrice)
+                : Double.compare(aPrice, bPrice);
       });
     }
     displaySorted(unsortedList);
@@ -365,11 +427,8 @@ public class ShoppingController {
    * Displays the sorted list of items in the UI.
    *
    * @param unsortedList The unsorted list of items.
-   * @throws URISyntaxException when there is an issue with the URI syntax.
-   * @throws IOException when there is an issue reading the item data.
    */
-  public void displaySorted(final List<Item> unsortedList)
-          throws URISyntaxException, IOException {
+  public void displaySorted(final List<Item> unsortedList){
     shopContent.getChildren().clear();
     for (Item i : unsortedList) {
       Pane sortedPane = createItemPane(i);

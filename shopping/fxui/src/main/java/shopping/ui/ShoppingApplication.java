@@ -1,6 +1,5 @@
 package shopping.ui;
 
-import java.io.File;
 import java.io.IOException;
 import java.net.URISyntaxException;
 import javafx.application.Application;
@@ -10,23 +9,35 @@ import javafx.stage.Stage;
 
 /**
  * ShoppingApplication --- class to launch the shopping application.
- *
- * @author    Syed Wahib Hussain, Linn Zhu Yu Grotnes
  */
 public class ShoppingApplication extends Application {
-    @Override
-    public void start(Stage stage) throws IOException, URISyntaxException, InterruptedException {
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("Shopping.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 795.0, 531.0);
-        stage.setTitle("Hello!");
-        stage.setScene(scene);
-        stage.show();
-        ShoppingController controller = (ShoppingController) fxmlLoader.getController();
-        controller.displayItems();
+  /**
+  * Method to start the application.
+  *
+  * @author    Syed Wahib Hussain, Linn Zhu Yu Grotnes
+  */
+  @Override
+  public void start(final Stage stage)
+          throws IOException, URISyntaxException, InterruptedException {
+    FXMLLoader fxmlLoader
+            = new FXMLLoader(getClass().getResource("Shopping.fxml"));
+    final double w = 795.0;
+    final double h = 531.0;
+    Scene scene = new Scene(fxmlLoader.load(), w, h);
+    stage.setTitle("Welcome to our shop!");
+    stage.setScene(scene);
+    stage.show();
+    ShoppingController controller = fxmlLoader.getController();
+    controller.displayItems();
+  }
 
-    }
-
-    public static void main(String[] args) {
+    /**
+     * Method to call the launch method.
+     *
+     * @param args string
+     */
+  public static void main(final String[] args) {
         launch();
     }
+
 }
