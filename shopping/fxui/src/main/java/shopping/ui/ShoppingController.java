@@ -222,7 +222,7 @@ public class ShoppingController {
     System.out.println(urlString);
     URL resourceUrl = getClass().getResource(urlString);
     System.out.println(resourceUrl);
-    String mainPath = resourceUrl.toURI().toString();
+    String mainPath = resourceUrl.toString();
     System.out.println(mainPath);
     ImageView itemImage = new ImageView(String.valueOf(resourceUrl));
     itemImage.setId(x.getUrl().replace(".", ""));
@@ -244,7 +244,7 @@ public class ShoppingController {
     String urlString = x.getUrl();
     URL resourceUrl = getClass().getResource(urlString);
     System.out.println(resourceUrl);
-    String mainPath = resourceUrl.toURI().toString();
+    String mainPath = resourceUrl.toString();
     System.out.println(mainPath);
     descImage.setImage(new Image(String.valueOf(resourceUrl)));
     descText.setText(x.getName() + "\n" + x.getPrice() + "kr"
