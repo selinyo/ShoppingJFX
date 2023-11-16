@@ -26,10 +26,10 @@ Tests have been written for nearly every class, with an average  of around 81% i
 ![](screenshots/fxuiTest.png)
 ![](screenshots/fxutilTest.png)
 
-The Rest API test was written using Mockito and MockMvc, and contains three parts, getReceipt, getItems and putReceipt. Two of the tests were working, the Getters, before the implementation of JPackage and JLink. After that they all crashed and we could no longer get a Jacoco report of the problem. The third test, putReceipt, did not work, as the MockMvc PUT-method crashed.
+The Rest API test was written using Mockito and MockMvc, and contains three parts, getReceipt, getItems and putReceipt. Two of the tests were working, the Getters, before the implementation of JPackage and JLink. After that they all crashed and we could no longer get a Jacoco report of the problem. The third test, putReceipt, did not work, as the MockMvc PUT-method crashed. Link to the test: [ShoppingApplicationRestTest.java](shopping/rest/src/test/java/shopping/rest/ShoppingApplicationRestTest.java)
 
 ## Problem with setting up JPackage from Eclipse Che
-There was a problem with running the required commands to set up JPackage in Eclipse Che. However, it is possible to set up JPackage in other IDEs such as IntelliJ or Visual Studio Code, with the same method described in [repository root readme file](gr2306/readme.md).
+There was a problem with running the required commands to set up JPackage in Eclipse Che. However, it is possible to set up JPackage in other IDEs such as IntelliJ or Visual Studio Code, with the same method described in [repository root readme file](readme.md).
 
 ### All functionalities:
 1) Start scene where the user can scroll through items of clothing available for purchase.
