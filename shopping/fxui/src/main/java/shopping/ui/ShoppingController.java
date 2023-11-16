@@ -35,7 +35,6 @@ import shopping.util.RestApiAccess;
  * Controller for managing and displaying items in application.
  */
 public class ShoppingController {
-
   //Attributes
   /**
    * Displays the catalogue og items in the shop.
@@ -104,20 +103,18 @@ public class ShoppingController {
   @FXML
   private TextField searchInput;
 
-  //Path to current directory, Item.json and Receipt.json
-
-  //Instance of ShoppingCart.java and JsonManager.java
+  //Instance of ShoppingCart.java
   /**
    * Cart that is displayed through cartTable.
    */
   private ShoppingCart cart = new ShoppingCart();
+  //Instance of JsonManager.java
   /**
    * Manager for managing JSON-files.
    */
   private final JsonManager manager = new JsonManager();
-
-
   //Setters and getters
+
   /**
    * Sets cart.
    *
@@ -126,22 +123,21 @@ public class ShoppingController {
   public void setCart(final ShoppingCart newCart) {
     this.cart = newCart;
   }
+
   /**
    * Gets cart.
    *
    * @return cart.
    */
-
   public ShoppingCart getCart() {
     return cart;
   }
 
   /**
-   * Gets sumLabel.
+   * Gets the Text object representing the sum label.
    *
-   * @return sumLabel
+   * @return The Text object representing the sum label.
    */
-
   public Text getSumLabel() {
     return sumLabel;
   }
@@ -151,9 +147,11 @@ public class ShoppingController {
    *
    * @return cartTable
    */
+
   public TableView<Item> getCartTable() {
     return cartTable;
   }
+
   /**
    * Gets itemCartColumn.
    *
@@ -162,6 +160,7 @@ public class ShoppingController {
   public TableColumn<Item, String> getItemCartColumn() {
     return itemCartColumn;
   }
+
   /**
    * Gets priceCartColumn.
    *
@@ -170,6 +169,7 @@ public class ShoppingController {
   public TableColumn<Item, Double> getPriceCartColumn() {
     return priceCartColumn;
   }
+
   /**
    * Gets manager.
    *
@@ -178,6 +178,8 @@ public class ShoppingController {
   public JsonManager getManager() {
     return manager;
   }
+
+  //--------Tests--------\\
 
   /**
    * Reads items from Item.JSON and displays them in the UI.
