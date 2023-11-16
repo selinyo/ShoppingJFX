@@ -6,14 +6,34 @@ The functions available to the user are as follows:
 - Get an overview of previously stored receipts.
 
 ## Running the application
-To run the application, user needs to change directory to **shopping** as follows: `cd gr2306/shopping`. Then, execute the command `mvn clean install`. After the project has been built successfully, user can change directory to **fxui**, and run the command `mvn javafx:run`.
-To run the tests, user can change directory back to shopping: `cd..` and execute the command `mvn test`.
+There are primarily two ways to run the application, the first is locally from the terminal or externally with an installed version of the Application.
+
+## Eclipse Che Run:
+To run the application, the user needs to be located in the **gr2306/shopping** directory. 
+Then in the terminal run the command `mvn clean install -DskipTests`. After the build is successful the user should write the commands
+directory to `shopping/rest`. 
+To run the Spring Boot Server the command `mvn spring-boot:run` must be launched. Then the user must relocate themselves to the **fxui** directory, by running the commands `cd ..` & `cd fxui`. 
+The application is launched by writing in the terminal `mvn javafx:run`. 
+To run the tests the user must be in the **shopping** directory and run the command `mvn test`. 
+The tests will only work if you have launched the springboot server from the **rest** directory beforehand, with the command `mvn spring-boot:run`.
+
+## Shippable Application Run:
+To run the application, the user needs to be located in the **shopping** directory. If they already are they may skip this step, if not;
+run the given command `cd gr2306/shopping` in the terminal.
+Then in the terminal run the command `mvn clean install -DskipTests`. After the build is successful the user should then run the two commands
+`mvn javafx:jlink -f ./fxui/pom.xml` and after the build is successful the given command should be run `mvn jpackage:jpackage -f ./fxui/pom.xml`.
+Now the installer of the application has been made and the code has been compiled. The location of the installer is in **shopping/fxui/target/dist/shoppingFx-1.0.0.exe**. 
+Run the installer, and let it finish the installation. After the installation is successful an application with the name **shoppingFx** should be runnable.
+In order to run the Application successfully, the Spring Boot Server must be run.
+To run the server, the user must be in the **rest** and the command `mvn spring-boot:run` to launch the server.
+Then the user must relocate themselves to the **fxui** directory, by running the commands `cd ..` & `cd fxui`.
 
 ## Contents
 - ./shopping - root directory
     - ./core - core logic of the project
     - ./fxui - all files for the user interface
-    - ./fxutil - JSON file handler class and JSON files
+    - ./fxutil - JSON file handler class and JSON files and Rest Api logic to access server files.
+    - ./rest - Springboot Server Application launcher and Controller over GET and POST/PUT Mappings in the server.
 
 The documentation for each release is in the root directory, as well as user stories and this README.md.
 ./core contains all java classes, as well as classes for serializing and deserializing JSON files.
