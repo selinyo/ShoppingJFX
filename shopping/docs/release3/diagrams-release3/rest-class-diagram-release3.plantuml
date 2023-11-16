@@ -1,0 +1,32 @@
+@startuml
+
+!theme plain
+top to bottom direction
+skinparam linetype ortho
+
+class ShoppingBootApplication {
+  + ShoppingBootApplication(): 
+  + main(String[]): void
+}
+class ShoppingBootController {
+  + ShoppingBootController(): 
+  ~ service: ShoppingBootService
+  + postReceiptList(Map<LocalDateTime, List<Item>>): void
+  + updateReceiptList(ShoppingCart): void
+  + updateTestReceipt(ShoppingCart): void
+  + postItemList(Item[]): void
+}
+class ShoppingBootService {
+  + ShoppingBootService(): 
+  - itemPath: String
+  - currentDirectory: String
+  - manager: JsonManager
+  - serializer: ItemSerializer
+  - receiptPath: String
+  + writeTestReceipt(ShoppingCart): void
+  + writeMapToReceipt(Map<LocalDateTime, List<Item>>): void
+  + writeItemList(Item[]): void
+  + writeReceipt(ShoppingCart): void
+}
+
+@enduml
