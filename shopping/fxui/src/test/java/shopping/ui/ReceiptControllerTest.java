@@ -1,8 +1,7 @@
 package shopping.ui;
 
 import static java.util.stream.Collectors.toList;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.*;
 
 import java.io.File;
 import java.io.IOException;
@@ -108,7 +107,7 @@ class ReceiptControllerTest extends ApplicationTest {
   void getReceiptTable()
           throws IOException, URISyntaxException, InterruptedException {
     WaitForAsyncUtils.waitForFxEvents();
-    TableView tb = controller.getReceiptTable();
+    TableView<ShoppingCart> tb = controller.getReceiptTable();
 
     List<Integer> items = controller.getMap()
             .values().stream().map(List::size).toList();
@@ -124,7 +123,7 @@ class ReceiptControllerTest extends ApplicationTest {
     WaitForAsyncUtils.waitForFxEvents();
     String dateId = "receiptTableDate";
 
-    TableColumn tc = controller.getReceiptTableDate();
+    TableColumn<LocalDateTime, Double> tc = controller.getReceiptTableDate();
 
     assertEquals(dateId, tc.getId());
   }
@@ -138,17 +137,19 @@ class ReceiptControllerTest extends ApplicationTest {
   void getSelectedReceiptTable()
           throws IOException, URISyntaxException, InterruptedException {
     WaitForAsyncUtils.waitForFxEvents();
-    TableView tv = controller.getReceiptTable();
+    TableView<ShoppingCart> tv = controller.getReceiptTable();
 
     clickOn(tv);
 
     WaitForAsyncUtils.waitForFxEvents();
 
-    TableView.TableViewSelectionModel selectionModel = tv.getSelectionModel();
-    TableView selectedReceiptTable = controller.getSelectedReceiptTable();
-    ShoppingCart selectedCart = (ShoppingCart) selectionModel.getSelectedItem();
+    TableView.TableViewSelectionModel<ShoppingCart> selectionModel =
+            tv.getSelectionModel();
+    TableView<Item> selectedReceiptTable = controller.getSelectedReceiptTable();
+    ShoppingCart selectedCart = selectionModel.getSelectedItem();
     controller.selectedReceiptDisplay(selectedCart);
-    TableView selectedReceiptTable2 = controller.getSelectedReceiptTable();
+    TableView<Item> selectedReceiptTable2 =
+            controller.getSelectedReceiptTable();
 
     assertEquals(selectedReceiptTable, selectedReceiptTable2);
   }
@@ -186,7 +187,7 @@ class ReceiptControllerTest extends ApplicationTest {
           throws IOException, URISyntaxException, InterruptedException {
     WaitForAsyncUtils.waitForFxEvents();
 
-    TableView tb = controller.getReceiptTable();
+    TableView<ShoppingCart> tb = controller.getReceiptTable();
 
     List<Integer> items = controller.getMap()
             .values().stream().map(List::size).toList();
@@ -201,8 +202,9 @@ class ReceiptControllerTest extends ApplicationTest {
       testPurchase.setDate(x);
       receipts.add(testPurchase);
     }
-    assertEquals(receipts.get(0).getDate().toString(),
-            controller.getReceiptTableDate().getCellData(0).toString());
+
+    assertEquals(receipts.get(0).getDate(),
+            controller.getReceiptTableDate().getCellData(0));
   }
 
   /**
@@ -219,22 +221,22 @@ class ReceiptControllerTest extends ApplicationTest {
   void selectedReceiptDisplay()
           throws IOException, URISyntaxException, InterruptedException {
     WaitForAsyncUtils.waitForFxEvents();
-    TableView tb = controller.getReceiptTable();
+    TableView<ShoppingCart> tb = controller.getReceiptTable();
     clickOn(tb);
     WaitForAsyncUtils.waitForFxEvents();
-    TableView.TableViewSelectionModel selectionModel =
+    TableView.TableViewSelectionModel<ShoppingCart> selectionModel =
             tb.getSelectionModel();
-    TableView selectedReceiptTable = controller.getSelectedReceiptTable();
-    ShoppingCart selectedCart = (ShoppingCart) selectionModel.getSelectedItem();
+    TableView<Item> selectedReceiptTable = controller.getSelectedReceiptTable();
+    ShoppingCart selectedCart = selectionModel.getSelectedItem();
     controller.selectedReceiptDisplay(selectedCart);
-    ObservableList displayedItems = selectedReceiptTable
+    ObservableList<Item> displayedItems = selectedReceiptTable
             .getItems();
     ObservableList<Item> expectedItems =
             FXCollections.observableArrayList(selectedCart.getItems());
 
     for (int i = 0; i < expectedItems.size(); i++) {
       Item expectedItem = expectedItems.get(i);
-      Item displayedItem = (Item) displayedItems.get(i);
+      Item displayedItem = displayedItems.get(i);
       assertEquals(expectedItem.getName(), displayedItem.getName());
       assertEquals(expectedItem.getPrice(), displayedItem.getPrice());
     }
