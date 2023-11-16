@@ -298,11 +298,11 @@ class ShoppingControllerTest extends ApplicationTest {
       unsortedList.sort(Comparator.comparing(Item::getName));
     } else {
       unsortedList.sort((a, b) -> {
-        double aprice = a.getPrice();
-        double bprice = b.getPrice();
+        double p1 = a.getPrice();
+        double p2 = b.getPrice();
         return "High to low".equals(selectedItem)
-                ? Double.compare(bprice, aprice)
-                : Double.compare(aprice, bprice);
+                ? Double.compare(p2, p1)
+                : Double.compare(p1, p2);
       });
     }
     assertNotEquals(itemsDisplay, unsortedList);
@@ -326,12 +326,10 @@ class ShoppingControllerTest extends ApplicationTest {
 
     clickOn(textfield).write("Jean");
     String input = textfield.getText();
-    System.out.println(input);
 
     RestApiAccess access = new RestApiAccess();
     final List<Item> itemList = List.of(access.getDisplayItems("/items"));
     List<String> matchItems = itemList.stream().map(Item::getName).toList();
-    System.out.println(matchItems);
 
     assertTrue(matchItems.stream().anyMatch(item -> item.contains(input)));
     assertFalse(matchItems.stream().noneMatch(item -> item.contains(input)));
