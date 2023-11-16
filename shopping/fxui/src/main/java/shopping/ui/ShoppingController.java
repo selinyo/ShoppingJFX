@@ -7,7 +7,6 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Cursor;
@@ -132,17 +131,21 @@ public class ShoppingController {
    *
    * @return cart.
    */
+
   public ShoppingCart getCart() {
     return cart;
   }
+
   /**
    * Gets sumLabel.
    *
    * @return sumLabel
    */
+
   public Text getSumLabel() {
     return sumLabel;
   }
+
   /**
    * Gets cartTable.
    *
@@ -185,19 +188,15 @@ public class ShoppingController {
   @FXML
   public void displayItems()
           throws IOException, URISyntaxException, InterruptedException {
-
     RestApiAccess access = new RestApiAccess();
     List<Item> itemList = List.of(access.getDisplayItems("/items"));
 
-
     for (Item x : itemList) {
       Pane itemPane;
-        itemPane = createItemPane(x);
-        shopContent.getChildren().add(itemPane);
+      itemPane = createItemPane(x);
+      shopContent.getChildren().add(itemPane);
     }
   }
-
-
 
   /**
    * Generates new Pane with
@@ -208,7 +207,7 @@ public class ShoppingController {
    * @param x The item for which the pane is created.
    * @return The generated Pane.
    */
-  public Pane createItemPane(final Item x)  {
+  public Pane createItemPane(final Item x) {
     Pane itemPane = new Pane();
 
     itemPane.setId(x.getName().replaceAll("\\s", ""));
@@ -316,6 +315,8 @@ public class ShoppingController {
             + "\n\n" + x.getDescription());
     descPane.setVisible(true);
   }
+
+  //Getters and setters
   /**
    * Getter for descPane.
    *
@@ -324,6 +325,7 @@ public class ShoppingController {
   public Pane getDescPane() {
     return descPane;
   }
+
   /**
    * Closes the description pane, when descCloseButton is clicked.
    */
@@ -379,37 +381,36 @@ public class ShoppingController {
 
   }
 
-    /**
-     * Generates a new ShoppingCart
-     * and writes items in current cart to Receipt.json.
-     * Throws information alert after completed purchase.
-     * Throws warning alert if trying to purchase an empty cart.
-     * Refreshes tableview after purchase.
-     */
-    public void checkout()
-            throws IOException, URISyntaxException, InterruptedException {
-        RestApiAccess access = new RestApiAccess();
-      if (!getCart().getItems().isEmpty()) {
-            access.putReceipts("/receipt", cart);
-            Alert a = new Alert(Alert.AlertType.INFORMATION);
-            a.setTitle("Payment complete");
-            a.setHeaderText("Thank you for the purchase!");
-            a.setContentText("Click " + "\"Shopping history\""
-                    + " to see previous receipt");
-            a.show();
-					cart = new ShoppingCart();
-        } else {
-            Alert a2 = new Alert(Alert.AlertType.WARNING);
-            a2.setTitle("Cart is empty");
-            a2.setHeaderText("Cannot complete purchase because cart is empty");
-            a2.setContentText("");
-            a2.show();
-        }
-
-        cartTable.setItems(cart.getItems());
-        cartTable.refresh();
-        sumLabel.setText("0.00");
+  /**
+   * Generates a new ShoppingCart
+   * and writes items in current cart to Receipt.json.
+   * Throws information alert after completed purchase.
+   * Throws warning alert if trying to purchase an empty cart.
+   * Refreshes tableview after purchase.
+   */
+  public void checkout()
+          throws IOException, URISyntaxException, InterruptedException {
+    RestApiAccess access = new RestApiAccess();
+    if (!getCart().getItems().isEmpty()) {
+      access.putReceipts("/receipt", cart);
+      Alert a = new Alert(Alert.AlertType.INFORMATION);
+      a.setTitle("Payment complete");
+      a.setHeaderText("Thank you for the purchase!");
+      a.setContentText("Click " + "\"Shopping history\""
+              + " to see previous receipt");
+      a.show();
+      cart = new ShoppingCart();
+    } else {
+      Alert a2 = new Alert(Alert.AlertType.WARNING);
+      a2.setTitle("Cart is empty");
+      a2.setHeaderText("Cannot complete purchase because cart is empty");
+      a2.setContentText("");
+      a2.show();
     }
+    cartTable.setItems(cart.getItems());
+    cartTable.refresh();
+    sumLabel.setText("0.00");
+  }
 
   /**
    * Sorts the item list based on the selected sorting criteria.
@@ -430,11 +431,11 @@ public class ShoppingController {
       unsortedList.sort(Comparator.comparing(Item::getName));
     } else {
       unsortedList.sort((a, b) -> {
-        double aPrice = a.getPrice();
-        double bPrice = b.getPrice();
+        double p1 = a.getPrice();
+        double p2 = b.getPrice();
         return "High to low".equals(selectedItem)
-                ? Double.compare(bPrice, aPrice)
-                : Double.compare(aPrice, bPrice);
+                ? Double.compare(p2, p1)
+                : Double.compare(p1, p2);
       });
     }
     displaySorted(unsortedList);
