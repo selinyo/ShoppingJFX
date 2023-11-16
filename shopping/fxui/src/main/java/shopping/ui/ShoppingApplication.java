@@ -31,13 +31,12 @@ public class ShoppingApplication extends Application {
     controller.displayItems();
   }
 
-    /**
-     * Method to call the launch method.
-     *
-     * @param args string
-     */
+  /**
+   * Method to call the launch method.
+   *
+   * @param args string
+   */
   public static void main(final String[] args) {
-        launch();
-    }
-
+    launch();
+  }
 }

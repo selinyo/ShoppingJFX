@@ -6,7 +6,6 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Map;
-
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -27,46 +26,55 @@ import shopping.util.RestApiAccess;
  * Controller for managing and displaying receipts in the application.
  */
 public class ReceiptController {
+
   //Attribute
   /**
    * Displays all receipts in the form of a TableView.
    */
   @FXML
   private TableView<ShoppingCart> receiptTable;
+
   /**
    * Displays the date, item names and prices,
    * and sum of the selected receipt from receiptTable.
    */
   @FXML
   private TableView<Item> selectedReceiptTable;
+
   /**
    * Displays the date and time of the receipt in the tableView receiptTable.
    */
   @FXML
   private TableColumn<LocalDateTime, Double> receiptTableDate;
+
   /**
    * Displays the sum of the receipt in the tableView receiptTable.
    */
   @FXML
   private TableColumn<LocalDateTime, Double> receiptTableSum;
+
   /**Displays the price of each item in the selectedReceiptTable.*/
   @FXML
   private TableColumn<Item, String> selectedReceiptPrice;
+
   /**
    * Displays the name of each item in the selectedReceiptTable.
    */
   @FXML
   private TableColumn<Item, String> selectedReceiptName;
+
   /**
    * Displays the sum of the selected receipt.
    */
   @FXML
   private Text sumField;
+
   /**
    * Displays the date of the selected receipt.
    */
   @FXML
   private Text dateField;
+
   /**
    * Switches the scene back to Shopping.fxml.
    */
@@ -96,9 +104,9 @@ public class ReceiptController {
    * Constructor that throws IOException,
    * as is required because RestApiAccess constructor throws IOException.
    */
-  public ReceiptController() throws IOException {  }
+  public ReceiptController() {  }
 
-	//Getters and setters
+  //Getters and setters
   /**
    * Getter for receiptTable.
    *
@@ -107,6 +115,7 @@ public class ReceiptController {
   public TableView<ShoppingCart> getReceiptTable() {
     return receiptTable;
   }
+
   /**
    * Getter for receiptTableDate.
    *
@@ -115,6 +124,7 @@ public class ReceiptController {
   public TableColumn<LocalDateTime, Double> getReceiptTableDate() {
     return receiptTableDate;
   }
+
   /**
    * Getter for selectedReceiptTable.
    *
@@ -123,6 +133,7 @@ public class ReceiptController {
   public TableView<Item> getSelectedReceiptTable() {
     return selectedReceiptTable;
   }
+
   /**
    * Getter for newCart.
    *
@@ -131,26 +142,34 @@ public class ReceiptController {
   public ShoppingCart getNewCart() {
     return newCart;
   }
+
   /**
    * Setter for newCart.
-   * @param cart
-   * cart from Shopping.fxml scene
    *
-   * @return newCart
+   * @param cart The shopping cart from the "Shopping.fxml" scene to be set.
+   * @return The updated shopping cart (newCart)
+   *         after setting the provided cart.
    */
   public ShoppingCart setNewCart(final ShoppingCart cart) {
     newCart = cart;
     return newCart;
   }
-  /**Getter for accessing map to receipts from REST api.
-   * @return map to receipts from REST api
+
+  /**
+   * Getter for accessing map to receipts from REST api.
+   *
+   * @return A map where keys are LocalDateTime
+   *         timestamps and values are lists of items
+   * @throws IOException If an I/O error occurs while
+   *                     communicating with the REST API.
+   * @throws URISyntaxException If the URI syntax is incorrect.
+   * @throws InterruptedException If the operation is interrupted
+   *                              while waiting for the result.
    */
   public Map<LocalDateTime, List<Item>> getMap()
           throws IOException, URISyntaxException, InterruptedException {
-      return access.getReceipts("/receipt");
+    return access.getReceipts("/receipt");
   }
-
-
 
   /**
    * Initializes the receipt management view.
@@ -193,24 +212,22 @@ public class ReceiptController {
       try {
         selectedReceiptDisplay(
                 receiptTable.getSelectionModel().getSelectedItem());
-        } catch (IOException | URISyntaxException | InterruptedException e) {
-          throw new RuntimeException(e);
-        }
-      });
-      dateField.setText("Date: " + selectedReceipt.getDate().format(formatter));
-      sumField.setText(String.valueOf(selectedReceipt.getSumPrice()));
-      selectedReceiptTable.refresh();
-
+      } catch (IOException | URISyntaxException | InterruptedException e) {
+        throw new RuntimeException(e);
+      }
+    });
+    dateField.setText("Date: " + selectedReceipt.getDate().format(formatter));
+    sumField.setText(String.valueOf(selectedReceipt.getSumPrice()));
+    selectedReceiptTable.refresh();
   }
 
   /**
    * Displays a selected receipt's details in the user interface.
    *
-   * @param cart
-   * The ShoppingCart object representing the selected receipt to be displayed
+   * @param cart The ShoppingCart object representing
+   *             the selected receipt to be displayed.
    *
-   * @throws IOException
-   * If there is an issue with the input/output operations.
+   * @throws IOException If there is an issue with the input/output operations.
    */
   public void selectedReceiptDisplay(final ShoppingCart cart)
           throws IOException, URISyntaxException, InterruptedException {
