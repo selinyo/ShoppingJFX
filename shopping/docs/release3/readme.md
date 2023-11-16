@@ -54,3 +54,11 @@ Spotbugs is used to discover bugs/errors in our code, to prevent crashing.
 We implement JLink and JPackage, with the help of .NET and Wix to make the application shippable.
 
 
+## Package Diagram
+
+
+## Sequence Diagram
+The sequence diagram below is for the loading of all Item objects, and generating images for each of them. The function initializes when the ShoppingApplication.java loads.
+
+![](diagrams-release3/ShoppingController_displayItems.jpg)
+
