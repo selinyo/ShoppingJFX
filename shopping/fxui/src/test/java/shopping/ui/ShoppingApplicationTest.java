@@ -3,11 +3,9 @@ package shopping.ui;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
-import java.io.Console;
 import java.io.File;
 import java.io.IOException;
 import java.util.List;
-
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
@@ -17,7 +15,6 @@ import org.junit.jupiter.api.Test;
 import org.testfx.framework.junit5.ApplicationTest;
 import org.testfx.util.WaitForAsyncUtils;
 import shopping.core.Item;
-import shopping.core.ShoppingCart;
 import shopping.json.ItemDeserializer;
 import shopping.util.JsonManager;
 
@@ -27,15 +24,35 @@ import shopping.util.JsonManager;
 
 class ShoppingApplicationTest extends ApplicationTest {
 
-  //Attributes\\
+  //Attributes
+  /**
+   * The controller for handling receipt-related functionality.
+   */
   private ShoppingController controller;
-  private JsonManager manager = new JsonManager();
 
-  //Path to current directory and Item.json\\
-  private final String currentDirectory =  new File(System.getProperty("user.dir")).getParent();;
-  private final String itemPath = "/fxutil/src/main/resources/shopping/util/Item.json";
+  /**
+   * JSON manager for handling JSON operations.
+   */
+  private final JsonManager manager = new JsonManager();
 
-  //Showing the application\\
+  //Path to current directory
+  /**
+   * The path to the current directory.
+   */
+  private final String currentDirectory =
+          new File(System.getProperty("user.dir")).getParent();
+
+  //Showing the application
+  /**
+   * Initializes and displays the main stage of the application.
+   * This method is automatically called when the JavaFX application starts.
+   *
+   * @param stage The primary stage for the application.
+   * @throws Exception If an error occurs during the initialization of
+   *                    the stage. This exception is allowed to propagate
+   *                    up to the JavaFX platform, where it will be
+   *                    caught and reported.
+   */
   @Override
   public void start(final Stage stage) throws Exception {
     WaitForAsyncUtils.waitForFxEvents();
@@ -66,7 +83,10 @@ class ShoppingApplicationTest extends ApplicationTest {
     WaitForAsyncUtils.waitForFxEvents();
     ItemDeserializer deserializer = manager.getDeserializer();
 
-    List<Item> items = List.of(deserializer.getItems(new File(currentDirectory + itemPath)));
+    String itemPath = "/fxutil/src/main/resources/shopping/util/Item.json";
+    List<Item> items =
+            List.of(deserializer.getItems(new File(
+                    currentDirectory + itemPath)));
 
     WaitForAsyncUtils.waitForFxEvents();
 
@@ -79,5 +99,4 @@ class ShoppingApplicationTest extends ApplicationTest {
       assertEquals(itemUrl, img.getId());
     }
   }
-
 }
