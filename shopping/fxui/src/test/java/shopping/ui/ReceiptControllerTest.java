@@ -32,28 +32,55 @@ import shopping.util.JsonManager;
  */
 class ReceiptControllerTest extends ApplicationTest {
 
-  //Attributes\\
+  //Attributes
+  /**
+   * The controller for handling receipt-related functionality.
+   */
   private ReceiptController controller;
-  JsonManager manager = new JsonManager();
 
-  //Path to current directory, Receipt.json and full filepath\\
-  private final String currentDirectory = new File(System.getProperty("user.dir")).getParent();
-  private static final String receiptPath = "/fxutil/src/main/resources/shopping/util/Receipt.json";
-  final File reciptFile = new File(currentDirectory + receiptPath);
+  /**
+   * JSON manager for handling JSON operations.
+   */
+  private final JsonManager manager = new JsonManager();
+
+  //Path to current directory
+  /**
+   * The path to the current directory.
+   */
+  private final String currentDirectory =
+          new File(System.getProperty("user.dir")).getParent();
+
+  //Path to Receipt.json
+  /**
+   * The path to the Receipt.json file.
+   */
+  private static final String RECEIPT_PATH =
+          "/fxutil/src/main/resources/shopping/util/Receipt.json";
+
+  //Full filepath
+  /**
+   * The file object representing the Receipt.json file.
+   */
+  private final File reciptFile = new File(currentDirectory + RECEIPT_PATH);
 
 
-  //Showing the application\\
+  //Showing the application
+
   @Override
   public void start(final Stage stage) throws Exception {
-    final FXMLLoader loader = new FXMLLoader(getClass().getResource("Receipt.fxml"));
+    final FXMLLoader loader = new FXMLLoader(getClass()
+            .getResource("Receipt.fxml"));
     final Parent root = loader.load();
     this.controller = loader.getController();
     stage.setScene(new Scene(root));
     stage.show();
-
   }
 
-  //Getters and setters\\
+  //Getters and setters
+  /**
+   * Test for the getNewCart method.
+   * Verifies that the setNewCart method returns a non-null ShoppingCart.
+   */
   @Test
   void getNewCart() {
     WaitForAsyncUtils.waitForFxEvents();
@@ -61,6 +88,10 @@ class ReceiptControllerTest extends ApplicationTest {
     assertNotNull(controller.setNewCart(cart));
   }
 
+  /**
+   * Test for the setNewCart method.
+   * Verifies that the getNewCart method returns a non-null ShoppingCart.
+   */
   @Test
   void setNewCart() {
     WaitForAsyncUtils.waitForFxEvents();
@@ -69,15 +100,25 @@ class ReceiptControllerTest extends ApplicationTest {
     assertNotNull(controller.getNewCart());
   }
 
+  /**
+   * Test for the getReceiptTable method.
+   * Verifies that the TableView has the same number of items as the map values.
+   */
   @Test
-  void getReceiptTable() throws IOException, URISyntaxException, InterruptedException {
+  void getReceiptTable()
+          throws IOException, URISyntaxException, InterruptedException {
     WaitForAsyncUtils.waitForFxEvents();
     TableView tb = controller.getReceiptTable();
 
-    List<Integer> items = controller.getMap().values().stream().map(List::size).toList();
+    List<Integer> items = controller.getMap()
+            .values().stream().map(List::size).toList();
     assertEquals(items.size(), tb.getItems().size());
   }
 
+  /**
+   * Test for the getReceiptTableDate method.
+   * Verifies that the TableColumn has the correct ID.
+   */
   @Test
   void getReceiptTableDate() {
     WaitForAsyncUtils.waitForFxEvents();
@@ -88,8 +129,14 @@ class ReceiptControllerTest extends ApplicationTest {
     assertEquals(dateId, tc.getId());
   }
 
+  /**
+   * Test for the getSelectedReceiptTable method.
+   * Verifies that the selected receipt
+   * table is correctly obtained.
+   */
   @Test
-  void getSelectedReceiptTable() throws IOException, URISyntaxException, InterruptedException {
+  void getSelectedReceiptTable()
+          throws IOException, URISyntaxException, InterruptedException {
     WaitForAsyncUtils.waitForFxEvents();
     TableView tv = controller.getReceiptTable();
 
@@ -106,12 +153,17 @@ class ReceiptControllerTest extends ApplicationTest {
     assertEquals(selectedReceiptTable, selectedReceiptTable2);
   }
 
+  /**
+   * Test for the getMap method.
+   * Verifies that the map obtained from the ItemDeserializer is correct.
+   */
   @Test
   void getMap() throws IOException, URISyntaxException, InterruptedException {
     WaitForAsyncUtils.waitForFxEvents();
     ItemDeserializer itemDeserializer = manager.getDeserializer();
     Map<LocalDateTime, List<Item>> correctMap = controller.getMap();
-    Map<LocalDateTime, List<Item>> map = itemDeserializer.getItemList(reciptFile);
+    Map<LocalDateTime, List<Item>> map =
+            itemDeserializer.getItemList(reciptFile);
     List<List<Item>> names = map.values().stream().toList();
     List<List<Item>> names2 = correctMap.values().stream().toList();
     assertEquals(names.stream().map(List::size).collect(toList()),
@@ -130,12 +182,14 @@ class ReceiptControllerTest extends ApplicationTest {
    * @throws IOException If there is an issue with input/output operations.
    */
   @Test
-  void initialize() throws IOException, URISyntaxException, InterruptedException {
+  void initialize()
+          throws IOException, URISyntaxException, InterruptedException {
     WaitForAsyncUtils.waitForFxEvents();
 
     TableView tb = controller.getReceiptTable();
 
-    List<Integer> items = controller.getMap().values().stream().map(List::size).toList();
+    List<Integer> items = controller.getMap()
+            .values().stream().map(List::size).toList();
     assertEquals(items.size(), tb.getItems().size());
 
     WaitForAsyncUtils.waitForFxEvents();
@@ -158,25 +212,25 @@ class ReceiptControllerTest extends ApplicationTest {
    * Checks that the expected and displayed item
    * has the same name and price.
    *
-   * @throws IOException If there is an issue with input/output operations.
+   * @throws IOException If there is an issue with
+   *         input/output operations.
    */
   @Test
-  void selectedReceiptDisplay() throws IOException, URISyntaxException, InterruptedException {
+  void selectedReceiptDisplay()
+          throws IOException, URISyntaxException, InterruptedException {
     WaitForAsyncUtils.waitForFxEvents();
     TableView tb = controller.getReceiptTable();
-
     clickOn(tb);
-
     WaitForAsyncUtils.waitForFxEvents();
-
-    TableView.TableViewSelectionModel selectionModel = tb.getSelectionModel();
+    TableView.TableViewSelectionModel selectionModel =
+            tb.getSelectionModel();
     TableView selectedReceiptTable = controller.getSelectedReceiptTable();
-
     ShoppingCart selectedCart = (ShoppingCart) selectionModel.getSelectedItem();
     controller.selectedReceiptDisplay(selectedCart);
-
-    ObservableList displayedItems = selectedReceiptTable.getItems();
-    ObservableList<Item> expectedItems = FXCollections.observableArrayList(selectedCart.getItems());
+    ObservableList displayedItems = selectedReceiptTable
+            .getItems();
+    ObservableList<Item> expectedItems =
+            FXCollections.observableArrayList(selectedCart.getItems());
 
     for (int i = 0; i < expectedItems.size(); i++) {
       Item expectedItem = expectedItems.get(i);
@@ -207,3 +261,4 @@ class ReceiptControllerTest extends ApplicationTest {
     assertEquals(cartReceipt, shouldBeSameCart);
   }
 }
+
