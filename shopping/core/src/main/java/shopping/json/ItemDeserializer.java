@@ -5,7 +5,6 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.DeserializationContext;
 import com.fasterxml.jackson.databind.KeyDeserializer;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.module.SimpleModule;
 import java.io.File;
 import java.io.IOException;
@@ -18,38 +17,39 @@ import shopping.core.Item;
  * Class for deserializing JSON files.
  */
 public class ItemDeserializer extends KeyDeserializer {
-  //Attributes\\
+
+  //Attributes
+
   /**
-     * Attributes that need to be defined as custom Serializer keys
-     * so that the ObjectMapper can read them.
-     */
-  @JsonDeserialize(keyUsing = ItemDeserializer.class)
-    private Map<LocalDateTime, List<Item>> cartMap;
+   * Type reference for deserializing maps with
+   * LocalDateTime keys and lists of items as values.
+   */
+  private final TypeReference<Map<LocalDateTime, List<Item>>> typeRef =
+          new TypeReference<>() {
+          };
 
-  @JsonDeserialize(keyUsing = ItemDeserializer.class)
-    private List<Item> itemList;
+  //Instance of ObjectMapper
 
-  @JsonDeserialize(keyUsing = ItemDeserializer.class)
-    private LocalDateTime timeCheckout;
-
-  private final TypeReference<Map<LocalDateTime, List<Item>>> typeRef = new TypeReference<Map<LocalDateTime, List<Item>>>() {};
-
-  //Instance of ObjectMapper\\
+  /**
+   * ObjectMapper instance for deserialization.
+   */
   private final ObjectMapper itemMapper = new ObjectMapper();
 
-  //Paths to Item.json and Receipt.json\\
-  private static final  String itemPath = "/fxutil/target/classes/shopping/util/Item.json";
-
-  private static final  String receiptPath =
+  /**
+   * Path to the JSON file containing receipts.
+   */
+  private static final String RECEIPT_PATH  =
           "/fxutil/src/main/resources/shopping/util/Receipt.json";
 
-  //Getters\\
-  public String getReceiptPath() {
-    return receiptPath;
-  }
+  //Getters
 
-  public String getItemPath() {
-    return itemPath;
+  /**
+   * Gets the path to the JSON file containing receipts.
+   *
+   * @return The path to the receipt JSON file.
+   */
+  public String getReceiptPath() {
+    return RECEIPT_PATH;
   }
 
   //--------Methods--------\\
@@ -60,9 +60,11 @@ public class ItemDeserializer extends KeyDeserializer {
      * @param file file to be deserialized
      * @return map file contents represented as a Map
      */
-  public Map<LocalDateTime, List<Item>> getItemList(File file) throws IOException {
+  public Map<LocalDateTime, List<Item>> getItemList(final File file)
+          throws IOException {
     SimpleModule simpleModule = new SimpleModule();
-    simpleModule.addKeyDeserializer(LocalDateTime.class, new ItemDeserializer());
+    simpleModule.addKeyDeserializer(LocalDateTime.class,
+            new ItemDeserializer());
     itemMapper.registerModule(simpleModule);
 
     return itemMapper.readValue(file, typeRef);
@@ -73,8 +75,8 @@ public class ItemDeserializer extends KeyDeserializer {
      * LocalDateTime as a serializable key, ready for the Map to use.
      */
   @Override
-  public LocalDateTime deserializeKey(String s,
-      DeserializationContext deserializationContext)  {
+  public LocalDateTime deserializeKey(final String s,
+      final DeserializationContext deserializationContext)  {
     return LocalDateTime.parse(s);
   }
 
@@ -88,6 +90,7 @@ public class ItemDeserializer extends KeyDeserializer {
   public Item[] getItems(final File file) throws IOException {
     return itemMapper.readValue(file, Item[].class);
   }
+
   /**
    * Method meant for returning contents of
    * Item.json as an array of Item objects.
@@ -106,7 +109,8 @@ public class ItemDeserializer extends KeyDeserializer {
    * @param map file to be deserialized
    * @return itemList contents of file represented as an Item[] array
    */
-  public String writeMapToString(final Map<LocalDateTime, List<Item>> map) throws JsonProcessingException {
+  public String writeMapToString(final Map<LocalDateTime, List<Item>> map)
+          throws JsonProcessingException {
     return itemMapper.writerWithDefaultPrettyPrinter()
               .writeValueAsString(map);
   }
@@ -118,9 +122,11 @@ public class ItemDeserializer extends KeyDeserializer {
    * @param json file to be deserialized
    * @return itemList contents of file represented as an Item[] array
    */
-  public Map<LocalDateTime, List<Item>> writeStringToMap(final String json) throws JsonProcessingException {
+  public Map<LocalDateTime, List<Item>> writeStringToMap(final String json)
+          throws JsonProcessingException {
     SimpleModule simpleModule = new SimpleModule();
-    simpleModule.addKeyDeserializer(LocalDateTime.class, new ItemDeserializer());
+    simpleModule.addKeyDeserializer(LocalDateTime.class,
+            new ItemDeserializer());
     itemMapper.registerModule(simpleModule);
 
     return itemMapper.readValue(json, typeRef);
