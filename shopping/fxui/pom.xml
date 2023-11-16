@@ -16,6 +16,7 @@
         <javafx.version>17.0.2</javafx.version>
         <javafx.maven.plugin.version>0.0.8</javafx.maven.plugin.version>
     </properties>
+
     <dependencies>
 
         <!-- javafx -->
@@ -88,11 +89,6 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <configuration>
-                    <compilerArgs>
-                        <arg>--add-modules=jdk.incubator.vector</arg>
-                    </compilerArgs>
-                </configuration>
             </plugin>
 
             <plugin>
@@ -127,15 +123,15 @@
                 <artifactId>javafx-maven-plugin</artifactId>
                 <version>0.0.8</version>
                 <configuration>
-                    <mainClass>shopping.ui.ShoppingApplication</mainClass>
+                    <mainClass>shopping.fxui/shopping.ui.ShoppingApplication</mainClass>
                     <!-- rest of options are for jlink -->
                     <compress>2</compress>
                     <noHeaderFiles>true</noHeaderFiles>
                     <stripDebug>true</stripDebug>
                     <noManPages>true</noManPages>
-                    <launcher>shoppingFx</launcher>
-                    <jlinkImageName>shoppingFx</jlinkImageName>
-                    <jlinkZipName>shoppingFx</jlinkZipName>
+                    <launcher>shoppingfx</launcher>
+                    <jlinkImageName>shoppingfx</jlinkImageName>
+                    <jlinkZipName>shoppingfx</jlinkZipName>
                 </configuration>
             </plugin>
 
@@ -150,19 +146,19 @@
                     <vendor>g2306</vendor>
                     <destination>target/dist</destination>
                     <module>shopping.fxui/shopping.ui.ShoppingApplication</module>
-                    <runtimeImage>target/shoppingFx</runtimeImage>
+                    <runtimeImage>target/shoppingfx</runtimeImage>
                     <javaOptions>
                         <option>-Dfile.encoding=UTF-8</option>
                     </javaOptions>
                     <!-- linux options -->
                     <linuxShortcut>true</linuxShortcut>
-                    <linuxMenuGroup>shoppingFx</linuxMenuGroup>
+                    <linuxMenuGroup>ShoppingFx</linuxMenuGroup>
 
                     <!-- windows options -->
                     <winDirChooser>true</winDirChooser>
                     <winShortcut>true</winShortcut>
                     <winMenu>true</winMenu>
-                    <winMenuGroup>shoppingFx</winMenuGroup>
+                    <winMenuGroup>ShoppingFx</winMenuGroup>
                 </configuration>
             </plugin>
 
@@ -176,11 +172,6 @@
             <plugin>
                 <groupId>com.github.spotbugs</groupId>
                 <artifactId>spotbugs-maven-plugin</artifactId>
-            </plugin>
-
-            <plugin>
-                <artifactId>maven-site-plugin</artifactId>
-                <version>3.12.1</version>
             </plugin>
             <plugin>
                 <artifactId>maven-project-info-reports-plugin</artifactId>
@@ -196,7 +187,12 @@
                 <artifactId>maven-clean-plugin</artifactId>
                 <version>3.2.0</version>
             </plugin>
+
+
+
         </plugins>
+
+
 
     </build>
 </project>

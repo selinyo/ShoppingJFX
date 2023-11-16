@@ -8,6 +8,7 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import javafx.application.Platform;
 import javafx.collections.ObservableList;
@@ -16,15 +17,11 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Cursor;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.text.Text;
@@ -67,12 +64,15 @@ public class ShoppingController {
   private Text descText;
   @FXML
   private Pane descPane;
+  @FXML
+  private TextField searchInput;
 
   //Path to current directory, Item.json and Receipt.json\\
 
   //Instance of ShoppingCart.java and JsonManager.java\\
   private ShoppingCart cart = new ShoppingCart();
   private final JsonManager manager = new JsonManager();
+
 
   //Setters and getters\\
   public void setCart(final ShoppingCart cart) {
@@ -219,11 +219,7 @@ public class ShoppingController {
   private ImageView createItemImageView(final Item x)
           throws URISyntaxException, IOException {
     String urlString = x.getUrl();
-    System.out.println(urlString);
     URL resourceUrl = getClass().getResource(urlString);
-    System.out.println(resourceUrl);
-    String mainPath = resourceUrl.toString();
-    System.out.println(mainPath);
     ImageView itemImage = new ImageView(String.valueOf(resourceUrl));
     itemImage.setId(x.getUrl().replace(".", ""));
     itemImage.setFitWidth(175);
@@ -240,18 +236,19 @@ public class ShoppingController {
    * @throws MalformedURLException when there is an issue with the URL syntax.
    * @throws URISyntaxException when there is an issue with the URI syntax.
    */
-  private void updateDescPane(Item x) throws MalformedURLException, URISyntaxException {
+  private void updateDescPane(final Item x) throws MalformedURLException, URISyntaxException {
     String urlString = x.getUrl();
     URL resourceUrl = getClass().getResource(urlString);
-    System.out.println(resourceUrl);
-    String mainPath = resourceUrl.toString();
-    System.out.println(mainPath);
     descImage.setImage(new Image(String.valueOf(resourceUrl)));
     descText.setText(x.getName() + "\n" + x.getPrice() + "kr"
             + "\n\n" + x.getDescription());
     descPane.setVisible(true);
   }
 
+
+  public Pane getDescPane() {
+    return descPane;
+  }
   /**
    * Closes the description pane, when descCloseButton is clicked.
    */
@@ -379,4 +376,43 @@ public class ShoppingController {
       shopContent.getChildren().add(sortedPane);
     }
   }
+
+
+  /**
+   * Searches for items based on the input provided in the search field.
+   * If the input is empty or blank, it displays all items.
+   * Uses a REST API to retrieve a list of items
+   * and filters them based on the input.
+   * Displays the matching items in the shop content area as individual panes.
+   *
+   * @throws IOException if an I/O error occurs while accessing the REST API.
+   * @throws URISyntaxException if there is an issue with the URI syntax.
+   * @throws InterruptedException if the thread is interrupted during execution.
+   */
+  public void searchFromInput()
+          throws IOException, URISyntaxException, InterruptedException {
+    String input = searchInput.getText();
+    searchInput.setPromptText("Search for items...");
+    searchInput.setFocusTraversable(false);
+
+    if (input.matches("") || input.isEmpty()) {
+      displayItems();
+    }
+
+    RestApiAccess access = new RestApiAccess();
+    List<Item> itemList = List.of(access.getDisplayItems("/items"));
+    List<Item> matchItems = itemList.stream().filter(item -> item.getName()
+            .toLowerCase().contains(input)).toList();
+
+    shopContent.getChildren().clear();
+    for (Item i : matchItems) {
+      Pane searchPane = createItemPane(i);
+      shopContent.getChildren().add(searchPane);
+    }
+  }
 }
+
+
+
+
+
